@@ -2,35 +2,37 @@ import type { Metadata } from "next";
 import { constructMetadata, getBreadcrumbSchema, getFAQSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 import { ServicesHeroSection } from "@/components/sections/services/ServicesHeroSection";
-import { ProductEngineeringSection } from "@/components/sections/services/ProductEngineeringSection";
-import { AiIntegrationSection } from "@/components/sections/services/AiIntegrationSection";
-import { StaffAugmentationSection } from "@/components/sections/services/StaffAugmentationSection";
-import { QaDevopsSection } from "@/components/sections/services/QaDevopsSection";
+import { ServicesListSection } from "@/components/sections/services/ServicesListSection";
 import { EngagementModelsSection } from "@/components/sections/services/EngagementModelsSection";
 import { ServicesCtaSection } from "@/components/sections/services/ServicesCtaSection";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Software Engineering Services",
+  title: "Core Services | SEO, AI Automation, Web & Mobile Development, Marketing",
   description:
-    "Explore Codedway's engineering disciplines: full-stack web and mobile apps, custom AI & RAG pipelines, autonomous staff augmentation, and automated DevOps.",
+    "Explore Codedway's services: Technical SEO, AI Automation, Website Development, Mobile App Development, Performance Digital Marketing, and Social Media Marketing.",
   canonical: "/services",
 });
 
 const SERVICES_FAQS = [
   {
+    question: "What core services does Codedway offer?",
+    answer:
+      "We provide 6 core capabilities: Search Engine Optimization (SEO), AI Automation, Website Development, Mobile App Development, Performance Digital Marketing, and Social Media Marketing.",
+  },
+  {
     question: "What are Codedway's commercial engagement models?",
     answer:
-      "We offer three structured models: Project-based (fixed scope and milestones), Retainer (ongoing monthly partnership with dedicated team slices and weekly sprints), and Embedded (autonomous senior engineers integrated directly into client squads).",
+      "We offer flexible partnership structures: Project-based (fixed scope, deliverables, and milestones) and Monthly Retainers (dedicated ongoing team allocation with weekly sprints).",
   },
   {
-    question: "How quickly can Codedway engineers ramp up and ship?",
+    question: "How quickly can Codedway launch a project or campaign?",
     answer:
-      "Our average ramp-up time for embedded engineers is under 1 week. For full-lifecycle MVPs, we take products from zero to production in under 12 weeks with zero technical debt.",
+      "Digital marketing and SEO sprints launch within 1 to 2 weeks of kickoff. Custom AI automation and website/mobile applications typically ship within 4 to 10 weeks.",
   },
   {
-    question: "How do Codedway AI integrations work in production?",
+    question: "How does Codedway guarantee quality and measurable results?",
     answer:
-      "We build custom LLM workflows, retrieval-augmented generation (RAG) topologies, vector search embeddings, and deterministic output schema validation with strict latency budgets.",
+      "We build with strict software engineering discipline, server-side tracking, and data attribution. Every sprint delivers tangible code, deployed assets, and transparent Looker Studio dashboards.",
   },
 ];
 
@@ -42,46 +44,64 @@ export default function ServicesPage() {
 
   const faqSchema = getFAQSchema(SERVICES_FAQS);
 
-  // Service schema for GEO
+  // Service schema for GEO & AI Search
   const servicesSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     itemListElement: [
       {
         "@type": "Service",
-        name: "Product Engineering",
-        serviceType: "Software Development",
+        name: "Search Engine Optimization (SEO)",
+        serviceType: "Search Engine Optimization",
         provider: { "@id": `${siteConfig.url}/#organization` },
         description:
-          "Full-stack web and mobile application engineering built on modern, scalable stacks.",
-        url: `${siteConfig.url}/services/product-engineering`,
+          "Data-backed technical SEO, programmatic content architecture, and Core Web Vitals optimization.",
+        url: `${siteConfig.url}/services/seo`,
       },
       {
         "@type": "Service",
-        name: "AI Integration",
-        serviceType: "Artificial Intelligence Development",
+        name: "AI Automation",
+        serviceType: "Artificial Intelligence Automation",
         provider: { "@id": `${siteConfig.url}/#organization` },
         description:
-          "Practical machine learning, custom RAG architectures, and fine-tuned model integrations.",
-        url: `${siteConfig.url}/services/ai-integration`,
+          "Autonomous agent workflows, intelligent document extraction, and enterprise LLM integrations.",
+        url: `${siteConfig.url}/services/ai-automation`,
       },
       {
         "@type": "Service",
-        name: "Staff Augmentation",
-        serviceType: "Technical Staffing",
+        name: "Website Development",
+        serviceType: "Web Development",
         provider: { "@id": `${siteConfig.url}/#organization` },
         description:
-          "Senior autonomous engineers embedded directly into existing engineering squads.",
-        url: `${siteConfig.url}/services/staff-augmentation`,
+          "High-performance digital flagships, web applications, and headless architectures in Next.js and TypeScript.",
+        url: `${siteConfig.url}/services/website-development`,
       },
       {
         "@type": "Service",
-        name: "QA & DevOps",
-        serviceType: "DevOps & Infrastructure",
+        name: "Mobile App Development",
+        serviceType: "Mobile Application Development",
         provider: { "@id": `${siteConfig.url}/#organization` },
         description:
-          "Automated test harnesses, hardened container orchestration, and zero-downtime CI/CD workflows.",
-        url: `${siteConfig.url}/services/qa-devops`,
+          "Cross-platform and native iOS & Android applications engineered with Flutter and React Native.",
+        url: `${siteConfig.url}/services/mobile-app-development`,
+      },
+      {
+        "@type": "Service",
+        name: "Digital Marketing",
+        serviceType: "Digital Marketing & Performance Media",
+        provider: { "@id": `${siteConfig.url}/#organization` },
+        description:
+          "Data-driven full-funnel digital marketing, algorithmic PPC management, and Conversion Rate Optimization.",
+        url: `${siteConfig.url}/services/digital-marketing`,
+      },
+      {
+        "@type": "Service",
+        name: "Social Media Marketing",
+        serviceType: "Social Media Marketing",
+        provider: { "@id": `${siteConfig.url}/#organization` },
+        description:
+          "Executive thought leadership, short-form video creative, and active community growth across major platforms.",
+        url: `${siteConfig.url}/services/social-media-marketing`,
       },
     ],
   };
@@ -102,10 +122,7 @@ export default function ServicesPage() {
       />
 
       <ServicesHeroSection />
-      <ProductEngineeringSection />
-      <AiIntegrationSection />
-      <StaffAugmentationSection />
-      <QaDevopsSection />
+      <ServicesListSection />
       <EngagementModelsSection />
       <ServicesCtaSection />
     </>

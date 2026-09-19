@@ -29,10 +29,12 @@ export const siteConfig = {
   ],
   footerNav: {
     services: [
-      { label: "Product Engineering", href: "/services/product-engineering" },
-      { label: "AI & LLM Systems", href: "/services/ai-integration" },
-      { label: "Staff Augmentation", href: "/services/staff-augmentation" },
-      { label: "DevOps & QA", href: "/services/qa-devops" },
+      { label: "Search Engine Optimization", href: "/services/seo" },
+      { label: "AI Automation", href: "/services/ai-automation" },
+      { label: "Website Development", href: "/services/website-development" },
+      { label: "Mobile App Development", href: "/services/mobile-app-development" },
+      { label: "Digital Marketing", href: "/services/digital-marketing" },
+      { label: "Social Media Marketing", href: "/services/social-media-marketing" },
     ],
     company: [
       { label: "About Us", href: "/about" },

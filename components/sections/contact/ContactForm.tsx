@@ -163,12 +163,14 @@ export function ContactForm() {
               onChange={(e) => setFormData({ ...formData, buildType: e.target.value })}
               className="w-full h-11 px-3.5 text-sm bg-[#141414] border border-[#333333] text-[#F0EDE8] appearance-none cursor-pointer pr-10 focus:border-accentLime outline-none transition-colors"
             >
-              <option value="" disabled>Select project archetype...</option>
-              <option value="web-app">Web App</option>
-              <option value="mobile-app">Mobile App</option>
-              <option value="ai-integration">AI Integration</option>
-              <option value="staff-augmentation">Staff Augmentation</option>
-              <option value="something-else">Something else</option>
+              <option value="" disabled>Select project or service...</option>
+              <option value="seo">Search Engine Optimization (SEO)</option>
+              <option value="ai-automation">AI Automation</option>
+              <option value="website-development">Website Development</option>
+              <option value="mobile-app-development">Mobile App Development</option>
+              <option value="digital-marketing">Digital Marketing</option>
+              <option value="social-media-marketing">Social Media Marketing</option>
+              <option value="full-suite">Full-Suite Digital & Engineering</option>
             </select>
             <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#888888]">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

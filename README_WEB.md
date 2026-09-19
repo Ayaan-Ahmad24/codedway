@@ -33,7 +33,7 @@
 
 ### The "WHAT"
 **Codedway 2.0** is an enterprise-grade digital flagship for a boutique software engineering house and digital transformation consulting firm headquartered in Lahore, Pakistan, servicing global tech hubs (US, UK, UAE, Australia). The platform features:
-- **34 Statically Prerendered Routes** across Home, About, Services (index + 4 capability deep-dives), Case Studies (index + 6 architectural deep dives), Blog (index + 10 technical essays), Careers, Contact, and Legal Compliance enclaves (NDA, Privacy, Security, Terms).
+- **39 Statically Prerendered & Serverless Routes** across Home, About, Services (index + 6 capability deep-dives: SEO, AI Automation, Website Development, Mobile App Development, Digital Marketing, Social Media Marketing), Case Studies (index + 6 architectural deep dives), Blog (index + 12 technical essays), Careers, Contact with automated SMTP dispatch, and Legal Compliance enclaves (NDA, Privacy, Security, Terms).
 - **Dynamic Type-Safe MDX Content Pipeline** rendering technical articles, telemetry blueprints, and architectural retrospectives.
 - **Enterprise Design System** adhering strictly to zero-radius brutally modern discipline paired with luminous accents.
 - **Micro-Interaction Engine** providing fluid hardware-accelerated scroll feedback, ambient telemetry radar pulses, and real-time counters.

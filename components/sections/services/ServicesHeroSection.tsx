@@ -44,10 +44,10 @@ export function ServicesHeroSection() {
       <div className="w-full flex items-end justify-between pt-16 border-t border-[#161616]">
         <div className="flex items-center gap-3 font-mono text-[12px] tracking-wide text-[#888888]">
           <span className="w-2 h-2 bg-[#C8FF57]/40 inline-block" />
-          <span>4 core disciplines · 40+ engineers</span>
+          <span>6 core capabilities · End-to-end digital engineering & growth</span>
         </div>
         <Link
-          href="#product-engineering"
+          href="#seo"
           className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#666666] hover:text-[#C8FF57] transition-colors"
         >
           <span className="inline-block transform rotate-90 origin-center text-[#888888]">&rarr;</span>

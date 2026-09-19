@@ -11,56 +11,93 @@ interface ServiceItem {
 
 const SERVICES: ServiceItem[] = [
   {
-    slug: "product-engineering",
-    title: "Product Engineering",
+    slug: "seo",
+    title: "Search Engine Optimization (SEO)",
     description:
-      "Full-lifecycle web and mobile application engineering built on modern, scalable stacks. From zero-to-one prototypes to high-throughput enterprise systems with zero technical debt.",
-    tags: "Web · Mobile · API",
+      "Technical SEO, programmatic content architecture, and Core Web Vitals engineering. We position your brand for sustainable, compounding organic search revenue.",
+    tags: "Technical SEO · Core Web Vitals · Authority",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-        <rect x="3" y="3" width="18" height="18" />
-        <line x1="3" y1="9" x2="21" y2="9" />
-        <line x1="9" y1="21" x2="9" y2="9" />
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
     ),
   },
   {
-    slug: "ai-integration",
-    title: "AI Integration",
+    slug: "ai-automation",
+    title: "AI Automation",
     description:
-      "Practical machine learning and generative pipelines. We embed custom RAG architectures, multi-agent workflows, and specialized model integrations that solve genuine unit economics problems.",
-    tags: "LLMs · Automation · RAG",
+      "Autonomous agent workflows, intelligent document parsing, and enterprise LLM integrations. We automate repetitive business operations with zero hallucination.",
+    tags: "Agents · LLMs · Workflows",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 2v3m0 14v3M2 12h3m14 0h3m-3.5-6.5l-2.1 2.1m-8.8 8.8l-2.1 2.1m0-13l2.1 2.1m8.8 8.8l2.1 2.1" />
+        <rect x="4" y="4" width="16" height="16" />
+        <rect x="9" y="9" width="6" height="6" />
+        <line x1="9" y1="1" x2="9" y2="4" />
+        <line x1="15" y1="1" x2="15" y2="4" />
+        <line x1="9" y1="20" x2="9" y2="23" />
+        <line x1="15" y1="20" x2="15" y2="23" />
+        <line x1="20" y1="9" x2="23" y2="9" />
+        <line x1="20" y1="14" x2="23" y2="14" />
+        <line x1="1" y1="9" x2="4" y2="9" />
+        <line x1="1" y1="14" x2="4" y2="14" />
       </svg>
     ),
   },
   {
-    slug: "staff-augmentation",
-    title: "Staff Augmentation",
+    slug: "website-development",
+    title: "Website Development",
     description:
-      "Senior engineers who seamlessly integrate into your current engineering culture and sprint cadences. Autonomous execution, clean pull requests, and instant velocity without onboarding drag.",
-    tags: "Dedicated · Embedded · Remote",
+      "High-throughput enterprise marketing sites and web applications built in Next.js and TypeScript. Sub-second load times, responsive perfection, and zero technical debt.",
+    tags: "Next.js · React · Full-Stack",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        <circle cx="12" cy="12" r="10" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
       </svg>
     ),
   },
   {
-    slug: "qa-devops",
-    title: "QA & DevOps",
+    slug: "mobile-app-development",
+    title: "Mobile App Development",
     description:
-      "Rock-solid delivery infrastructure. Automated test harnesses, hardened container orchestration, zero-downtime deployment workflows, and comprehensive real-time observability telemetry.",
-    tags: "CI/CD · Testing · Infrastructure",
+      "Fluid 60fps iOS and Android applications built with Flutter and React Native. Offline-first local state, biometric security, and responsive touch ergonomics.",
+    tags: "iOS · Android · Flutter · React Native",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        <rect x="5" y="2" width="14" height="20" />
+        <line x1="12" y1="18" x2="12.01" y2="18" />
+      </svg>
+    ),
+  },
+  {
+    slug: "digital-marketing",
+    title: "Digital Marketing",
+    description:
+      "Data-driven paid media, Google Ads, Meta Ads, server-side CAPI tracking, and Conversion Rate Optimization (CRO) engineered for positive return on ad spend.",
+    tags: "PPC · Paid Social · Attribution · CRO",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
+        <line x1="18" y1="20" x2="18" y2="10" />
+        <line x1="12" y1="20" x2="12" y2="4" />
+        <line x1="6" y1="20" x2="6" y2="14" />
+      </svg>
+    ),
+  },
+  {
+    slug: "social-media-marketing",
+    title: "Social Media Marketing",
+    description:
+      "Executive thought leadership, short-form video creative, and active community engagement across LinkedIn, X, Instagram, and TikTok that turns followers into clients.",
+    tags: "LinkedIn · X · Short-Form Video · Community",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
       </svg>
     ),
   },
@@ -75,16 +112,16 @@ export function ServicesSection() {
             002 / Services
           </p>
           <h2 className="text-[40px] sm:text-[48px] font-light tracking-tight text-[#F0EDE8]">
-            We build things people use.
+            What we do.
           </h2>
           <p className="text-[16px] text-[#888888] mt-3 font-normal">
-            Not slide decks. Not wireframes. Actual products.
+            End-to-end digital engineering, intelligent automation, and measurable growth.
           </p>
         </div>
       </Reveal>
 
-      {/* 2-column grid of 4 cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Responsive grid of 6 cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {SERVICES.map((service, idx) => (
           <Reveal key={service.slug} delay={idx * 100} direction="up" scale>
             <Link
