@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     const receiverEmail =
       process.env.CONTACT_RECEIVER_EMAIL ||
       process.env.SMTP_TO_EMAIL ||
-      "ayaansheikh061@gmail.com";
+      "codedwayofficial@gmail.com, ayaansheikh061@gmail.com";
 
     // 3. Subject with strict [Codedway] label
     const emailSubject = `[Codedway] New Project Brief: ${fullName.trim()}${company ? ` (${company.trim()})` : ""}`;

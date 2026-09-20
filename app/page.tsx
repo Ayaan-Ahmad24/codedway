@@ -11,9 +11,9 @@ import { JournalPreviewSection } from "@/components/sections/home/JournalPreview
 import { CallToActionSection } from "@/components/sections/home/CallToActionSection";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Boutique Software House | Custom AI & Enterprise Product Engineering",
+  title: "Enterprise Digital Engineering & AI Systems",
   description:
-    "Codedway is a boutique software house in Lahore partnering with global enterprises and high-growth ventures to engineer scalable web apps, custom AI architectures, and fault-tolerant cloud systems.",
+    "Codedway is a tier-1 enterprise digital engineering firm in Lahore partnering with global enterprises and high-growth ventures to engineer scalable web apps, custom AI architectures, mobile applications, and high-performance digital systems.",
   canonical: "/",
 });
 
@@ -22,7 +22,7 @@ const HOME_FAQS = [
   {
     question: "What services does Codedway provide?",
     answer:
-      "Codedway is a boutique software house providing full-lifecycle product engineering, practical AI & LLM integration, dedicated staff augmentation, and automated QA & DevOps infrastructure.",
+      "Codedway is an enterprise digital engineering firm providing 6 core capabilities: Search Engine Optimization (SEO), AI Automation & Agents, Website Development, Mobile App Development, Digital Marketing, and Social Media Marketing.",
   },
   {
     question: "How does Codedway partner with product teams?",
@@ -32,7 +32,7 @@ const HOME_FAQS = [
   {
     question: "What technical stack does Codedway specialize in?",
     answer:
-      "Our core engineering stack spans React, Next.js, Node.js, TypeScript, Python, Flutter, Django, Supabase, AWS IoT, OpenAI, Stripe, and Docker.",
+      "Our core engineering stack spans React, Next.js 14, Node.js, TypeScript, Python, Flutter, React Native, Supabase, AWS, Google Cloud, Meta CAPI, and Enterprise AI LLM integrations.",
   },
 ];
 

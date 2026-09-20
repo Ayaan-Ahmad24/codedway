@@ -28,7 +28,7 @@
 
 ## ⚡ Overview
 
-Codedway 2.0 is the digital headquarters for **Codedway**, a boutique software engineering house specializing in production-grade cloud architectures, AI & LLM integration, high-scale web systems, and dedicated engineering pods.
+Codedway 2.0 is the digital headquarters for **Codedway**, an enterprise digital engineering firm specializing in production-grade cloud architectures, AI & LLM integration, high-scale web systems, and dedicated engineering pods.
 
 ### Key Highlights
 - **100% Static / Server-Side Generation (SSG)**: Blazing fast load times with pre-rendered pages.

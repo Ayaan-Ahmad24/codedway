@@ -32,12 +32,12 @@ export function PortfolioHeroSection({
             <Link href="/" className="hover:text-[#888888] transition-colors">
               HOME
             </Link>{" "}
-            / <span className="text-[#888888]">WORK</span>
+            / <span className="text-[#888888]">CASE STUDIES</span>
           </nav>
           <div className="inline-flex items-center space-x-2 border border-[#222222] bg-[#111111] px-3.5 py-1.5">
             <span className="w-1.5 h-1.5 bg-accentLime animate-pulse" />
             <span className="text-[11px] uppercase tracking-widest text-accentLime font-mono font-medium">
-              SELECTED WORKS · 2021–2026
+              CASE STUDIES · 2021–2026
             </span>
           </div>
         </div>

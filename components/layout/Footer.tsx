@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
+import { CodedwayLogo } from "@/components/ui/CodedwayLogo";
 
 export function Footer() {
   return (
@@ -11,17 +12,18 @@ export function Footer() {
           <div className="md:col-span-1">
             <Link
               href="/"
-              className="text-[#F0EDE8] font-medium text-[16px] tracking-tight mb-4 inline-block hover:text-[#C8FF57] transition-colors"
+              className="inline-block mb-4 hover:opacity-90 transition-opacity"
+              aria-label="Codedway Home"
             >
-              {siteConfig.name}
+              <CodedwayLogo size={32} showWordmark={true} />
             </Link>
-            <p className="text-[13px] text-[#555555] max-w-xs leading-relaxed mb-6">
-              Senior software engineering house. Disciplined craft, production architectures.
+            <p className="text-[13px] text-[#777777] max-w-xs leading-relaxed mb-6">
+              Enterprise software engineering & digital transformation firm. Disciplined craft, production architectures.
             </p>
 
             {/* Machine-readable NAP for GEO */}
             <div
-              className="text-[11px] text-[#444444] font-mono leading-relaxed space-y-1"
+              className="text-[11px] text-[#555555] font-mono leading-relaxed space-y-1.5"
               itemScope
               itemType="https://schema.org/LocalBusiness"
             >
@@ -38,9 +40,18 @@ export function Footer() {
                 <a
                   href={`mailto:${siteConfig.email}`}
                   itemProp="email"
-                  className="hover:text-[#888888] transition-colors"
+                  className="hover:text-accentLime transition-colors"
                 >
                   {siteConfig.email}
+                </a>
+              </div>
+              <div>
+                <a
+                  href={`tel:${siteConfig.phone}`}
+                  itemProp="telephone"
+                  className="hover:text-accentLime transition-colors"
+                >
+                  {siteConfig.phone}
                 </a>
               </div>
             </div>
@@ -80,13 +91,13 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Col 3: Work */}
+            {/* Col 3: Case Studies */}
             <div>
               <h4 className="text-[11px] uppercase tracking-widest text-[#666666] font-mono mb-4">
-                Work
+                Case Studies
               </h4>
               <ul className="text-[13px] text-[#888888] space-y-3 font-normal">
-                {siteConfig.footerNav.work.map((item) => (
+                {siteConfig.footerNav.caseStudies.map((item) => (
                   <li key={item.label}>
                     <Link href={item.href} className="hover:text-[#F0EDE8] transition-colors">
                       {item.label}
@@ -118,23 +129,43 @@ export function Footer() {
         <div className="w-full border-t border-[#1A1A1A] my-8" />
 
         {/* Bottom row */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#444444] font-mono">
-          <div>&copy; 2026 {siteConfig.name}. Built by us, for you.</div>
-          <div className="flex items-center gap-6">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#555555] font-mono">
+          <div>&copy; 2026 {siteConfig.name}. Enterprise Engineering.</div>
+          <div className="flex items-center flex-wrap gap-4 sm:gap-6">
+            <a
+              href={siteConfig.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-accentLime transition-colors"
+            >
+              Instagram
+            </a>
+            <span>·</span>
+            <a
+              href={siteConfig.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-accentLime transition-colors"
+            >
+              Facebook
+            </a>
+            <span>·</span>
+            <a
+              href={siteConfig.social.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-accentLime transition-colors"
+            >
+              X (Twitter)
+            </a>
+            <span>·</span>
             <a
               href={siteConfig.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#888888] transition-colors"
+              className="hover:text-accentLime transition-colors"
             >
               LinkedIn
-            </a>
-            <span>·</span>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="hover:text-[#888888] transition-colors"
-            >
-              {siteConfig.email}
             </a>
           </div>
         </div>

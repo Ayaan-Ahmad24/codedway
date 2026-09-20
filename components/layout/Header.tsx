@@ -4,13 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/siteConfig";
+import { CodedwayLogo } from "@/components/ui/CodedwayLogo";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
   const navLinks = [
-    { label: "Work", href: "/case-studies", active: pathname.startsWith("/case-studies") },
+    { label: "Case Studies", href: "/case-studies", active: pathname.startsWith("/case-studies") },
     { label: "Services", href: "/services", active: pathname.startsWith("/services") },
     { label: "About", href: "/about", active: pathname.startsWith("/about") },
     { label: "Blog", href: "/blog", active: pathname.startsWith("/blog") },
@@ -19,16 +20,17 @@ export function Header() {
   return (
     <nav className="fixed top-0 left-0 w-full bg-[#0C0C0C]/95 backdrop-blur-md z-50 border-b border-[#1A1A1A]">
       <div className="max-w-[1560px] mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
-        {/* Left: Wordmark & Technical Monogram */}
+        {/* Left: Official CW Logo & Technical Identifier */}
         <div className="flex items-center space-x-6">
           <Link
             href="/"
-            className="text-[#F0EDE8] font-medium text-[16px] tracking-tight hover:text-accentLime transition-colors"
+            className="group flex items-center hover:opacity-90 transition-opacity"
+            aria-label="Codedway Home"
           >
-            {siteConfig.name}
+            <CodedwayLogo size={32} showWordmark={true} />
           </Link>
           <span className="hidden sm:inline-block text-[11px] font-mono uppercase text-[#555555] tracking-widest border-l border-[#222222] pl-4 select-none">
-            CODEDWAY_V2.0
+            ENTERPRISE_V2.0
           </span>
         </div>
 

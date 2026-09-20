@@ -67,7 +67,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
   const shortName = frontmatter.title.split("—")[0].trim();
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: "Home", item: "/" },
-    { name: "Work", item: "/case-studies" },
+    { name: "Case Studies", item: "/case-studies" },
     { name: shortName, item: `/case-studies/${frontmatter.slug}` },
   ]);
 

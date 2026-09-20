@@ -72,7 +72,15 @@ export function constructMetadata({
       title: metaTitle,
       description,
       images: [fullOgImage],
-      creator: "@codedway",
+      creator: "@codedway_com",
+    },
+    icons: {
+      icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/favicon.svg", type: "image/svg+xml" },
+      ],
+      shortcut: "/icon.svg",
+      apple: "/icon.svg",
     },
   };
 }
@@ -86,7 +94,7 @@ export function getOrganizationSchema() {
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/images/logo.png`,
+    logo: `${siteConfig.url}/images/logo.svg`,
     description: siteConfig.description,
     email: siteConfig.email,
     telephone: siteConfig.phone,
@@ -98,7 +106,13 @@ export function getOrganizationSchema() {
       postalCode: siteConfig.address.postalCode,
       addressCountry: siteConfig.address.addressCountry,
     },
-    sameAs: [siteConfig.social.linkedin, siteConfig.social.twitter, siteConfig.social.github],
+    sameAs: [
+      siteConfig.social.instagram,
+      siteConfig.social.facebook,
+      siteConfig.social.twitter,
+      siteConfig.social.linkedin,
+      siteConfig.social.github,
+    ],
   };
 }
 

@@ -98,4 +98,24 @@ export const mdxComponents = {
     );
   },
   hr: () => <hr className="border-t border-[#222222] my-12" />,
+  img: ({ src = "", alt = "", ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <figure className="my-10">
+      <div className="border border-[#262626] bg-[#111111] overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={alt}
+          className="w-full h-auto object-cover max-h-[520px]"
+          loading="lazy"
+          {...props}
+        />
+      </div>
+      {alt && (
+        <figcaption className="mt-3 text-[12px] font-mono text-[#888888] flex items-center gap-2">
+          <span className="w-1.5 h-1.5 bg-[#C8FF57]" />
+          <span>FIGURE // {alt}</span>
+        </figcaption>
+      )}
+    </figure>
+  ),
 };

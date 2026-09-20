@@ -1,0 +1,151 @@
+---
+title: "Enterprise Fintech Engine — High-Throughput Settlement & Cloud Scale"
+slug: "enterprise-fintech-scale"
+metaTitle: "Enterprise Fintech Architecture Case Study | Codedway"
+metaDescription: "How Codedway engineered a fault-tolerant payment settlement engine processing 45,000 TPS with sub-15ms latency for Apex Payments."
+ogImage: "/images/architecture-diagram.jpg"
+client: "Apex Payments Ltd"
+industry: "Enterprise Fintech & Digital Banking"
+services:
+  - "Website Development"
+  - "AI Automation"
+  - "SEO"
+results:
+  - "Sub-15ms settlement latency across all regions"
+  - "99.999% SLA uptime with zero data loss"
+  - "45,000 transactions per second sustained throughput"
+statusBadge: "PRODUCTION LIVE"
+indexNumber: "001"
+monogram: "AP"
+order: 1
+categoryBadge: "FINTECH // CLOUD ARCHITECTURE"
+filterCategories:
+  - "WEB"
+  - "AI & ML"
+  - "INFRA"
+subtitle: "Architecting a distributed settlement backbone capable of processing 45,000 TPS with zero reconciliation anomalies."
+publishedAt: "2026-02-10"
+metrics:
+  - label: "Settlement Latency"
+    value: "<15ms"
+  - label: "Throughput"
+    value: "45k TPS"
+  - label: "Uptime SLA"
+    value: "99.999%"
+  - label: "Discrepancy Rate"
+    value: "0.000%"
+stack:
+  - "Next.js 14"
+  - "TypeScript"
+  - "Node.js"
+  - "Redis"
+  - "PostgreSQL"
+  - "Docker"
+  - "AWS EKS"
+heroTitle:
+  line1: "Real-Time Payment"
+  line2: "Settlement Engine"
+  accent: "At Global Scale."
+metadataStrip:
+  client: "Apex Payments Ltd"
+  timeline: "6 Months"
+  role: "Principal Engineering Pod"
+telemetry:
+  screen: "PRIMARY_SETTLEMENT_CLUSTER"
+  latency: "14.2ms"
+  status: "NOMINAL"
+  loc: "48.2k"
+  enc: "AES-256-GCM"
+  title: "Apex Settlement Telemetry"
+  subtitle: "Live Cluster Node 04 · Frankfurt & Singapore"
+problem:
+  headline: "Legacy batch architecture was collapsing under peak institutional traffic spikes."
+  paragraphs:
+    - "Apex Payments operated a centralized monolith with synchronous database locks. As institutional transaction volume surged past 10,000 requests per second, settlement queues experienced p99 latency spikes exceeding 850ms, triggering timeout cascades."
+    - "Engineering leadership required an uncompromising re-architecture: transition to an event-driven distributed ledger capable of sub-15ms settlements, automated ledger reconciliation, and multi-region disaster recovery."
+  stats:
+    - value: "850ms"
+      label: "Legacy p99 Latency"
+    - value: "3.2%"
+      label: "Timeout Failure Rate"
+    - value: "48h"
+      label: "Manual Audit Lag"
+approach:
+  headline: "Re-platforming onto an asynchronous event-sourced streaming backbone."
+  phases:
+    - phase: "01"
+      title: "Core Ingestion & Partitioning"
+      desc: "Architected a zero-copy ingestion layer in Node.js & TypeScript, partitioning incoming transaction streams by institutional tenant ID."
+      tag: "INGEST_LAYER"
+    - phase: "02"
+      title: "Memory-First Settlement Ledger"
+      desc: "Implemented distributed Redis cluster state machines with write-ahead logs, ensuring ledger mutations execute in sub-millisecond memory intervals."
+      tag: "STATE_ENGINE"
+    - phase: "03"
+      title: "Asynchronous Persistence & Audit"
+      desc: "De-coupled long-term durability by committing batches to PostgreSQL partitioned tables with cryptographic SHA-256 integrity trees."
+      tag: "AUDIT_PIPELINE"
+features:
+  - title: "Deterministic State Transitions"
+    desc: "Every transaction produces an immutable event record, eliminating race conditions during simultaneous deposit and withdrawal events."
+    tech: "Event Sourcing & CQRS"
+  - title: "Multi-Region Hot Failover"
+    desc: "Active-active deployment across AWS Frankfurt and Singapore with real-time cross-region state replication under 35ms."
+    tech: "AWS Global Accelerator"
+  - title: "Real-Time Fraud Telemetry"
+    desc: "In-stream heuristic anomaly detection flags suspicious settlement patterns in under 4 milliseconds."
+    tech: "AI Automation & Heuristics"
+resultsData:
+  stats:
+    - value: "<15ms"
+      label: "Verified p99 Latency"
+    - value: "45,000"
+      label: "Peak Transactions / Sec"
+    - value: "0"
+      label: "Ledger Reconciliation Discrepancies"
+    - value: "99.999%"
+      label: "Uptime Across 12 Months"
+  quote:
+    text: "Codedway re-architected our core transaction pipeline in 6 months without a single minute of downtime. Their technical precision is unmatched."
+    author: "Chief Technology Officer, Apex Payments"
+---
+
+# Technical Deep Dive & System Architecture
+
+## Distributed Architecture Overview
+
+The core objective of the Apex Payments project was to transition from synchronous locking mechanisms to an asynchronous, event-driven ledger.
+
+![Apex Real-Time Settlement Architecture](/images/architecture-diagram.jpg)
+
+### Key Architectural Invariants
+
+- **Idempotency Keys**: Every inbound request is assigned a unique UUIDv7 idempotency token cached in distributed Redis with a 24-hour expiration. Duplicate submissions return the cached response without re-executing ledger logic.
+- **Partitioned Concurrency**: Transaction queues are partitioned by institutional account ID. Events for account A and account B are processed concurrently across separate worker pods, while events for account A are guaranteed strict FIFO ordering.
+- **Zero-Downtime Migration**: We utilized a shadow-pipeline deployment strategy where new event processors consumed live mirror streams for 30 days before cutover.
+
+![Live Telemetry & Transaction Dashboard](/images/dashboard-analytics.jpg)
+
+---
+
+## Developer Reference: How to Add a New Case Study
+
+To add a new Case Study to Codedway, follow these guidelines:
+
+1. **Create an MDX file** inside `content/case-studies/` named after your slug (e.g. `your-project-slug.mdx`).
+2. **Include the full frontmatter schema**:
+   - `client`, `industry`, `services`, `results`
+   - `statusBadge`, `indexNumber`, `monogram`, `order`, `categoryBadge`, `filterCategories`
+   - `subtitle`, `metrics` (array of label/value pairs)
+   - `heroTitle` (`line1`, `line2`, `accent`)
+   - `metadataStrip` (`client`, `timeline`, `role`)
+   - `telemetry` (`screen`, `latency`, `status`, `loc`, `enc`, `title`, `subtitle`)
+   - `problem` (`headline`, `paragraphs`, `stats`)
+   - `approach` (`headline`, `phases`)
+   - `features` (`title`, `desc`, `tech`)
+   - `resultsData` (`stats`, `quote`)
+3. **Embed Visuals**:
+   - Save your architecture diagrams and screenshots into `public/images/`.
+   - Embed using `![Diagram Title](/images/your-image.jpg)`.
+4. **Deploy**:
+   - The Case Studies index (`/case-studies`) and detail pages (`/case-studies/[slug]`) automatically regenerate and index your new case study statically!

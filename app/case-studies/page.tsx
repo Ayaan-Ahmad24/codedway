@@ -4,7 +4,7 @@ import { constructMetadata, getBreadcrumbSchema, getCollectionPageSchema } from 
 import { PortfolioIndexContainer } from "@/components/sections/portfolio/PortfolioIndexContainer";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Selected Work & Case Studies",
+  title: "Case Studies",
   description:
     "Explore Codedway's engineering case studies across fintech, autonomous logistics, cognitive search, headless commerce, and healthtech.",
   canonical: "/case-studies",
@@ -16,11 +16,11 @@ export default async function CaseStudiesPage() {
 
   const breadcrumbs = [
     { name: "Home", item: "/" },
-    { name: "Work", item: "/case-studies" },
+    { name: "Case Studies", item: "/case-studies" },
   ];
 
   const collectionSchema = getCollectionPageSchema({
-    title: "Selected Work & Case Studies | Codedway",
+    title: "Case Studies | Codedway",
     description:
       "Explore Codedway's engineering case studies across fintech, autonomous logistics, cognitive search, headless commerce, and healthtech.",
     url: "/case-studies",

@@ -9,22 +9,10 @@ interface ArticleItem {
 
 const ARTICLES: ArticleItem[] = [
   {
-    slug: "cut-api-latency-redis",
-    category: "Engineering",
-    title: "How we cut API response time by 60% using Redis caching",
-    meta: "Oct 24, 2025 · 6 min read",
-  },
-  {
-    slug: "ai-integrations-b2b-saas-2025",
-    category: "Artificial Intelligence",
-    title: "AI integrations that actually make sense for B2B SaaS in 2025",
-    meta: "Nov 12, 2025 · 8 min read",
-  },
-  {
-    slug: "the-real-cost-of-technical-debt",
+    slug: "example-blog",
     category: "Architecture",
-    title: "The honest cost of technical debt — and how to pay it down",
-    meta: "Dec 03, 2025 · 5 min read",
+    title: "The Complete Engineering Playbook: Building Resilient Enterprise Systems & AI Automation",
+    meta: "Mar 15, 2026 · 8 min read",
   },
 ];
 

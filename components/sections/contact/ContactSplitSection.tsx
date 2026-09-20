@@ -26,26 +26,59 @@ export function ContactSplitSection() {
                     Email
                   </span>
                   <a
-                    href="mailto:enquiries@codedway.com"
+                    href="mailto:codedwayofficial@gmail.com"
                     className="text-sm font-medium text-[#F0EDE8] hover:text-accentLime hover:underline underline-offset-4 decoration-accentLime transition-all"
                   >
-                    enquiries@codedway.com
+                    codedwayofficial@gmail.com
                   </a>
                 </div>
 
-                {/* LinkedIn row */}
+                {/* Phone row */}
                 <div className="py-4 border-b border-[#1A1A1A] flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                   <span className="text-xs font-mono uppercase tracking-wider text-[#555555] w-28">
-                    LinkedIn
+                    Phone
                   </span>
                   <a
-                    href="https://linkedin.com/company/codedway"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="tel:+923149344093"
                     className="text-sm font-medium text-[#F0EDE8] hover:text-accentLime hover:underline underline-offset-4 decoration-accentLime transition-all"
                   >
-                    linkedin.com/company/codedway
+                    +92 314 9344093
                   </a>
+                </div>
+
+                {/* Social Channels row */}
+                <div className="py-4 border-b border-[#1A1A1A] flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#555555] w-28">
+                    Socials
+                  </span>
+                  <div className="flex items-center gap-3 text-sm font-medium text-[#F0EDE8]">
+                    <a
+                      href="https://www.instagram.com/codedwayofficial/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-accentLime transition-colors"
+                    >
+                      Instagram
+                    </a>
+                    <span className="text-[#333333]">·</span>
+                    <a
+                      href="https://www.facebook.com/profile.php?id=61594073896496"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-accentLime transition-colors"
+                    >
+                      Facebook
+                    </a>
+                    <span className="text-[#333333]">·</span>
+                    <a
+                      href="https://x.com/codedway_com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-accentLime transition-colors"
+                    >
+                      X
+                    </a>
+                  </div>
                 </div>
 
                 {/* Based in row */}
