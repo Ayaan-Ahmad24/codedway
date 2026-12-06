@@ -50,6 +50,8 @@ export function HeroStudio() {
           </div>
         </div>
 
+        <div aria-hidden="true" className="mark-slot mark-slot--hero" data-orb-anchor="" data-tone="dark" />
+
         <dl className="hero-studio__facts">
           <div>
             <dt>Based in</dt>

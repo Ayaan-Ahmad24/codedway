@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/navigation/SiteHeader'
+import { SmoothScroll } from '@/components/studio/SmoothScroll'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { getSiteUrl, isIndexableProduction } from '@/lib/env'
 
@@ -63,6 +64,7 @@ export default function FrontendLayout({ children }: { children: ReactNode }) {
             <SiteHeader />
             <div id="main-content" tabIndex={-1}>{children}</div>
             <SiteFooter />
+            <SmoothScroll />
           </div>
         </ThemeProvider>
       </body>

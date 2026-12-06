@@ -13,8 +13,9 @@ import { TiltCard } from './TiltCard'
 
 export function ServicesSection() {
   return (
-    <section aria-labelledby="services-title" className="studio-section" id="services">
-      <div className="studio-container">
+    <section aria-labelledby="services-title" className="studio-section tone-light" id="services">
+      <div className="studio-container services-shell">
+        <div aria-hidden="true" className="mark-slot mark-slot--services" data-orb-anchor="" data-tone="light" />
         <Reveal className="studio-heading">
           <h2 className="studio-title" id="services-title">
             Six ways we help you ship.
@@ -44,7 +45,7 @@ export function WorkSection({
   if (!projects.length) return null
 
   return (
-    <section aria-labelledby="work-title" className="studio-section studio-section--night" id="work">
+    <section aria-labelledby="work-title" className="studio-section studio-section--night tone-dark" id="work">
       <div className="studio-container">
         <Reveal className="studio-heading studio-heading--split">
           <h2 className="studio-title" id="work-title">
@@ -120,7 +121,7 @@ export function WorkGrid({
 
 export function ProcessSection() {
   return (
-    <section aria-labelledby="process-title" className="studio-section" id="process">
+    <section aria-labelledby="process-title" className="studio-section tone-light" id="process">
       <div className="studio-container process">
         <div className="process__intro">
           <h2 className="studio-title" id="process-title">
@@ -169,7 +170,7 @@ export function VoicesSection({ testimonials }: { testimonials: readonly Showcas
   const [lead, ...rest] = testimonials
 
   return (
-    <section aria-labelledby="voices-title" className="studio-section" id="clients">
+    <section aria-labelledby="voices-title" className="studio-section tone-dark" id="clients">
       <div className="studio-container">
         <h2 className="visually-hidden" id="voices-title">
           What clients say
@@ -221,7 +222,7 @@ export function PricingSection({ plans }: { plans: readonly PricingPlan[] }) {
   if (!plans.length) return null
 
   return (
-    <section aria-labelledby="pricing-title" className="studio-section studio-section--raised" id="pricing">
+    <section aria-labelledby="pricing-title" className="studio-section studio-section--raised tone-light" id="pricing">
       <div className="studio-container">
         <Reveal className="studio-heading">
           <h2 className="studio-title" id="pricing-title">
@@ -245,7 +246,7 @@ export function PricingSection({ plans }: { plans: readonly PricingPlan[] }) {
                 ))}
               </ul>
               <Link
-                className={plan.featured ? 'studio-button studio-button--outline' : 'studio-button studio-button--outline'}
+                className="studio-button studio-button--outline"
                 href={`/contact?plan=${encodeURIComponent(plan.name)}`}
               >
                 Get a quote
@@ -260,15 +261,16 @@ export function PricingSection({ plans }: { plans: readonly PricingPlan[] }) {
 
 export function FaqSection() {
   return (
-    <section aria-labelledby="faq-title" className="studio-section" id="faq">
+    <section aria-labelledby="faq-title" className="studio-section tone-light" id="faq">
       <div className="studio-container faq">
-        <div>
+        <div className="faq__aside">
           <h2 className="studio-title" id="faq-title">
             Questions clients ask first.
           </h2>
           <p className="studio-lede">
             Anything else, email <a className="text-link" href={`mailto:${siteFacts.email}`}>{siteFacts.email}</a>.
           </p>
+          <div aria-hidden="true" className="mark-slot mark-slot--faq" data-orb-anchor="" data-tone="light" />
         </div>
         <div className="faq__list">
           {faqs.map((item, index) => (
@@ -288,9 +290,10 @@ export function FaqSection() {
 
 export function ClosingSection() {
   return (
-    <section aria-labelledby="closing-title" className="closing" id="start">
+    <section aria-labelledby="closing-title" className="closing tone-dark" id="start">
       <Spotlight className="closing__inner">
         <div className="studio-container closing__content">
+          <div aria-hidden="true" className="mark-slot mark-slot--closing" data-orb-anchor="" data-tone="dark" />
           <h2 className="closing__title" id="closing-title">
             Have something to build?
           </h2>

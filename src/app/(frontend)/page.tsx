@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 
 import { HeroStudio } from '@/components/studio/HeroStudio'
+import { KineticBand } from '@/components/studio/KineticBand'
+import { MarkStage } from '@/components/studio/MarkStage'
 import {
   ClosingSection,
   FaqSection,
@@ -165,12 +167,14 @@ export default async function HomePage() {
       <script dangerouslySetInnerHTML={{ __html: structuredData }} type="application/ld+json" />
       <HeroStudio />
       <ServicesSection />
+      <KineticBand />
       <WorkSection projects={work} stats={stats} />
       <ProcessSection />
       <VoicesSection testimonials={voices} />
       <PricingSection plans={plans} />
       <FaqSection />
       <ClosingSection />
+      <MarkStage />
     </main>
   )
 }

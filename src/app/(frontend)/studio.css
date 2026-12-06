@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · theme: brand (Codedway lime on charcoal, kept) · genre: atmospheric · redesign: full · shape: Stage hero over a working index · signature: the live signal field behind the hero · built: the project */
+/* Hallmark · v2.0.0 · theme: brand (Codedway lime on charcoal, kept) · genre: atmospheric · redesign: full · shape: Stage hero over a working index · signature: the 3D CW mark that docks into each band and changes material light to dark · built: the project */
 /* critique: one accent, night bands for drama, light canvas for reading; every motion is transform or opacity with a still fallback */
 /* waive 80 · work-card covers are code-drawn stand-ins for sample projects; real screenshots replace them from the CMS */
 /* waive 44c, 79 · the hero is min(100svh) tall with the copy centred; the linter measured mid-entrance, before the word-rise finished */
@@ -2046,4 +2046,263 @@
 .form-panel input,
 .form-panel select {
   background: var(--color-canvas);
+}
+
+/* ---------- Section tones: light and dark bands mixed on one page ---------- */
+
+.tone-light {
+  --color-canvas: var(--color-ivory);
+  --color-surface: var(--color-white);
+  --color-alternate: var(--color-stone);
+  --color-text: var(--color-charcoal);
+  --color-secondary: var(--color-slate);
+  --color-border: var(--color-light-border);
+  --color-focus: var(--color-light-focus);
+  background: var(--color-canvas);
+  color: var(--color-text);
+  color-scheme: light;
+}
+
+.tone-light.studio-section--raised {
+  background: var(--color-alternate);
+}
+
+.tone-dark {
+  --color-canvas: var(--color-night);
+  --color-surface: var(--color-night-raised);
+  --color-alternate: var(--color-night-alternate);
+  --color-text: var(--color-night-text);
+  --color-secondary: var(--color-night-muted);
+  --color-border: var(--color-night-border);
+  --color-focus: var(--color-lime);
+  background: var(--color-canvas);
+  color: var(--color-text);
+  color-scheme: dark;
+}
+
+/* ---------- 3D mark: slots the fixed WebGL object docks into ---------- */
+
+.mark-object {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--motion-ease);
+}
+
+.mark-object[data-ready='true'] {
+  opacity: 1;
+}
+
+.mark-slot {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .mark-slot {
+    display: block;
+    aspect-ratio: 110 / 57;
+    /* Still fallback for no WebGL or no script: the flat mark, hidden once the 3D one is live. */
+    background: url('/brand/codedway-mark.svg') center / contain no-repeat;
+    opacity: 0.9;
+  }
+
+  html[data-mark='on'] .mark-slot {
+    background: none;
+  }
+
+  .hero-studio__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .hero-studio__facts {
+    grid-column: 1 / -1;
+  }
+
+  .hero-studio__title {
+    font-size: clamp(3.25rem, 8.4vw, 8.25rem);
+  }
+
+  .mark-slot--hero {
+    width: 100%;
+    max-width: 30rem;
+    justify-self: end;
+  }
+
+  .services-shell {
+    position: relative;
+  }
+
+  .mark-slot--services {
+    position: absolute;
+    top: 0;
+    right: clamp(1.25rem, 4vw, 2.5rem);
+    width: min(22rem, 28%);
+  }
+
+  .faq__aside {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+
+  .mark-slot--faq {
+    width: min(20rem, 80%);
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .closing__content {
+    position: relative;
+  }
+
+  .mark-slot--closing {
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 2.5rem);
+    bottom: clamp(3rem, 7vw, 6rem);
+    width: min(22rem, 28%);
+  }
+}
+
+/* ---------- Kinetic type band ---------- */
+
+.kinetic {
+  overflow: clip;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--color-lime);
+  color: var(--color-charcoal);
+}
+
+.kinetic__row {
+  display: flex;
+  width: max-content;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin: 0;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: clamp(3.5rem, 11vw, 10rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+.kinetic__row--right {
+  translate: -18% 0;
+}
+
+.kinetic__word--outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-charcoal);
+}
+
+@supports (animation-timeline: view()) {
+  .kinetic__row--left {
+    animation: kinetic-left linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+
+  .kinetic__row--right {
+    animation: kinetic-right linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+}
+
+@keyframes kinetic-left {
+  from {
+    transform: translate3d(4%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-22%, 0, 0);
+  }
+}
+
+@keyframes kinetic-right {
+  from {
+    transform: translate3d(-8%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(18%, 0, 0);
+  }
+}
+
+/* ---------- Scroll parallax (CSS scroll timelines; static where unsupported) ---------- */
+
+@supports (animation-timeline: view()) {
+  .hero-studio__copy {
+    animation: hero-drift linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+
+  .work-card__media .project-art {
+    height: 116%;
+    margin-top: -8%;
+    animation: art-parallax linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+
+  .studio-section .studio-title {
+    animation: title-drift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
+}
+
+@keyframes hero-drift {
+  to {
+    opacity: 0.15;
+    transform: translate3d(0, -18vh, 0);
+  }
+}
+
+@keyframes art-parallax {
+  from {
+    translate: 0 -7%;
+  }
+
+  to {
+    translate: 0 7%;
+  }
+}
+
+@keyframes title-drift {
+  from {
+    transform: translate3d(0, 3.5rem, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Lenis owns the easing; native smooth scrolling would fight it. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-object {
+    transition: none;
+  }
+
+  .kinetic__row--left,
+  .kinetic__row--right,
+  .hero-studio__copy,
+  .work-card__media .project-art,
+  .studio-section .studio-title {
+    animation: none;
+  }
 }
