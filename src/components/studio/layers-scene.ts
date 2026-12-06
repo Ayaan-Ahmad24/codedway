@@ -1,9 +1,14 @@
 import {
   ACESFilmicToneMapping,
+  AdditiveBlending,
+  BufferAttribute,
+  BufferGeometry,
   CanvasTexture,
   Color,
   DirectionalLight,
   Group,
+  LineBasicMaterial,
+  LineSegments,
   MathUtils,
   Mesh,
   MeshBasicMaterial,
@@ -12,6 +17,8 @@ import {
   PlaneGeometry,
   PMREMGenerator,
   Scene,
+  Sprite,
+  SpriteMaterial,
   SRGBColorSpace,
   Vector3,
   WebGLRenderer,
@@ -32,10 +39,47 @@ const smooth = (value: number) => value * value * (3 - 2 * value)
 /** Eased 0..1 progress of `p` through the window [from, to]. */
 const span = (p: number, from: number, to: number) => smooth(clamp01((p - from) / (to - from)))
 const mix = MathUtils.lerp
+const fract = (value: number) => value - Math.floor(value)
+
+/** A rounded neon frame, drawn once: lime stroke with a soft bloom. */
+function glowFrame(lime: string) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 640
+  canvas.height = 420
+  const ctx = canvas.getContext('2d')
+  if (ctx) {
+    ctx.strokeStyle = lime
+    ctx.shadowColor = lime
+    for (const [width, blur] of [[10, 40], [5, 18], [2.5, 4]] as const) {
+      ctx.lineWidth = width
+      ctx.shadowBlur = blur
+      ctx.beginPath()
+      ctx.roundRect(40, 40, 560, 340, 30)
+      ctx.stroke()
+    }
+  }
+  return canvas
+}
+
+/** A soft round glow for light particles and the halo behind the stack. */
+function glowDot(lime: string) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 128
+  canvas.height = 128
+  const ctx = canvas.getContext('2d')
+  if (ctx) {
+    const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
+    gradient.addColorStop(0, lime)
+    gradient.addColorStop(1, 'transparent')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 128, 128)
+  }
+  return canvas
+}
 
 export interface LayersScene {
   /** Draw one frame. `p` is scroll progress 0..1; `active` the layer in focus, or -1. */
-  render(p: number, active: number, pointerX: number, pointerY: number): void
+  render(p: number, active: number, pointerX: number, pointerY: number, time?: number): void
   resize(width: number, height: number): void
   /** Screen positions for the layer labels, in CSS pixels, with an opacity. */
   labels(): { x: number; y: number; opacity: number }[]
@@ -89,6 +133,56 @@ export function createLayersScene(canvas: HTMLCanvasElement): LayersScene {
     return { focus: 0, group, material, texture }
   })
 
+  // Neon: a frame on every layer, light lines joining the stack's corners,
+  // pulses running up them, a scan beam sweeping through, a halo behind.
+  const frameTexture = new CanvasTexture(glowFrame(palette.lime))
+  frameTexture.colorSpace = SRGBColorSpace
+  const dotTexture = new CanvasTexture(glowDot(palette.lime))
+  dotTexture.colorSpace = SRGBColorSpace
+  const frameGeometry = new PlaneGeometry((W * 640) / 560, (H * 420) / 340)
+  const neon = { blending: AdditiveBlending, depthWrite: false, toneMapped: false, transparent: true } as const
+
+  const frames = layers.map((layer) => {
+    const material = new MeshBasicMaterial({ ...neon, map: frameTexture, opacity: 0 })
+    const mesh = new Mesh(frameGeometry, material)
+    mesh.position.z = DEPTH / 2 + 0.006
+    layer.group.add(mesh)
+    return material
+  })
+
+  const scanMaterial = new MeshBasicMaterial({ ...neon, map: frameTexture, opacity: 0 })
+  const scan = new Mesh(frameGeometry, scanMaterial)
+  tilt.add(scan)
+
+  const corners = [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ].map(([cx = 0, cy = 0]) => new Vector3(cx * (W / 2 - 0.14), cy * (H / 2 - 0.14), 0))
+  const wirePositions = new Float32Array(corners.length * 6)
+  const wireGeometry = new BufferGeometry()
+  wireGeometry.setAttribute('position', new BufferAttribute(wirePositions, 3))
+  const wireMaterial = new LineBasicMaterial({ ...neon, color: new Color(palette.lime), opacity: 0 })
+  tilt.add(new LineSegments(wireGeometry, wireMaterial))
+
+  const packetMaterial = new SpriteMaterial({ ...neon, map: dotTexture, opacity: 0 })
+  const packets = corners.map(() => {
+    const sprite = new Sprite(packetMaterial)
+    sprite.scale.setScalar(0.22)
+    tilt.add(sprite)
+    return sprite
+  })
+
+  const haloMaterial = new SpriteMaterial({ ...neon, map: dotTexture, opacity: 0.16 })
+  const halo = new Sprite(haloMaterial)
+  halo.position.set(0, -0.2, -2.4)
+  halo.scale.set(10, 6.5, 1)
+  scene.add(halo)
+
+  const bottom = new Vector3()
+  const top = new Vector3()
+
   let width = 1
   let height = 1
   let portrait = false
@@ -109,7 +203,7 @@ export function createLayersScene(canvas: HTMLCanvasElement): LayersScene {
     camera.updateProjectionMatrix()
   }
 
-  const render = (p: number, active: number, pointerX: number, pointerY: number) => {
+  const render = (p: number, active: number, pointerX: number, pointerY: number, time = 0) => {
     const tTilt = span(p, 0.02, 0.2)
     const tExplode = span(p, 0.1, 0.28)
     const tRow = span(p, 0.68, 0.82)
@@ -144,6 +238,32 @@ export function createLayersScene(canvas: HTMLCanvasElement): LayersScene {
       layer.material.opacity = mix(1, dimmed, tExplode * (1 - tRow))
     })
 
+    // Neon strength: lit while the layers are apart, a quiet frame when whole.
+    const apart = tExplode * (1 - tRow)
+    layers.forEach((layer, index) => {
+      const base = mix(index === 3 ? 0.35 : 0, 0.28, apart)
+      frames[index]!.opacity = Math.min(1, base + layer.focus * 0.75 * apart + rowWeight * 0.35)
+    })
+
+    wireMaterial.opacity = apart * 0.55
+    packetMaterial.opacity = apart
+    const first = layers[0]!.group
+    const last = layers[layers.length - 1]!.group
+    corners.forEach((corner, k) => {
+      bottom.copy(corner).multiplyScalar(first.scale.x).add(first.position)
+      top.copy(corner).multiplyScalar(last.scale.x).add(last.position)
+      wirePositions.set([bottom.x, bottom.y, bottom.z, top.x, top.y, top.z], k * 6)
+      packets[k]!.position.lerpVectors(bottom, top, fract(time * 0.32 + k * 0.25))
+    })
+    wireGeometry.attributes.position!.needsUpdate = true
+
+    const sweep = fract(time * 0.2)
+    scan.position.set(first.position.x, first.position.y, mix(first.position.z, last.position.z, sweep))
+    scan.scale.setScalar(first.scale.x * 1.02)
+    scanMaterial.opacity = Math.sin(sweep * Math.PI) * apart * 0.85
+
+    haloMaterial.opacity = 0.12 + apart * 0.14 + Math.sin(time * 0.8) * 0.03
+
     renderer.render(scene, camera)
   }
 
@@ -168,6 +288,10 @@ export function createLayersScene(canvas: HTMLCanvasElement): LayersScene {
       layer.texture.dispose()
       layer.material.dispose()
     })
+    frames.forEach((material) => material.dispose())
+    ;[frameTexture, dotTexture, frameGeometry, wireGeometry, wireMaterial, packetMaterial, haloMaterial, scanMaterial].forEach(
+      (resource) => resource.dispose(),
+    )
     body.dispose()
     face.dispose()
     bodyMaterial.dispose()

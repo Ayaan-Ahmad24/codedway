@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { BrandLogo } from '@/components/brand/BrandLogo'
-import { ThemeSelector } from '@/components/theme/ThemeSelector'
 import type { ServiceCategory } from '@/config/navigation'
 import { primaryCallToAction, primaryNavigation } from '@/config/navigation'
 
@@ -197,10 +196,6 @@ export function MobileNavigation({
           </nav>
 
           <div className="mt-2 space-y-4 border-t border-ui-border pt-5">
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-sm font-semibold text-ui-muted">Appearance</span>
-              <ThemeSelector />
-            </div>
             <a
               className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-lime px-5 font-heading text-sm font-bold text-brand-charcoal transition-transform active:scale-[0.98] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ui-focus motion-reduce:transform-none motion-reduce:transition-none"
               href={primaryCallToAction.href}

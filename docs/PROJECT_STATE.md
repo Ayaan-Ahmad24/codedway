@@ -641,3 +641,17 @@ Screenshot artifacts: `outputs/codedway-phase032-desktop-light.png`, `outputs/co
 - Authenticated Development state was renewed through the headed Playwright flow without printing or storing credentials in the repository. Representative Service, Article, Project, and Job were temporarily published only for localhost capture, then restored to drafts/closed state; post-capture anonymous record APIs and detail routes returned 404 before the local server was released.
 - `pnpm typecheck`, `pnpm lint`, and `pnpm build` passed after logo integration. `pnpm test:e2e:cms` could not start because `localhost:3000` became occupied by an unrelated `E:\\customer\\Imran\\Lonex\\website` Next process; it was not stopped or modified. Rerun the focused suite once that external process releases port 3000.
 - Development V1 remains visually audited and functionally unchanged. Existing launch blockers (authentic approved content, legal approval, mailbox/SMTP, Production environment isolation/recovery, administrator rotation, monitoring, and deployment authorization) remain unchanged.
+
+## Frontend Redesign v2 (branch `redesign/frontend-v2`) — 2026-12-07
+
+Status: in progress, local only, not pushed or deployed.
+
+Decisions (owner-approved in chat):
+- Studio design system in `src/app/(frontend)/studio.css`; homepage mixes light and dark bands via `tone-light` / `tone-dark`.
+- **Theme switch removed from the header (desktop and mobile)** at the owner's request. `next-themes` stays with `defaultTheme="system"`, so pages follow the OS colour scheme. `ThemeSelector.tsx` is kept unused in case the control returns. This changes the Phase 06 "Light/Dark/System control in header" decision.
+- Sample content (`src/content/sample.ts`) shows only outside Production until real facts are entered in the CMS.
+- Motion: Lenis smooth scroll (off for touch and reduced motion); CSS scroll-timeline parallax; pinned manifesto word reveal, sideways week cards and stacked process cards.
+- Pinned 3D product scene (`LayersSection`, three.js loaded lazily): the product separates into Plan, Design, Code and Ship layers with neon frames, connectors and a scan beam. It falls back to a plain caption list without script/WebGL or with reduced motion.
+- `NeonLines` canvas background behind the dark bands (layers, week, clients, closing).
+
+Checks: typecheck, lint, production build pass; Hallmark sloplint 0 FAIL. E2E not run (needs auth state and Development DB); `tests/e2e/cms.spec.ts` updated to expect no theme switch.

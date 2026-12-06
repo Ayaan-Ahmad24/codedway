@@ -270,29 +270,20 @@ test('Payload CMS authenticated lifecycle and public revalidation', async ({ con
   }
 })
 
-test('public theme, responsive navigation, metadata, and admin layout remain usable', async ({ page }) => {
+test('system theme, responsive navigation, metadata, and admin layout remain usable', async ({ page }) => {
   await page.setViewportSize({ height: 900, width: 1440 })
   await page.goto('/')
   await expect(page).toHaveTitle(/Codedway/)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^http:\/\/localhost:3000\/?$/)
   expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain('Organization')
 
-  const desktopTheme = page.locator('select[aria-label="Color theme"]:visible')
-  await desktopTheme.selectOption('dark')
-  await expect(page.locator('html')).toHaveClass(/dark/)
-  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#15191B')
-  await page.goto('/services')
-  expect(await page.evaluate(() => localStorage.getItem('codedway-theme'))).toBe('dark')
+  // The header has no theme switch; the site follows the system colour scheme.
+  await expect(page.locator('select[aria-label="Color theme"]')).toHaveCount(0)
 
   await page.setViewportSize({ height: 844, width: 390 })
   await page.goto('/')
   await page.getByRole('button', { name: 'Open navigation' }).click()
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible()
-  const mobileTheme = page.locator('select[aria-label="Color theme"]:visible')
-  await mobileTheme.selectOption('light')
-  await expect(page.locator('html')).not.toHaveClass(/dark/)
-  await mobileTheme.selectOption('system')
-  expect(await page.evaluate(() => localStorage.getItem('codedway-theme'))).toBe('system')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 
   await page.getByRole('button', { name: 'Close navigation' }).click()

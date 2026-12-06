@@ -7,6 +7,7 @@ import type { PricingPlan, ShowcaseProject, ShowcaseTestimonial } from '@/conten
 import { CountUp } from './CountUp'
 import { ArrowIcon, CheckIcon, PlusIcon } from './icons'
 import { Magnetic } from './Magnetic'
+import { NeonLines } from './NeonLines'
 import { ProjectArt } from './ProjectArt'
 import { ServicesIndex } from './ServicesIndex'
 import { Spotlight } from './Spotlight'
@@ -167,7 +168,8 @@ export function VoicesSection({ testimonials }: { testimonials: readonly Showcas
   const [lead, ...rest] = testimonials
 
   return (
-    <section aria-labelledby="voices-title" className="studio-section tone-dark" id="clients">
+    <section aria-labelledby="voices-title" className="studio-section tone-dark neon-host" id="clients">
+      <NeonLines count={5} />
       <div className="studio-container">
         <h2 className="visually-hidden" id="voices-title">
           What clients say
@@ -287,7 +289,8 @@ export function FaqSection() {
 export function ClosingSection() {
   return (
     <section aria-labelledby="closing-title" className="closing tone-dark" id="start">
-      <Spotlight className="closing__inner">
+      <Spotlight className="closing__inner neon-host">
+        <NeonLines count={6} />
         <div className="studio-container closing__content">
           <h2 className="closing__title" id="closing-title">
             Have something to build?

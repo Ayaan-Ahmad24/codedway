@@ -3,6 +3,7 @@
 /* waive 80 · work-card covers are code-drawn stand-ins for sample projects; real screenshots replace them from the CMS */
 /* waive 44c, 79 · the hero is min(100svh) tall with the copy centred; the linter measured mid-entrance, before the word-rise finished */
 /* waive 49b · footer service links wrap in their narrow column at 1024; wrapping is intended there */
+/* waive 59 · pinned scroll scenes sit edge to edge with the bands around them; their own padding sets the rhythm */
 /* waive 1 · ProjectArt draws per-project hues in SVG attributes from a hue number, not from CSS literals */
 
 /* ---------- Layout primitives ---------- */
@@ -2522,4 +2523,20 @@ html.lenis {
   .layers[data-js='live'] .layers__caption {
     transition: none;
   }
+}
+
+/* ---------- Neon lines behind dark bands ---------- */
+
+:where(.neon-host) {
+  position: relative;
+  isolation: isolate;
+}
+
+.neon-lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }

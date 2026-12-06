@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { ServiceCategory } from '@/config/navigation'
 import { featuredServiceLink, primaryCallToAction, primaryNavigation } from '@/config/navigation'
-import { ThemeSelector } from '@/components/theme/ThemeSelector'
 
 import { ChevronIcon, NavigationIcon } from './NavigationIcon'
 
@@ -164,7 +163,6 @@ export function DesktopNavigation({
         })}
       </div>
 
-      <ThemeSelector />
       <a
         className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ui-text px-5 font-heading text-sm font-bold text-ui-canvas transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ui-focus motion-reduce:transform-none motion-reduce:transition-none"
         href={primaryCallToAction.href}

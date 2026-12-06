@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { NeonLines } from './NeonLines'
+
 const layerNames = ['Plan', 'Design', 'Code', 'Ship'] as const
 
 const captions = [
@@ -74,7 +76,13 @@ export function LayersSection() {
           lastCaption = index
           setCaption(index)
         }
-        scene.render(state.p, index >= 1 && index <= 4 ? index - 1 : -1, state.pointerX, state.pointerY)
+        scene.render(
+          state.p,
+          index >= 1 && index <= 4 ? index - 1 : -1,
+          state.pointerX,
+          state.pointerY,
+          reduced ? 0 : performance.now() / 1000,
+        )
         scene.labels().forEach((label, i) => {
           const element = labelRefs.current[i]
           if (!element) return
@@ -133,7 +141,8 @@ export function LayersSection() {
   return (
     <section aria-labelledby="layers-title" className="layers tone-dark"
       data-js={mode === 'list' ? undefined : mode} ref={sectionRef}>
-      <div className="layers__pin">
+      <div className="layers__pin neon-host">
+        <NeonLines count={6} />
         <div aria-hidden="true" className="layers__stage">
           <canvas className="layers__canvas" ref={canvasRef} />
           {layerNames.map((name, index) => (

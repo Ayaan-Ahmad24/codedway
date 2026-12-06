@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react'
 
+import { NeonLines } from './NeonLines'
+
 const manifesto =
   'We take on a few projects at a time. Every one gets a written quote, a working link every Friday, and a clean handover of code, designs and accounts when it ships.'
 
@@ -70,7 +72,8 @@ const week = [
 export function WeekSection() {
   return (
     <section aria-labelledby="week-title" className="hscroll tone-dark" id="week">
-      <div className="hscroll__pin">
+      <div className="hscroll__pin neon-host">
+        <NeonLines />
         <div className="studio-container hscroll__head">
           <h2 className="studio-title" id="week-title">
             A week on a Codedway project.
