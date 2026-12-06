@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 
 import { ContactForm } from '@/components/contact/ContactForm'
-import { Container } from '@/components/layout/container'
-import { Section } from '@/components/layout/section'
-import { Heading, Text } from '@/components/ui/typography'
+import Link from 'next/link'
+
+import { PageHero } from '@/components/studio/PageHero'
+import { processSteps, siteFacts } from '@/config/site'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -25,30 +26,54 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main id="top">
-      <Section spacing="roomy">
-        <Container>
-          <div className="grid gap-14 lg:grid-cols-[minmax(0,0.72fr)_minmax(24rem,1fr)] lg:gap-20">
-            <div>
-              <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-ui-muted">Contact</p>
-              <Heading as={1} className="mt-6 max-w-3xl" size="display">
-                Bring the challenge. We’ll help make the path clear.
-              </Heading>
-              <Text className="mt-7 max-w-xl" muted size="lead">
-                Share what you are working through. We will review the context and respond if Codedway looks like a useful fit.
-              </Text>
-              <Text className="mt-8 max-w-xl" muted>
-                Prefer email? Write to{' '}
-                <a className="font-semibold text-ui-text underline underline-offset-4" href="mailto:hello@codedway.com">
-                  hello@codedway.com
-                </a>.
-              </Text>
-            </div>
-            <div className="border-t border-ui-border pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
-              <ContactForm />
-            </div>
+      <PageHero
+        accentLast
+        lede={`Tell us what you are building. A real person replies ${siteFacts.responseTime}, usually with a time for a free 30‑minute call.`}
+        size="compact"
+        title="Let’s talk about your project."
+      />
+
+      <section aria-label="Contact form" className="page-body">
+        <div className="studio-container split">
+          <div className="split__sticky">
+            <h2 className="studio-title studio-title--small">What happens next</h2>
+            <ol className="next-steps">
+              {processSteps.slice(0, 2).map((step) => (
+                <li key={step.number}>
+                  <span>{step.number}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <dl className="contact-facts">
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a className="text-link" href={`mailto:${siteFacts.email}`}>
+                    {siteFacts.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Hours</dt>
+                <dd>{siteFacts.workingHours}</dd>
+              </div>
+              <div>
+                <dt>Privacy</dt>
+                <dd>
+                  We use your details only to reply. Read the <Link className="text-link" href="/privacy">privacy notice</Link>.
+                </dd>
+              </div>
+            </dl>
           </div>
-        </Container>
-      </Section>
+          <div className="form-panel">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
     </main>
   )
 }

@@ -22,6 +22,7 @@ import {
 } from '@/content/sample'
 import { getPublishedProjects, getPublishedTestimonials } from '@/lib/cms/public-content'
 import { getSiteUrl } from '@/lib/env'
+import { projectToWorkItem } from '@/lib/showcase'
 
 const title = 'Codedway — Web, mobile and AI software studio in Pakistan'
 const description =
@@ -56,14 +57,6 @@ export const metadata: Metadata = {
 }
 
 export const revalidate = 60
-
-const artPatterns = ['orbit', 'grid', 'wave', 'stack'] as const
-
-function hueFor(text: string) {
-  let hash = 0
-  for (const char of text) hash = (hash * 31 + char.charCodeAt(0)) % 360
-  return hash
-}
 
 function getStructuredData() {
   const siteUrl = getSiteUrl()
@@ -149,21 +142,7 @@ function getStructuredData() {
 export default async function HomePage() {
   const [projects, testimonials] = await Promise.all([getPublishedProjects(), getPublishedTestimonials()])
 
-  const cmsWork: WorkItem[] = projects
-    .filter((project) => project.featured)
-    .map((project, index) => ({
-      slug: project.slug ?? String(project.id),
-      href: `/work/${project.slug}`,
-      title: project.title,
-      client: project.client?.name || 'Client under NDA',
-      sector: 'Case study',
-      year: new Date(project.updatedAt).getFullYear().toString(),
-      summary: project.summary,
-      result: undefined,
-      resultLabel: project.outcomes?.find((outcome) => outcome.verified)?.statement ?? undefined,
-      stack: [],
-      art: { hue: hueFor(project.title), pattern: artPatterns[index % artPatterns.length] ?? 'orbit' },
-    }))
+  const cmsWork: WorkItem[] = projects.filter((project) => project.featured).map(projectToWorkItem)
 
   const cmsVoices: ShowcaseTestimonial[] = testimonials
     .filter((testimonial) => testimonial.featured)

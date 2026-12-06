@@ -1,10 +1,12 @@
 import { RichText } from '@payloadcms/richtext-lexical/react'
+import Link from 'next/link'
 
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { EditorialEyebrow } from '@/components/content/EditorialEyebrow'
 import { Heading, Text } from '@/components/ui/typography'
 import { isJobAcceptingApplications } from '@/lib/cms/jobs'
+import { PageHero } from '@/components/studio/PageHero'
 import type { Job } from '@/payload-types'
 
 import { ApplicationForm } from './ApplicationForm'
@@ -26,15 +28,16 @@ export function JobDetail({ job }: { job: Job }) {
 
   return (
     <main id="top">
-      <Section className="border-b border-ui-border" spacing="roomy">
-        <Container>
-          <EditorialEyebrow>{job.department}</EditorialEyebrow>
-          <Heading as={1} className="mt-7 max-w-4xl" size="display">{job.title}</Heading>
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-ui-muted">
-            <span>{job.location}</span><span>{job.workMode}</span><span>{job.employmentType}</span>
-          </div>
-        </Container>
-      </Section>
+      <PageHero
+        context={
+          <>
+            <Link href="/careers">Careers</Link> / {job.department}
+          </>
+        }
+        lede={`${job.location}, ${job.workMode}, ${job.employmentType.replace('-', ' ')}`}
+        size="compact"
+        title={job.title}
+      />
 
       <Section tone="surface">
         <Container size="content">

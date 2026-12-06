@@ -39,7 +39,7 @@ export function ApplicationForm({ jobSlug, jobTitle }: { jobSlug: string; jobTit
   return (
     <form className="mt-10 grid gap-6" encType="multipart/form-data" noValidate onSubmit={submit}>
       <input name="jobSlug" type="hidden" value={jobSlug} />
-      <div aria-hidden="true" className="absolute left-[-9999px]" tabIndex={-1}>
+      <div aria-hidden="true" className="visually-hidden" tabIndex={-1}>
         <Label htmlFor="website">Website</Label>
         <Input autoComplete="off" id="website" name="website" tabIndex={-1} />
       </div>

@@ -95,7 +95,7 @@ export function DesktopNavigation({
                   <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_1fr_0.82fr] gap-6 px-8 py-7 xl:px-12">
                     {serviceCategories.map((category) => (
                       <section key={category.title} aria-labelledby={`mega-${category.title.toLowerCase().replaceAll(' ', '-')}`}>
-                        <h2 className="mb-4 font-heading text-xs font-bold uppercase tracking-[0.14em] text-ui-muted" id={`mega-${category.title.toLowerCase().replaceAll(' ', '-')}`}>
+                        <h2 className="mb-4 font-body text-sm text-ui-muted" id={`mega-${category.title.toLowerCase().replaceAll(' ', '-')}`}>
                           {category.title}
                         </h2>
                         <div className="space-y-1">

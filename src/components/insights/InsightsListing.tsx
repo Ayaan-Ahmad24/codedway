@@ -2,8 +2,8 @@ import Link from 'next/link'
 
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
-import { EditorialEyebrow } from '@/components/content/EditorialEyebrow'
 import { Heading, Text } from '@/components/ui/typography'
+import { PageHero } from '@/components/studio/PageHero'
 import type { Article } from '@/payload-types'
 
 import { ArticleImage } from './ArticleImage'
@@ -37,17 +37,11 @@ export function InsightsListing({
 
   return (
     <main id="top">
-      <Section className="border-b border-ui-border" spacing="roomy">
-        <Container>
-          <EditorialEyebrow>Insights</EditorialEyebrow>
-          <Heading as={1} className="mt-7 max-w-4xl" size="display">
-            Clear thinking for consequential digital work.
-          </Heading>
-          <Text className="mt-7 max-w-2xl" muted size="lead">
-            Articles on product decisions, engineering practice, experience design, and durable platforms.
-          </Text>
-        </Container>
-      </Section>
+      <PageHero
+        accentLast
+        lede="Notes on product decisions, engineering practice and design, written by the people doing the work."
+        title="Thinking out loud."
+      />
 
       <Section tone="surface">
         <Container>

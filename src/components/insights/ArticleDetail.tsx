@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { EditorialEyebrow } from '@/components/content/EditorialEyebrow'
-import { Heading, Text } from '@/components/ui/typography'
+import { Heading } from '@/components/ui/typography'
+import { PageHero } from '@/components/studio/PageHero'
 import type { Article } from '@/payload-types'
 
 import { ArticleImage } from './ArticleImage'
@@ -16,17 +17,23 @@ export function ArticleDetail({ article, related }: { article: Article; related:
 
   return (
     <main id="top">
-      <Section className="border-b border-ui-border" spacing="roomy">
-        <Container size="content">
-          <EditorialEyebrow>{article.category}</EditorialEyebrow>
-          <Heading as={1} className="mt-7 max-w-5xl" size="display">{article.title}</Heading>
-          <Text className="mt-7 max-w-3xl" muted size="lead">{article.excerpt}</Text>
-          <div className="mt-8 flex flex-wrap gap-5 text-sm text-ui-muted">
-            {article.author ? <span>By {article.author}</span> : null}
-            {publishedAt ? <time dateTime={article.publishedAt ?? undefined}>{publishedAt}</time> : null}
-          </div>
-        </Container>
-      </Section>
+      <PageHero
+        context={
+          <>
+            <Link href="/insights">Insights</Link> / {article.category}
+            {article.author ? ` / By ${article.author}` : null}
+            {publishedAt ? (
+              <>
+                {' / '}
+                <time dateTime={article.publishedAt ?? undefined}>{publishedAt}</time>
+              </>
+            ) : null}
+          </>
+        }
+        lede={article.excerpt}
+        size="compact"
+        title={article.title}
+      />
 
       <Section tone="surface">
         <Container size="content">

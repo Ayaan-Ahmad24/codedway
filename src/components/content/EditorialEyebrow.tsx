@@ -6,7 +6,7 @@ export function EditorialEyebrow({ className, ...props }: HTMLAttributes<HTMLPar
   return (
     <p
       className={cx(
-        'font-heading text-xs font-bold uppercase tracking-[0.18em] text-ui-muted',
+        'font-body text-[0.9375rem] text-ui-muted',
         className,
       )}
       {...props}

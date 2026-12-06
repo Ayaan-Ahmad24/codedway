@@ -1,13 +1,16 @@
 import { Container, ResponsiveGrid } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
-import { ButtonLink } from '@/components/ui/button'
 import { TextLink } from '@/components/ui/link'
 import { Heading, Text } from '@/components/ui/typography'
+import Link from 'next/link'
+
+import { PageHero } from '@/components/studio/PageHero'
 import type { Project, Service } from '@/payload-types'
 
 import { AssetFigure } from '../content/AssetFigure'
 import { ContactBand } from '../content/ContactBand'
 import { EditorialEyebrow } from '../content/EditorialEyebrow'
+import { ArrowIcon } from '@/components/studio/icons'
 
 interface WorkDetailProps {
   project: Project
@@ -17,35 +20,36 @@ interface WorkDetailProps {
 export function WorkDetail({ project, relatedServices }: WorkDetailProps) {
   return (
     <main id="top">
-      <Section className="border-b border-ui-border" spacing="roomy">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(20rem,0.6fr)] lg:items-center">
-            <div>
-              <EditorialEyebrow>Case study</EditorialEyebrow>
-              <Heading as={1} className="mt-7" size="display">
-                {project.title}
-              </Heading>
-              <Text className="mt-7 max-w-2xl" muted size="lead">
-                {project.summary}
-              </Text>
-              {project.client?.name ? (
-                <p className="mt-5 font-heading text-sm font-semibold text-ui-muted">
-                  Published with permission from {project.client.name}
-                </p>
-              ) : null}
-              <div className="mt-9 flex flex-wrap gap-3">
-                <ButtonLink href="mailto:hello@codedway.com" size="lg">
-                  Plan a project <span aria-hidden="true">↗</span>
-                </ButtonLink>
-                <ButtonLink href="/work" size="lg" variant="secondary">
-                  View all work
-                </ButtonLink>
-              </div>
-            </div>
-            {project.media?.[0] ? <AssetFigure priority {...project.media[0]} /> : null}
+      <PageHero
+        actions={
+          <>
+            <Link className="studio-button studio-button--primary" href="/contact">
+              <span>Plan a project</span>
+              <ArrowIcon />
+            </Link>
+            <Link className="studio-button studio-button--ghost" href="/work">
+              All work
+            </Link>
+          </>
+        }
+        context={
+          <>
+            <Link href="/work">Work</Link>
+            {project.client?.name ? ` / Published with permission from ${project.client.name}` : null}
+          </>
+        }
+        lede={project.summary}
+        size="compact"
+        title={project.title}
+      />
+
+      {project.media?.[0] ? (
+        <div className="studio-section--night case-cover">
+          <div className="studio-container">
+            <AssetFigure priority {...project.media[0]} />
           </div>
-        </Container>
-      </Section>
+        </div>
+      ) : null}
 
       <Section tone="dark">
         <Container>
@@ -127,7 +131,7 @@ export function WorkDetail({ project, relatedServices }: WorkDetailProps) {
                   href={`/services/${service.slug}`}
                   key={service.id}
                 >
-                  {service.name} <span aria-hidden="true">↗</span>
+                  {service.name}<ArrowIcon />
                 </TextLink>
               ))}
             </div>

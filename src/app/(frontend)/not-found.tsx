@@ -1,26 +1,28 @@
-import { Container } from '@/components/layout/container'
-import { Section } from '@/components/layout/section'
-import { ButtonLink } from '@/components/ui/button'
-import { Heading, Text } from '@/components/ui/typography'
+import Link from 'next/link'
+
+import { ArrowIcon } from '@/components/studio/icons'
+import { PageHero } from '@/components/studio/PageHero'
 
 export default function NotFound() {
   return (
     <main id="top">
-      <Section spacing="roomy">
-        <Container size="content">
-          <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-ui-muted">404</p>
-          <Heading as={1} className="mt-6 max-w-3xl" size="display">
-            This page is not available.
-          </Heading>
-          <Text className="mt-7 max-w-xl" muted size="lead">
-            The content may be unpublished, moved, or no longer available.
-          </Text>
-          <ButtonLink className="mt-9" href="/" size="lg">
-            Return home
-          </ButtonLink>
-        </Container>
-      </Section>
+      <PageHero
+        accentLast
+        actions={
+          <>
+            <Link className="studio-button studio-button--primary" href="/">
+              <span>Return home</span>
+              <ArrowIcon />
+            </Link>
+            <Link className="studio-button studio-button--ghost" href="/contact">
+              Contact us
+            </Link>
+          </>
+        }
+        context="Error 404"
+        lede="The page may have moved or is no longer published."
+        title="This page took a wrong turn."
+      />
     </main>
   )
 }
-

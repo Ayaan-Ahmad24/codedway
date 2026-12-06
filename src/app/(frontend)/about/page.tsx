@@ -1,14 +1,12 @@
 import type { Metadata } from 'next'
 
-import { Container, ResponsiveGrid } from '@/components/layout/container'
-import { Section } from '@/components/layout/section'
-import { ButtonLink } from '@/components/ui/button'
-import { Heading, Text } from '@/components/ui/typography'
-import { homepageContent } from '@/config/homepage'
+import { ContactBand } from '@/components/content/ContactBand'
+import { PageHero } from '@/components/studio/PageHero'
+import { commitments, siteFacts, techStack } from '@/config/site'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'How Codedway brings product strategy, experience design, and software engineering together.',
+  description: 'Codedway is a remote-first software studio in Pakistan building web, mobile and AI products with fixed quotes, weekly previews and full code ownership.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About | Codedway',
@@ -26,47 +24,75 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main id="top">
-      <Section spacing="roomy">
-        <Container>
-          <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-ui-muted">About Codedway</p>
-          <Heading as={1} className="mt-6 max-w-5xl" size="display">
-            Product thinking, experience design, and engineering in one clear conversation.
-          </Heading>
-          <Text className="mt-8 max-w-3xl" muted size="lead">
-            {homepageContent.metadata.description}
-          </Text>
-        </Container>
-      </Section>
-
-      <Section tone="alternate">
-        <Container>
-          <Heading as={2} className="max-w-3xl" size="h2">How we approach the work</Heading>
-          <ResponsiveGrid className="mt-12" columns={3}>
-            {homepageContent.positioning.statements.map((statement) => (
-              <article className="border-t border-ui-border pt-6" key={statement.title}>
-                <Heading as={3} size="h4">{statement.title}</Heading>
-                <Text className="mt-4" muted>{statement.description}</Text>
-              </article>
-            ))}
-          </ResponsiveGrid>
-        </Container>
-      </Section>
-
-      <Section tone="dark">
-        <Container>
-          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+      <PageHero
+        accentLast
+        aside={
+          <dl className="hero-facts">
             <div>
-              <Heading as={2} className="max-w-3xl !text-ui-inverse-text" size="h2">
-                Good work is a human practice.
-              </Heading>
-              <Text className="mt-5 max-w-2xl !text-ui-inverse-muted" size="lead">
-                {homepageContent.culture.introduction}
-              </Text>
+              <dt>Based in</dt>
+              <dd>{siteFacts.country}, working worldwide</dd>
             </div>
-            <ButtonLink href="/contact" size="lg">Start a conversation</ButtonLink>
+            <div>
+              <dt>Working hours</dt>
+              <dd>{siteFacts.workingHours}</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>{siteFacts.languages.join(' and ')}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${siteFacts.email}`}>{siteFacts.email}</a>
+              </dd>
+            </div>
+          </dl>
+        }
+        lede={siteFacts.description}
+        title="A small studio that ships."
+      />
+
+      <section aria-labelledby="about-how" className="page-body">
+        <div className="studio-container split">
+          <div className="split__sticky">
+            <h2 className="studio-title" id="about-how">
+              How we work with you.
+            </h2>
+            <p className="studio-lede about-lede">
+              Senior people on every project, written scope before any code, and a working preview every week.
+            </p>
           </div>
-        </Container>
-      </Section>
+          <ol className="value-grid">
+            {commitments.map((item, index) => (
+              <li key={item.title}>
+                <span className="value-grid__index">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-stack" className="page-body page-body--raised">
+        <div className="studio-container split">
+          <div>
+            <h2 className="studio-title" id="about-stack">
+              Tools we know well.
+            </h2>
+            <p className="studio-lede about-lede">
+              We pick boring, well-supported technology so your product is easy to hire for and maintain.
+            </p>
+          </div>
+          <ul className="chip-row chip-row--large">
+            {techStack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <ContactBand />
     </main>
   )
 }

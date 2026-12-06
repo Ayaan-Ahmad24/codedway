@@ -146,7 +146,7 @@ export function MobileNavigation({
                           <div className="space-y-5 px-2 py-4">
                             {serviceCategories.map((category) => (
                               <section key={category.title} aria-labelledby={`mobile-${category.title.toLowerCase().replaceAll(' ', '-')}`}>
-                                <h2 className="mb-2 px-2 text-xs font-bold uppercase tracking-[0.12em] text-ui-muted" id={`mobile-${category.title.toLowerCase().replaceAll(' ', '-')}`}>
+                                <h2 className="mb-2 px-2 text-sm text-ui-muted" id={`mobile-${category.title.toLowerCase().replaceAll(' ', '-')}`}>
                                   {category.title}
                                 </h2>
                                 <div className="space-y-1">

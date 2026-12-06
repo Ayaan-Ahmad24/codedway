@@ -35,38 +35,50 @@ export const primaryNavigation = [
   { label: 'Contact', href: '/contact' },
 ] as const satisfies readonly PrimaryNavigationItem[]
 
-// The approved homepage capability summary remains static until homepage CMS wiring is scoped.
+// Mirrors the service offers in src/config/site.ts; each links to its section on /services.
 export const serviceCategories = [
   {
-    title: 'Shape the right product',
+    title: 'Build your product',
     items: [
       {
-        label: 'Strategy & discovery',
-        description: 'Clarify the opportunity, audience, and path forward.',
-        href: '/services',
-        icon: 'compass',
+        label: 'Web apps & platforms',
+        description: 'Portals, dashboards and internal tools that are fast and easy to change.',
+        href: '/services#web-apps',
+        icon: 'code',
       },
       {
-        label: 'Experience design',
-        description: 'Design thoughtful journeys and usable interfaces.',
-        href: '/services',
-        icon: 'pen-tool',
+        label: 'Mobile apps',
+        description: 'iOS and Android from one codebase, released to both stores.',
+        href: '/services#mobile-apps',
+        icon: 'layers',
+      },
+      {
+        label: 'E-commerce',
+        description: 'Storefronts with local and international payments.',
+        href: '/services#ecommerce',
+        icon: 'compass',
       },
     ],
   },
   {
-    title: 'Build for lasting value',
+    title: 'Shape and grow it',
     items: [
       {
-        label: 'Product engineering',
-        description: 'Turn clear product decisions into dependable software.',
-        href: '/services',
-        icon: 'code',
+        label: 'Product & UX design',
+        description: 'Research, flows and a working design system.',
+        href: '/services#product-design',
+        icon: 'pen-tool',
       },
       {
-        label: 'Platforms & systems',
-        description: 'Connect content, operations, and digital experiences.',
-        href: '/services',
+        label: 'AI features & automation',
+        description: 'Assistants, document search and workflow automation.',
+        href: '/services#ai-features',
+        icon: 'spark',
+      },
+      {
+        label: 'Care & growth',
+        description: 'Monthly maintenance, security and new features.',
+        href: '/services#care',
         icon: 'layers',
       },
     ],
@@ -74,9 +86,9 @@ export const serviceCategories = [
 ] as const satisfies readonly ServiceCategory[]
 
 export const featuredServiceLink = {
-  label: 'Explore how we work',
-  description: 'A practical partnership from first questions through launch and evolution.',
-  href: '/services',
+  label: 'How a project runs',
+  description: 'Free call, fixed quote, weekly previews, then launch and hand-over.',
+  href: '/#process',
   icon: 'spark',
 } as const satisfies ServiceLink
 

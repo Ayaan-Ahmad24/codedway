@@ -10,7 +10,7 @@ const toneStyles: Record<SectionTone, string> = {
   surface: 'bg-ui-surface text-ui-text',
   alternate: 'bg-ui-alternate text-ui-text',
   dark:
-    'bg-brand-charcoal text-brand-white [--color-focus:#c8ff57] [--color-secondary:#b3beba] [--color-text:#f5f6f4]',
+    'bg-ui-night text-ui-night-text [--color-focus:var(--color-lime)] [--color-secondary:var(--color-night-muted)] [--color-text:var(--color-night-text)] [--color-border:var(--color-night-line)]',
   light: 'intentional-light bg-ui-canvas text-ui-text',
 }
 

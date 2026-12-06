@@ -3,9 +3,11 @@ import Link from 'next/link'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { EditorialEyebrow } from '@/components/content/EditorialEyebrow'
-import { Heading, Text } from '@/components/ui/typography'
+import { Heading } from '@/components/ui/typography'
 import { isJobAcceptingApplications } from '@/lib/cms/jobs'
+import { PageHero } from '@/components/studio/PageHero'
 import type { Job } from '@/payload-types'
+import { ArrowIcon } from '@/components/studio/icons'
 
 const employmentLabels: Record<Job['employmentType'], string> = {
   'full-time': 'Full-time',
@@ -18,13 +20,11 @@ const employmentLabels: Record<Job['employmentType'], string> = {
 export function CareersListing({ jobs }: { jobs: Job[] }) {
   return (
     <main id="top">
-      <Section className="border-b border-ui-border" spacing="roomy">
-        <Container>
-          <EditorialEyebrow>Careers</EditorialEyebrow>
-          <Heading as={1} className="mt-7 max-w-4xl" size="display">Build useful technology with thoughtful people.</Heading>
-          <Text className="mt-7 max-w-2xl" muted size="lead">Genuine openings are published here with clear expectations, working arrangements, and application deadlines.</Text>
-        </Container>
-      </Section>
+      <PageHero
+        accentLast
+        lede="Real openings only, each with the role, location and application deadline written down."
+        title="Build useful software with us."
+      />
 
       <Section tone="surface">
         <Container>
@@ -38,18 +38,22 @@ export function CareersListing({ jobs }: { jobs: Job[] }) {
                       <EditorialEyebrow>{job.department}</EditorialEyebrow>
                       <Heading as={2} className="mt-3" size="h3">{job.title}</Heading>
                     </div>
-                    <p className="text-sm leading-6 text-ui-muted">{job.location} · {job.workMode} · {employmentLabels[job.employmentType]}</p>
-                    <Link className="animated-underline min-h-11 self-start font-semibold md:self-center" href={`/careers/${job.slug}`}>
-                      {accepting ? 'View role' : 'View closed role'} <span aria-hidden="true">↗</span>
+                    <p className="text-sm leading-6 text-ui-muted">{job.location}, {job.workMode}, {employmentLabels[job.employmentType]}</p>
+                    <Link className="studio-button studio-button--outline self-start md:self-center" href={`/careers/${job.slug}`}>
+                      <span>{accepting ? 'View role' : 'View closed role'}</span>
+                      <ArrowIcon />
                     </Link>
                   </article>
                 )
               })}
             </div>
           ) : (
-            <div className="border-y border-ui-border py-12">
-              <Heading as={2} size="h3">There are no published openings right now.</Heading>
-              <Text className="mt-4 max-w-2xl" muted>When a genuine role is approved, the full position and application details will appear here.</Text>
+            <div className="empty-state">
+              <h2>No open roles right now.</h2>
+              <p>
+                When a role opens it appears here with the full description and how to apply. Until then you are
+                welcome to introduce yourself at hello@codedway.com.
+              </p>
             </div>
           )}
         </Container>

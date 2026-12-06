@@ -47,7 +47,7 @@ export function ContactForm() {
 
   return (
     <form className="grid gap-6" noValidate onSubmit={submit}>
-      <div aria-hidden="true" className="absolute left-[-9999px]" tabIndex={-1}>
+      <div aria-hidden="true" className="visually-hidden" tabIndex={-1}>
         <Label htmlFor="contact-website">Website</Label>
         <Input autoComplete="off" id="contact-website" name="website" tabIndex={-1} />
       </div>

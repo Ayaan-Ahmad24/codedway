@@ -2,14 +2,16 @@ import { Container, ResponsiveGrid } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { Reveal } from '@/components/motion/Reveal'
 import { StaggerReveal } from '@/components/motion/StaggerReveal'
-import { ButtonLink } from '@/components/ui/button'
-import { TextLink } from '@/components/ui/link'
 import { Heading, Text } from '@/components/ui/typography'
+import Link from 'next/link'
+
+import { PageHero } from '@/components/studio/PageHero'
 import type { Service } from '@/payload-types'
 
 import { AssetFigure } from '../content/AssetFigure'
 import { ContactBand } from '../content/ContactBand'
 import { EditorialEyebrow } from '../content/EditorialEyebrow'
+import { ArrowIcon } from '@/components/studio/icons'
 
 const categoryLabels: Record<Service['category'], string> = {
   strategy: 'Strategy & discovery',
@@ -36,38 +38,27 @@ function NumberedList({ items }: { items: Array<{ item: string; id?: string | nu
 export function ServiceDetail({ service }: { service: Service }) {
   return (
     <main id="top">
-      <Section className="border-b border-ui-border" spacing="roomy">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end">
-            <div>
-              <EditorialEyebrow>Service</EditorialEyebrow>
-              <Heading as={1} className="mt-7 max-w-4xl" size="display">
-                {service.name}
-              </Heading>
-              <Text className="mt-7 max-w-2xl" muted size="lead">
-                {service.summary}
-              </Text>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <ButtonLink href="mailto:hello@codedway.com" size="lg">
-                  Discuss your project <span aria-hidden="true">↗</span>
-                </ButtonLink>
-                <ButtonLink href="/services" size="lg" variant="secondary">
-                  Explore all services
-                </ButtonLink>
-              </div>
-            </div>
-            <aside className="border-l border-ui-border pl-6 lg:pl-8" aria-label="Service details">
-              <EditorialEyebrow>Service category</EditorialEyebrow>
-              <p className="mt-3 font-heading text-lg font-semibold">
-                {categoryLabels[service.category]}
-              </p>
-              <TextLink className="mt-6" href="mailto:hello@codedway.com" muted>
-                Ask about this service <span aria-hidden="true">↗</span>
-              </TextLink>
-            </aside>
-          </div>
-        </Container>
-      </Section>
+      <PageHero
+        actions={
+          <>
+            <Link className="studio-button studio-button--primary" href="/contact">
+              <span>Discuss your project</span>
+              <ArrowIcon />
+            </Link>
+            <Link className="studio-button studio-button--ghost" href="/services">
+              All services
+            </Link>
+          </>
+        }
+        context={
+          <>
+            <Link href="/services">Services</Link> / {categoryLabels[service.category]}
+          </>
+        }
+        lede={service.summary}
+        size="compact"
+        title={service.name}
+      />
 
       <Section tone="surface">
         <Container>

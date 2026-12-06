@@ -10,7 +10,7 @@ import type {
 import { cx } from './class-names'
 
 const controlStyles =
-  'min-h-12 w-full rounded-xl border border-ui-border bg-ui-surface px-4 font-body text-base text-ui-text outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-ui-muted/75 hover:border-ui-muted focus:border-ui-focus focus:ring-3 focus:ring-ui-focus/20 disabled:cursor-not-allowed disabled:bg-ui-alternate disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:ring-red-600/20 motion-reduce:transition-none'
+  'min-h-12 w-full rounded-xl border border-ui-muted/70 bg-ui-canvas px-4 font-body text-base text-ui-text outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-ui-muted/75 hover:border-ui-text focus:border-ui-focus focus:ring-3 focus:ring-ui-focus/20 disabled:cursor-not-allowed disabled:bg-ui-alternate disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:ring-red-600/20 motion-reduce:transition-none'
 
 export interface FieldProps {
   children: ReactNode

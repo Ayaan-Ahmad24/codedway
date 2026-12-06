@@ -44,8 +44,8 @@ export function HeroStudio() {
                 <ArrowIcon />
               </Link>
             </Magnetic>
-            <Link className="studio-button studio-button--ghost" href="/#work">
-              See selected work
+            <Link className="studio-button studio-button--ghost" href="/#process">
+              How we work
             </Link>
           </div>
         </div>

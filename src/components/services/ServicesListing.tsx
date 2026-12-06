@@ -1,14 +1,13 @@
-import { Container } from '@/components/layout/container'
-import { Section } from '@/components/layout/section'
+import Link from 'next/link'
+
 import { Reveal } from '@/components/motion/Reveal'
-import { StaggerReveal } from '@/components/motion/StaggerReveal'
-import { ButtonLink } from '@/components/ui/button'
-import { TextLink } from '@/components/ui/link'
-import { Heading, Text } from '@/components/ui/typography'
+import { CheckIcon, ArrowIcon } from '@/components/studio/icons'
+import { Magnetic } from '@/components/studio/Magnetic'
+import { PageHero } from '@/components/studio/PageHero'
+import { processSteps, serviceOffers, siteFacts } from '@/config/site'
 import type { Service } from '@/payload-types'
 
 import { ContactBand } from '../content/ContactBand'
-import { EditorialEyebrow } from '../content/EditorialEyebrow'
 
 const categoryLabels: Record<Service['category'], string> = {
   strategy: 'Strategy & discovery',
@@ -20,75 +19,107 @@ const categoryLabels: Record<Service['category'], string> = {
 export function ServicesListing({ services }: { services: Service[] }) {
   return (
     <main id="top">
-      <Section className="border-b border-ui-border" spacing="roomy">
-        <Container>
-          <div className="max-w-4xl">
-            <EditorialEyebrow>Services</EditorialEyebrow>
-            <Heading as={1} className="mt-7 max-w-3xl" size="display">
-              Expertise shaped around the work.
-            </Heading>
-            <Text className="mt-7 max-w-2xl" muted size="lead">
-              Clear product, design, and engineering support—described precisely and published only
-              when it is ready.
-            </Text>
-            <ButtonLink className="mt-9" href="mailto:hello@codedway.com" size="lg">
-              Discuss your project
-              <span aria-hidden="true">↗</span>
-            </ButtonLink>
-          </div>
-        </Container>
-      </Section>
+      <PageHero
+        accentLast
+        actions={
+          <Magnetic>
+            <Link className="studio-button studio-button--primary" href="/contact">
+              <span>Get a fixed quote</span>
+              <ArrowIcon />
+            </Link>
+          </Magnetic>
+        }
+        aside={
+          <dl className="hero-facts">
+            <div>
+              <dt>First step</dt>
+              <dd>{processSteps[0].title}, {processSteps[0].duration}</dd>
+            </div>
+            <div>
+              <dt>Pricing</dt>
+              <dd>Fixed quote before work starts</dd>
+            </div>
+            <div>
+              <dt>Ownership</dt>
+              <dd>Code and accounts in your name</dd>
+            </div>
+          </dl>
+        }
+        lede="Design, engineering and care for web, mobile and AI products, scoped in writing and priced before we start."
+        title="Everything you need to ship."
+      />
 
-      <Section tone="surface">
-        <Container>
+      <section aria-label="Services" className="page-body">
+        <div className="studio-container">
           {services.length > 0 ? (
-            <StaggerReveal className="border-t border-ui-border">
+            <ol className="offer-list">
               {services.map((service, index) => (
-                <article
-                  className="grid gap-6 border-b border-ui-border py-9 md:grid-cols-[5rem_minmax(0,1fr)_minmax(15rem,0.65fr)] md:items-start md:py-12"
-                  key={service.id}
-                >
-                  <span className="font-heading text-xs font-bold tracking-[0.18em] text-ui-muted">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+                <li className="offer" id={service.slug ?? undefined} key={service.id}>
+                  <span className="offer__number">{String(index + 1).padStart(2, '0')}</span>
                   <div>
-                    <EditorialEyebrow>{categoryLabels[service.category]}</EditorialEyebrow>
-                    <Heading as={2} className="mt-4" size="h3">
-                      {service.name}
-                    </Heading>
+                    <p className="offer__number">{categoryLabels[service.category]}</p>
+                    <h2 className="offer__name">{service.name}</h2>
+                    <p className="offer__summary">{service.summary}</p>
                   </div>
-                  <div>
-                    <Text muted>{service.summary}</Text>
-                    <TextLink className="mt-4" href={`/services/${service.slug}`}>
-                      Explore this service <span aria-hidden="true">↗</span>
-                    </TextLink>
+                  <div className="offer__details">
+                    <Link className="studio-button studio-button--outline" href={`/services/${service.slug}`}>
+                      <span>Explore this service</span>
+                      <ArrowIcon />
+                    </Link>
                   </div>
-                </article>
+                </li>
               ))}
-            </StaggerReveal>
+            </ol>
           ) : (
-            <Reveal>
-              <div className="grid gap-10 border-y border-ui-border py-12 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.6fr)] md:py-16">
-                <Heading as={2} className="max-w-2xl" size="h2">
-                  Service details are being prepared with care.
-                </Heading>
-                <div className="border-l border-ui-border pl-6 md:pl-8">
-                  <Text muted>
-                    Published service details will appear here as they are approved. Have a specific
-                    challenge? We are still open to a useful first conversation.
-                  </Text>
-                  <TextLink className="mt-4" href="mailto:hello@codedway.com">
-                    Start a conversation <span aria-hidden="true">↗</span>
-                  </TextLink>
-                </div>
-              </div>
-            </Reveal>
+            <ol className="offer-list">
+              {serviceOffers.map((offer, index) => (
+                <li className="offer" id={offer.slug} key={offer.slug}>
+                  <span className="offer__number">{String(index + 1).padStart(2, '0')}</span>
+                  <Reveal>
+                    <h2 className="offer__name">{offer.name}</h2>
+                    <p className="offer__summary">{offer.summary}</p>
+                    <Link className="studio-button studio-button--outline offer__cta" href={`/contact?service=${offer.slug}`}>
+                      <span>Ask about {offer.name.toLowerCase()}</span>
+                      <ArrowIcon />
+                    </Link>
+                  </Reveal>
+                  <div className="offer__details">
+                    <div>
+                      <h3>What you get</h3>
+                      <ul>
+                        {offer.deliverables.map((item) => (
+                          <li key={item}>
+                            <CheckIcon />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h3>Typical timeline</h3>
+                      <p>{offer.timeline}</p>
+                    </div>
+                    <div>
+                      <h3>Usual stack</h3>
+                      <ul className="chip-row">
+                        {offer.stack.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
           )}
-        </Container>
-      </Section>
+          <p className="services-footnote">
+            Not sure which fits? Email <a className="text-link" href={`mailto:${siteFacts.email}`}>{siteFacts.email}</a> with a
+            few lines about the problem and we will point you to the right starting place.
+          </p>
+        </div>
+      </section>
 
       <ContactBand />
     </main>
   )
 }
-

@@ -64,43 +64,57 @@ export function WorkSection({
           ) : null}
         </Reveal>
 
-        <ul className="work-grid">
-          {projects.map((project, index) => (
-            <li className={index % 3 === 0 ? 'work-grid__item work-grid__item--wide' : 'work-grid__item'} key={project.slug}>
-              <Reveal delay={(index % 2) * 90}>
-                <TiltCard>
-                  <Link className="work-card" href={project.href}>
-                    <div className="work-card__media">
-                      <ProjectArt art={project.art} label={`Cover art for ${project.title}`} />
-                    </div>
-                    <div className="work-card__body">
-                      <p className="work-card__meta">
-                        <span>{project.client}</span>
-                        <span>{project.sector}</span>
-                        <span>{project.year}</span>
-                      </p>
-                      <h3 className="work-card__title">{project.title}</h3>
-                      <p className="work-card__summary">{project.summary}</p>
-                      {project.result ? (
-                        <p className="work-card__result">
-                          <strong>{project.result}</strong>
-                          <span>{project.resultLabel}</span>
-                        </p>
-                      ) : null}
-                      <ul className="work-card__stack" aria-label="Built with">
-                        {project.stack.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </Link>
-                </TiltCard>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        <WorkGrid headingLevel={3} projects={projects} />
       </div>
     </section>
+  )
+}
+
+export function WorkGrid({
+  headingLevel = 3,
+  projects,
+}: {
+  headingLevel?: 2 | 3
+  projects: readonly WorkItem[]
+}) {
+  const Title = headingLevel === 2 ? 'h2' : 'h3'
+
+  return (
+  <ul className="work-grid">
+    {projects.map((project, index) => (
+      <li className={index % 3 === 0 ? 'work-grid__item work-grid__item--wide' : 'work-grid__item'} key={project.slug}>
+        <Reveal delay={(index % 2) * 90}>
+          <TiltCard>
+            <Link className="work-card" href={project.href}>
+              <div className="work-card__media">
+                <ProjectArt art={project.art} label={`Cover art for ${project.title}`} />
+              </div>
+              <div className="work-card__body">
+                <p className="work-card__meta">
+                  <span>{project.client}</span>
+                  <span>{project.sector}</span>
+                  <span>{project.year}</span>
+                </p>
+                <Title className="work-card__title">{project.title}</Title>
+                <p className="work-card__summary">{project.summary}</p>
+                {project.result ? (
+                  <p className="work-card__result">
+                    <strong>{project.result}</strong>
+                    <span>{project.resultLabel}</span>
+                  </p>
+                ) : null}
+                <ul className="work-card__stack" aria-label="Built with">
+                  {project.stack.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </Link>
+          </TiltCard>
+        </Reveal>
+      </li>
+    ))}
+  </ul>
   )
 }
 
