@@ -2099,19 +2099,24 @@
 
 .mark-slot {
   display: none;
+  aspect-ratio: 110 / 57;
+  /* Still fallback for no WebGL or no script: the flat mark, hidden once the 3D one is live. */
+  background: url('/brand/codedway-mark.svg') center / contain no-repeat;
+}
+
+html[data-mark='on'] .mark-slot {
+  background: none;
+}
+
+.mark-slot--hero {
+  display: block;
+  width: min(62%, 20rem);
+  justify-self: end;
 }
 
 @media (min-width: 64rem) {
   .mark-slot {
     display: block;
-    aspect-ratio: 110 / 57;
-    /* Still fallback for no WebGL or no script: the flat mark, hidden once the 3D one is live. */
-    background: url('/brand/codedway-mark.svg') center / contain no-repeat;
-    opacity: 0.9;
-  }
-
-  html[data-mark='on'] .mark-slot {
-    background: none;
   }
 
   .hero-studio__inner {
@@ -2305,4 +2310,173 @@ html.lenis {
   .studio-section .studio-title {
     animation: none;
   }
+}
+
+/* ---------- Pinned sections: manifesto word reveal, sideways week, stacked process ---------- */
+
+.manifesto {
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+
+.manifesto__text {
+  max-width: 19em;
+  margin: 0;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: clamp(1.875rem, 4.4vw, 3.875rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.hscroll__pin {
+  container-type: inline-size;
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+
+.hscroll__head {
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.hscroll__head .studio-lede {
+  margin-top: 1rem;
+}
+
+.hscroll__track {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0.25rem max(clamp(1.25rem, 4vw, 2.5rem), calc((100cqw - 80rem) / 2 + 2.5rem)) 1rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.week-card {
+  display: flex;
+  flex: 0 0 min(80cqw, 25rem);
+  flex-direction: column;
+  min-height: clamp(18rem, 42vh, 24rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  scroll-snap-align: start;
+}
+
+.week-card__index {
+  color: var(--color-lime);
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.week-card__day {
+  margin: auto 0 0;
+  padding-top: 2rem;
+  color: var(--color-secondary);
+  font-size: 0.9375rem;
+}
+
+.week-card__title {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.week-card__text {
+  margin: 0.75rem 0 0;
+  color: var(--color-secondary);
+  line-height: 1.6;
+}
+
+.process__steps {
+  gap: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+.process-step {
+  position: sticky;
+  top: calc(6.5rem + var(--i, 0) * 1.25rem);
+  min-height: 15rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .manifesto {
+      height: 260vh;
+      padding-block: 0;
+      view-timeline-name: --manifesto;
+    }
+
+    .manifesto__pin {
+      position: sticky;
+      top: 4.5rem;
+      display: grid;
+      min-height: calc(100svh - 4.5rem);
+      align-items: center;
+    }
+
+    .manifesto__word {
+      opacity: 0.14;
+      animation: word-light linear both;
+      animation-timeline: --manifesto;
+      animation-range: contain calc(var(--w) * 78%) contain calc(var(--w) * 78% + 10%);
+    }
+
+    .hscroll {
+      height: 340vh;
+      view-timeline-name: --hscroll;
+    }
+
+    .hscroll__pin {
+      position: sticky;
+      top: 4.5rem;
+      display: flex;
+      height: calc(100svh - 4.5rem);
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 1.5rem;
+      overflow: clip;
+    }
+
+    .hscroll__track {
+      width: max-content;
+      overflow: visible;
+      scroll-snap-type: none;
+      animation: hscroll-x linear both;
+      animation-timeline: --hscroll;
+      animation-range: contain 4% contain 96%;
+    }
+  }
+}
+
+@keyframes word-light {
+  from {
+    opacity: 0.14;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hscroll-x {
+  to {
+    transform: translate3d(calc(-100% + 100cqw), 0, 0);
+  }
+}
+
+.hscroll__track:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
 }

@@ -137,6 +137,17 @@ export function MarkObject() {
 
     const worldPerPixel = () => (2 * Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.position.z) / state.height
 
+    // Tone of whatever band sits behind the screen's right-middle.
+    const companionTone = () => {
+      let band: Element | null = null
+      for (const element of document.elementsFromPoint(state.width - 24, state.height / 2)) {
+        band = element.closest('.tone-light, .tone-dark, .hero-studio, .kinetic')
+        if (band) break
+      }
+      if (!band) return state.tone
+      return band.classList.contains('tone-light') || band.classList.contains('kinetic') ? 1 : 0
+    }
+
     const target = () => {
       const middle = state.height / 2
       let best: { rect: DOMRect; tone: number } | null = null
@@ -151,9 +162,17 @@ export function MarkObject() {
         }
       }
       const unit = worldPerPixel()
-      if (!best || bestDistance > state.height * 0.85) {
-        // No slot near: drift out past the right edge and shrink away.
-        return { scale: 0.001, tone: state.tone, x: (state.width * 0.62) * unit, y: 0 }
+      if (!best || bestDistance > state.height * 0.45) {
+        // No slot near: ride along the right edge as a companion, part
+        // tucked off-screen, bobbing with the scroll, never gone.
+        const size = MathUtils.clamp(state.width * 0.14, 88, 220)
+        const bob = Math.sin(window.scrollY * 0.0016) * state.height * 0.18
+        return {
+          scale: size * unit,
+          tone: companionTone(),
+          x: (state.width / 2 - size * 0.24) * unit,
+          y: -bob * unit,
+        }
       }
       const { rect, tone } = best
       return {

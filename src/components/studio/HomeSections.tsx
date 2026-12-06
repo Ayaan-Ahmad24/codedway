@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 
 import { Reveal } from '@/components/motion/Reveal'
 import { commitments, faqs, processSteps, serviceOffers, siteFacts } from '@/config/site'
@@ -144,12 +145,9 @@ export function ProcessSection() {
         </div>
 
         <div className="process__track">
-        <span className="process__rail" aria-hidden="true">
-          <span className="process__rail-fill" />
-        </span>
         <ol className="process__steps">
-          {processSteps.map((step) => (
-            <li className="process-step" key={step.number}>
+          {processSteps.map((step, index) => (
+            <li className="process-step" key={step.number} style={{ '--i': index } as CSSProperties}>
               <span className="process-step__number">{step.number}</span>
               <div>
                 <h3 className="process-step__title">{step.title}</h3>

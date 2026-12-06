@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { HeroStudio } from '@/components/studio/HeroStudio'
 import { KineticBand } from '@/components/studio/KineticBand'
 import { MarkStage } from '@/components/studio/MarkStage'
+import { ManifestoSection, WeekSection } from '@/components/studio/PinnedSections'
 import {
   ClosingSection,
   FaqSection,
@@ -169,6 +170,8 @@ export default async function HomePage() {
       <ServicesSection />
       <KineticBand />
       <WorkSection projects={work} stats={stats} />
+      <ManifestoSection />
+      <WeekSection />
       <ProcessSection />
       <VoicesSection testimonials={voices} />
       <PricingSection plans={plans} />
