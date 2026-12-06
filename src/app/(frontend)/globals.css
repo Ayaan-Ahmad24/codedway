@@ -183,30 +183,6 @@ h3 {
   color: var(--color-on-accent);
 }
 
-.section-space {
-  padding-block: 4rem;
-}
-
-.anchor-section {
-  scroll-margin-top: 5.5rem;
-}
-
-.hero-enter {
-  animation: hero-enter 760ms var(--motion-ease) both;
-}
-
-.hero-enter-delay-1 {
-  animation-delay: 90ms;
-}
-
-.hero-enter-delay-2 {
-  animation-delay: 180ms;
-}
-
-.hero-enter-delay-3 {
-  animation-delay: 270ms;
-}
-
 @keyframes hero-enter {
   from {
     opacity: 0;
@@ -217,183 +193,6 @@ h3 {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-@keyframes hero-map-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(1.5rem, 0, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes hero-route-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes hero-node-in {
-  from {
-    opacity: 0;
-    transform: scale(0.2);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.hero-map-enter {
-  animation: hero-map-enter 820ms var(--motion-ease) 180ms both;
-  box-shadow: 0 28px 90px rgb(29 34 38 / 0.08);
-}
-
-.hero-map-guide {
-  stroke: var(--color-border);
-  stroke-width: 1.25;
-  vector-effect: non-scaling-stroke;
-}
-
-.hero-map-route {
-  stroke: var(--color-accent);
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  stroke-linecap: round;
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-  animation: hero-route-draw 900ms var(--motion-ease) 420ms both;
-}
-
-.hero-map-node {
-  fill: var(--color-accent);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hero-node-in 360ms var(--motion-ease) both;
-}
-
-.hero-map-node-1 {
-  animation-delay: 470ms;
-}
-
-.hero-map-node-2 {
-  animation-delay: 620ms;
-}
-
-.hero-map-node-3 {
-  animation-delay: 770ms;
-}
-
-.hero-section-bridge {
-  box-shadow: inset 0 -1px 0 var(--color-border);
-}
-
-.positioning-section::before {
-  position: absolute;
-  top: -1px;
-  left: max(1.25rem, calc((100vw - 80rem) / 2 + 2.5rem));
-  width: 4.5rem;
-  height: 2px;
-  content: '';
-  background: var(--color-accent);
-}
-
-.capability-chapter::before {
-  position: absolute;
-  top: 0;
-  left: 0.25rem;
-  width: 1px;
-  height: 100%;
-  content: '';
-  background: linear-gradient(var(--color-text), var(--color-border) 22%, transparent 88%);
-  opacity: 0.28;
-  transform: translateX(-50%);
-}
-
-.capability-row {
-  transition:
-    transform var(--motion-base) var(--motion-ease),
-    background-color var(--motion-base) ease;
-}
-
-.capability-row:is(:hover, :focus-within) {
-  transform: translateX(0.35rem);
-}
-
-.approach-route-muted,
-.approach-route {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.approach-route-muted {
-  stroke: var(--color-inverse-border);
-  stroke-width: 1.25;
-}
-
-.approach-route {
-  stroke: var(--color-accent);
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  stroke-width: 2;
-}
-
-.technology-index {
-  transition:
-    background-color var(--motion-base) ease,
-    transform var(--motion-base) var(--motion-ease);
-}
-
-.technology-index:is(:hover, :focus-within) {
-  background: var(--color-alternate);
-  transform: translateY(-0.25rem);
-}
-
-@supports (animation-timeline: view()) {
-  .approach-route {
-    animation: approach-route-draw linear both;
-    animation-range: entry 10% cover 55%;
-    animation-timeline: view();
-  }
-}
-
-@keyframes approach-route-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.dark .hero-map-enter {
-  box-shadow: inset 0 0 0 1px rgb(245 246 244 / 0.02);
-}
-
-.dark .hero-map-guide {
-  stroke: rgb(179 190 186 / 0.42);
-}
-
-.interactive-press {
-  transition:
-    transform var(--motion-fast) var(--motion-ease),
-    background-color var(--motion-fast) ease,
-    border-color var(--motion-fast) ease,
-    color var(--motion-fast) ease,
-    box-shadow var(--motion-fast) ease;
-}
-
-.interactive-press:active {
-  transform: translateY(1px) scale(0.985);
 }
 
 .animated-underline {
@@ -407,18 +206,6 @@ h3 {
 .animated-underline:is(:hover, :focus-visible) {
   background-position: 0 100%;
   background-size: 100% 1px;
-}
-
-.surface-hover {
-  transition:
-    transform var(--motion-base) var(--motion-ease),
-    border-color var(--motion-base) ease,
-    box-shadow var(--motion-base) ease;
-}
-
-.surface-hover:is(:hover, :focus-within) {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-soft);
 }
 
 .reveal {
@@ -503,18 +290,6 @@ h3 {
     visibility 0ms step-start;
 }
 
-@media (min-width: 640px) {
-  .section-space {
-    padding-block: 5.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .section-space {
-    padding-block: 8rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -532,19 +307,9 @@ h3 {
 
   .reveal,
   .stagger-reveal > *,
-  .mega-menu-panel,
-  .surface-hover,
-  .interactive-press,
-  .hero-enter,
-  .hero-map-enter,
-  .hero-map-route,
-  .hero-map-node,
-  .approach-route,
-  .capability-row,
-  .technology-index {
+  .mega-menu-panel {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    stroke-dashoffset: 0 !important;
   }
 }

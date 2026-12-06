@@ -25,11 +25,11 @@ const headingFont = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: 'Codedway — Digital products built with clarity',
+    default: 'Codedway — Web, mobile and AI software studio',
     template: '%s | Codedway',
   },
   description:
-    'Codedway designs and builds thoughtful digital products for ambitious organizations.',
+    'Codedway designs and builds web apps, mobile apps and AI features for startups and growing businesses.',
   robots: {
     follow: isIndexableProduction,
     index: isIndexableProduction,
