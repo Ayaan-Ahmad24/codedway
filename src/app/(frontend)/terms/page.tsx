@@ -20,6 +20,7 @@ const sections = [
     heading: 'Permitted use',
     body: [
       'Visitors should not attempt to disrupt the website, access protected administration areas, submit unlawful material, or misuse public forms. Automated abuse and attempts to bypass security controls may be blocked.',
+      'Unauthorised access to, interference with, or copying of this website’s systems or data, and the submission of false identity information, may be offences under Pakistan’s Prevention of Electronic Crimes Act, 2016, and may be reported to the relevant authorities.',
     ],
   },
   {

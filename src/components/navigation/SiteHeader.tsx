@@ -9,7 +9,7 @@ export async function SiteHeader() {
   const navigation = await getPublicNavigationContent()
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ui-border/80 bg-ui-canvas">
+    <header className="site-header sticky top-0 z-40 border-b border-ui-border/60">
       <div className="mx-auto flex min-h-18 w-full max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:min-h-20 xl:px-10">
         <Link
           aria-label="Codedway home"

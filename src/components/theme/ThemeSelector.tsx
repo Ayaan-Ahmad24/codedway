@@ -22,7 +22,7 @@ export function ThemeSelector() {
       <span className="sr-only">Color theme</span>
       <select
         aria-label="Color theme"
-        className="min-h-11 rounded-full border border-ui-border bg-ui-surface px-3 text-sm font-semibold text-ui-text shadow-sm outline-none transition-colors hover:bg-ui-alternate focus-visible:ring-3 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-canvas motion-reduce:transition-none sm:px-4"
+        className="min-h-11 rounded-full border border-ui-muted bg-ui-surface px-3 text-sm font-semibold text-ui-text shadow-sm outline-none transition-colors hover:bg-ui-alternate focus-visible:ring-3 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-canvas motion-reduce:transition-none sm:px-4"
         disabled={!mounted}
         onChange={(event) => setTheme(event.target.value)}
         value={mounted ? (theme ?? 'system') : 'system'}

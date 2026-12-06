@@ -1,56 +1,78 @@
 import Link from 'next/link'
 
 import { BrandLogo } from '@/components/brand/BrandLogo'
-import { Container } from './container'
+import { serviceOffers, siteFacts } from '@/config/site'
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-ui-inverse-border bg-ui-inverse py-12 text-ui-inverse-text lg:py-16">
-      <Container>
-        <div className="grid gap-12 border-b border-ui-inverse-border pb-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-start lg:pb-16">
-          <div>
-            <Link
-              aria-label="Codedway home"
-              className="animated-underline inline-flex min-h-11 items-center text-2xl focus-visible:outline-ui-accent"
-              href="/"
-            >
+    <footer className="site-footer">
+      <div className="studio-container">
+        <div className="site-footer__top">
+          <div className="site-footer__intro">
+            <Link aria-label="Codedway home" className="site-footer__logo" href="/">
               <BrandLogo imageClassName="w-11" />
             </Link>
-            <p className="mt-4 max-w-md text-base leading-7 text-ui-inverse-muted">
-              Thoughtful digital products, shaped with clarity and built to last.
-            </p>
+            <p>{siteFacts.tagline}</p>
+            <a className="site-footer__email" href={`mailto:${siteFacts.email}`}>
+              {siteFacts.email}
+            </a>
           </div>
 
-          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-12 gap-y-1 text-sm">
-            <Link className="animated-underline inline-flex min-h-11 items-center" href="/services">
-              Services
-            </Link>
-            <Link className="animated-underline inline-flex min-h-11 items-center" href="/about">
-              About
-            </Link>
-            <Link className="animated-underline inline-flex min-h-11 items-center" href="/#faq">
-              FAQs
-            </Link>
-            <Link className="animated-underline inline-flex min-h-11 items-center" href="/contact">
-              Contact
-            </Link>
+          <nav aria-label="Footer navigation" className="site-footer__nav">
+            <div>
+              <h2>Services</h2>
+              <ul>
+                {serviceOffers.slice(0, 5).map((service) => (
+                  <li key={service.slug}>
+                    <Link href="/services">{service.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2>Studio</h2>
+              <ul>
+                <li>
+                  <Link href="/services">Services</Link>
+                </li>
+                <li>
+                  <Link href="/about">About</Link>
+                </li>
+                <li>
+                  <Link href="/#process">How we work</Link>
+                </li>
+                <li>
+                  <Link href="/#faq">FAQs</Link>
+                </li>
+                <li>
+                  <Link href="/contact">Contact</Link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h2>Working hours</h2>
+              <ul className="site-footer__facts">
+                <li>{siteFacts.workingHours}</li>
+                <li>{siteFacts.country}, serving clients worldwide</li>
+                <li>Replies {siteFacts.responseTime}</li>
+              </ul>
+            </div>
           </nav>
         </div>
 
-        <div className="flex flex-col gap-5 pt-8 text-sm text-ui-inverse-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Codedway</p>
-          <div className="flex flex-wrap items-center gap-x-6">
-            <Link className="animated-underline inline-flex min-h-11 items-center" href="/privacy">Privacy</Link>
-            <Link className="animated-underline inline-flex min-h-11 items-center" href="/terms">Terms</Link>
-            <a
-              className="animated-underline inline-flex min-h-11 items-center font-semibold text-ui-inverse-text focus-visible:outline-ui-accent"
-              href="mailto:hello@codedway.com"
-            >
-              hello@codedway.com
-            </a>
+        <p aria-hidden="true" className="site-footer__mast">
+          codedway
+        </p>
+
+        <div className="site-footer__bottom">
+          <p>© {new Date().getFullYear()} Codedway. All rights reserved.</p>
+          <div>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <a href="/llms.txt">llms.txt</a>
           </div>
         </div>
-      </Container>
+      </div>
     </footer>
   )
 }

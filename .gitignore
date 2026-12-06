@@ -33,3 +33,7 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Hallmark render artifacts
+/.hallmark/shots/
+/.hallmark/before/

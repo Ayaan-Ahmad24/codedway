@@ -31,6 +31,32 @@ const sections = [
     ],
   },
   {
+    heading: 'Legal framework',
+    body: [
+      'Codedway operates from Pakistan. This website is intended to comply with the Prevention of Electronic Crimes Act, 2016 (PECA), as amended, including its protections against unauthorised access to information systems and data, and against the unlawful collection, use or disclosure of identity information.',
+      'We collect only the information needed to answer an inquiry or review an application, we do not sell personal information, and we do not publish anything a visitor submits.',
+    ],
+  },
+  {
+    heading: 'Your choices',
+    body: [
+      'You can ask to see, correct or delete the inquiry information we hold about you by emailing hello@codedway.com from the address you used. We aim to respond within 30 days.',
+      'The website does not use advertising or cross-site tracking cookies. If analytics are added later, this notice will be updated before they are switched on.',
+    ],
+  },
+  {
+    heading: 'Disclosure to authorities',
+    body: [
+      'Information is disclosed to a government authority only when Pakistani law requires it, such as a lawful request under PECA, and only to the extent required.',
+    ],
+  },
+  {
+    heading: 'Complaints and reporting misuse',
+    body: [
+      'To report misuse of this website, impersonation of Codedway, or a privacy concern, email hello@codedway.com with the subject “Privacy”. We acknowledge reports within two business days.',
+    ],
+  },
+  {
     heading: 'Questions',
     body: ['Questions about this draft notice can be sent to hello@codedway.com.'],
   },

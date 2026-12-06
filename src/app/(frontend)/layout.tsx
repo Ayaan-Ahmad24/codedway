@@ -8,6 +8,7 @@ import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { getSiteUrl, isIndexableProduction } from '@/lib/env'
 
 import './globals.css'
+import './studio.css'
 
 const bodyFont = DM_Sans({
   display: 'swap',
@@ -39,7 +40,7 @@ export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
     { color: '#FAF9F6', media: '(prefers-color-scheme: light)' },
-    { color: '#15191B', media: '(prefers-color-scheme: dark)' },
+    { color: '#0B0E0F', media: '(prefers-color-scheme: dark)' },
   ],
 }
 
