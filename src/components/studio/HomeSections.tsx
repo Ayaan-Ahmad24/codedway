@@ -15,8 +15,7 @@ import { TiltCard } from './TiltCard'
 export function ServicesSection() {
   return (
     <section aria-labelledby="services-title" className="studio-section tone-light" id="services">
-      <div className="studio-container services-shell">
-        <div aria-hidden="true" className="mark-slot mark-slot--services" data-orb-anchor="" data-tone="light" />
+      <div className="studio-container">
         <Reveal className="studio-heading">
           <h2 className="studio-title" id="services-title">
             Six ways we help you ship.
@@ -268,7 +267,6 @@ export function FaqSection() {
           <p className="studio-lede">
             Anything else, email <a className="text-link" href={`mailto:${siteFacts.email}`}>{siteFacts.email}</a>.
           </p>
-          <div aria-hidden="true" className="mark-slot mark-slot--faq" data-orb-anchor="" data-tone="light" />
         </div>
         <div className="faq__list">
           {faqs.map((item, index) => (
@@ -291,7 +289,6 @@ export function ClosingSection() {
     <section aria-labelledby="closing-title" className="closing tone-dark" id="start">
       <Spotlight className="closing__inner">
         <div className="studio-container closing__content">
-          <div aria-hidden="true" className="mark-slot mark-slot--closing" data-orb-anchor="" data-tone="dark" />
           <h2 className="closing__title" id="closing-title">
             Have something to build?
           </h2>

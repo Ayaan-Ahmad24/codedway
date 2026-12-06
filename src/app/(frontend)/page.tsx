@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { HeroStudio } from '@/components/studio/HeroStudio'
 import { KineticBand } from '@/components/studio/KineticBand'
-import { MarkStage } from '@/components/studio/MarkStage'
+import { LayersSection } from '@/components/studio/LayersSection'
 import { ManifestoSection, WeekSection } from '@/components/studio/PinnedSections'
 import {
   ClosingSection,
@@ -167,6 +167,7 @@ export default async function HomePage() {
     <main id="top">
       <script dangerouslySetInnerHTML={{ __html: structuredData }} type="application/ld+json" />
       <HeroStudio />
+      <LayersSection />
       <ServicesSection />
       <KineticBand />
       <WorkSection projects={work} stats={stats} />
@@ -177,7 +178,6 @@ export default async function HomePage() {
       <PricingSection plans={plans} />
       <FaqSection />
       <ClosingSection />
-      <MarkStage />
     </main>
   )
 }

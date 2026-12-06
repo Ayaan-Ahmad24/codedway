@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · theme: brand (Codedway lime on charcoal, kept) · genre: atmospheric · redesign: full · shape: Stage hero over a working index · signature: the 3D CW mark that docks into each band and changes material light to dark · built: the project */
+/* Hallmark · v2.0.0 · theme: brand (Codedway lime on charcoal, kept) · genre: atmospheric · redesign: full · shape: Stage hero over a working index · signature: a pinned 3D scene where the product comes apart into its four layers and back · built: the project */
 /* critique: one accent, night bands for drama, light canvas for reading; every motion is transform or opacity with a still fallback */
 /* waive 80 · work-card covers are code-drawn stand-ins for sample projects; real screenshots replace them from the CMS */
 /* waive 44c, 79 · the hero is min(100svh) tall with the copy centred; the linter measured mid-entrance, before the word-rise finished */
@@ -2080,95 +2080,13 @@
   color-scheme: dark;
 }
 
-/* ---------- 3D mark: slots the fixed WebGL object docks into ---------- */
-
-.mark-object {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 600ms var(--motion-ease);
-}
-
-.mark-object[data-ready='true'] {
-  opacity: 1;
-}
-
-.mark-slot {
-  display: none;
-  aspect-ratio: 110 / 57;
-  /* Still fallback for no WebGL or no script: the flat mark, hidden once the 3D one is live. */
-  background: url('/brand/codedway-mark.svg') center / contain no-repeat;
-}
-
-html[data-mark='on'] .mark-slot {
-  background: none;
-}
-
-.mark-slot--hero {
-  display: block;
-  width: min(62%, 20rem);
-  justify-self: end;
-}
+/* ---------- FAQ aside stays in view beside the long list ---------- */
 
 @media (min-width: 64rem) {
-  .mark-slot {
-    display: block;
-  }
-
-  .hero-studio__inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr);
-    column-gap: clamp(2rem, 4vw, 4rem);
-  }
-
-  .hero-studio__facts {
-    grid-column: 1 / -1;
-  }
-
-  .hero-studio__title {
-    font-size: clamp(3.25rem, 8.4vw, 8.25rem);
-  }
-
-  .mark-slot--hero {
-    width: 100%;
-    max-width: 30rem;
-    justify-self: end;
-  }
-
-  .services-shell {
-    position: relative;
-  }
-
-  .mark-slot--services {
-    position: absolute;
-    top: 0;
-    right: clamp(1.25rem, 4vw, 2.5rem);
-    width: min(22rem, 28%);
-  }
-
   .faq__aside {
     position: sticky;
     top: 7rem;
     align-self: start;
-  }
-
-  .mark-slot--faq {
-    width: min(20rem, 80%);
-    margin-top: clamp(3rem, 6vw, 5rem);
-  }
-
-  .closing__content {
-    position: relative;
-  }
-
-  .mark-slot--closing {
-    position: absolute;
-    right: clamp(1.25rem, 4vw, 2.5rem);
-    bottom: clamp(3rem, 7vw, 6rem);
-    width: min(22rem, 28%);
   }
 }
 
@@ -2299,10 +2217,6 @@ html.lenis {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mark-object {
-    transition: none;
-  }
-
   .kinetic__row--left,
   .kinetic__row--right,
   .hero-studio__copy,
@@ -2479,4 +2393,133 @@ html.lenis {
 .hscroll__track:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 4px;
+}
+
+/* ---------- Layers: pinned 3D product scene ---------- */
+
+.layers {
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+
+.layers__stage {
+  display: none;
+}
+
+.layers__captions {
+  display: grid;
+  gap: 1.75rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.layers__caption h3 {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.layers__caption p {
+  max-width: 28rem;
+  margin: 0.5rem 0 0;
+  color: var(--color-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.layers__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.layers[data-js='still'] .layers__stage {
+  position: relative;
+  display: block;
+  height: min(70vh, 36rem);
+  overflow: clip;
+}
+
+.layers__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.layers[data-js='live'] {
+  height: 520vh;
+  padding-block: 0;
+}
+
+.layers[data-js='live'] .layers__pin {
+  position: sticky;
+  top: 4.5rem;
+  height: calc(100svh - 4.5rem);
+  overflow: clip;
+}
+
+.layers[data-js='live'] .layers__stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.layers[data-js='live'] .layers__copy {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(1.5rem, 4vh, 3rem);
+  pointer-events: none;
+}
+
+.layers[data-js='live'] .layers__title {
+  max-width: 14ch;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.layers[data-js='live'] .layers__captions {
+  position: relative;
+  display: block;
+  min-height: 8.5rem;
+  margin: 0;
+}
+
+.layers[data-js='live'] .layers__caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  transform: translate3d(0, 1rem, 0);
+  transition:
+    opacity 450ms var(--motion-ease),
+    transform 450ms var(--motion-ease);
+}
+
+.layers[data-js='live'] .layers__caption[data-active='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.layers[data-js='live'] .layers__caption h3 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layers[data-js='live'] .layers__caption {
+    transition: none;
+  }
 }
