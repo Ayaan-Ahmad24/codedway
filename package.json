@@ -1,0 +1,59 @@
+{
+  "name": "codedway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Codedway website and Payload CMS",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
+    "ci": "pnpm build",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
+    "migrate": "node config/assert-development-database.mjs && pnpm payload migrate",
+    "migrate:create": "node config/assert-development-database.mjs && pnpm payload migrate:create",
+    "migrate:down": "node config/assert-development-database.mjs && pnpm payload migrate:down",
+    "migrate:status": "pnpm payload migrate:status",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+    "test:e2e:pin-db": "node tests/e2e/support/pin-development-db.mjs",
+    "test:e2e:auth": "cross-env PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test --project=auth --headed",
+    "test:e2e": "cross-env PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test --project=cms",
+    "test:e2e:cms": "cross-env PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test tests/e2e/cms.spec.ts --project=cms",
+    "test:e2e:phase05": "cross-env PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test tests/e2e/phase05.spec.ts --project=cms",
+    "test:e2e:phase06": "cross-env PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test tests/e2e/phase06.spec.ts --project=cms",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.92.0",
+    "@payloadcms/next": "3.92.0",
+    "@payloadcms/richtext-lexical": "3.92.0",
+    "@payloadcms/ui": "3.92.0",
+    "cross-env": "^7.0.3",
+    "graphql": "^16.8.1",
+    "next": "16.4.1",
+    "next-themes": "0.4.6",
+    "nodemailer": "10.3.0",
+    "payload": "3.92.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "22.19.9",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "16.4.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.7.3"
+  },
+  "engines": {
+    "node": "^22.23.4 || >=24.22.1",
+    "pnpm": "^9 || ^10 || ^11"
+  },
+  "packageManager": "pnpm@11.28.8"
+}

@@ -1,0 +1,10 @@
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - nodemailer@10.3.0
+overrides:
+  dompurify: 3.4.17
+  esbuild: 0.25.0
+  graphql-scalars: 2.0.1
+  happy-dom: 21.0.4

@@ -1,0 +1,27 @@
+import * as migration_20261025_125551_initial from './20261025_125551_initial';
+import * as migration_20261026_174244_phase04_content from './20261026_174244_phase04_content';
+import * as migration_20261029_104619 from './20261029_104619';
+import * as migration_20261030_111822_phase06_v1_inquiries from './20261030_111822_phase06_v1_inquiries';
+
+export const migrations = [
+  {
+    up: migration_20261025_125551_initial.up,
+    down: migration_20261025_125551_initial.down,
+    name: '20261025_125551_initial',
+  },
+  {
+    up: migration_20261026_174244_phase04_content.up,
+    down: migration_20261026_174244_phase04_content.down,
+    name: '20261026_174244_phase04_content',
+  },
+  {
+    up: migration_20261029_104619.up,
+    down: migration_20261029_104619.down,
+    name: '20261029_104619',
+  },
+  {
+    up: migration_20261030_111822_phase06_v1_inquiries.up,
+    down: migration_20261030_111822_phase06_v1_inquiries.down,
+    name: '20261030_111822_phase06_v1_inquiries'
+  },
+];

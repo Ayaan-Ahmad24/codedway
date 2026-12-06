@@ -1,0 +1,35 @@
+# dependencies
+/node_modules
+
+# Next.js
+/.next/
+/out/
+
+# production
+/build
+/dist
+
+# local environment (examples remain tracked)
+.env*
+!.env.example
+
+# logs and tooling
+*.log
+.eslintcache
+*.tsbuildinfo
+
+# operating systems and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Codex working files
+/work/
+/outputs/
+/playwright/.auth/
+/test-results/
+/playwright-report/
+
+.vercel
+.env*

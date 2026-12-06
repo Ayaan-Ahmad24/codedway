@@ -1,0 +1,20 @@
+.codedway-admin-logo {
+  align-items: center;
+  color: var(--theme-text);
+  display: inline-flex;
+  font-size: 1.5rem;
+  font-weight: 700;
+  gap: 0.75rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.codedway-admin-logo img {
+  height: auto;
+  width: 3.75rem;
+}
+
+.codedway-admin-icon {
+  height: auto;
+  width: 2.25rem;
+}

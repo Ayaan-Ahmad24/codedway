@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Codedway editorial grid</title>
+  <desc id="description">A restrained charcoal grid with a lime route marking connected product decisions.</desc>
+  <rect width="1600" height="900" fill="#1D2226"/>
+  <g fill="none" stroke="#60696C" stroke-width="2" opacity=".42">
+    <path d="M120 150H1480M120 300H1480M120 450H1480M120 600H1480M120 750H1480"/>
+    <path d="M260 90V810M530 90V810M800 90V810M1070 90V810M1340 90V810"/>
+  </g>
+  <path d="M260 600C420 600 410 300 530 300S680 450 800 450s150-300 270-300 150 450 270 450" fill="none" stroke="#C8FF57" stroke-linecap="round" stroke-width="10"/>
+  <g fill="#C8FF57">
+    <circle cx="260" cy="600" r="16"/><circle cx="530" cy="300" r="16"/><circle cx="800" cy="450" r="16"/><circle cx="1070" cy="150" r="16"/><circle cx="1340" cy="600" r="16"/>
+  </g>
+</svg>
