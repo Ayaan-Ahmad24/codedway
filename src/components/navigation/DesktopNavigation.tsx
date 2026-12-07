@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
 
@@ -141,10 +142,10 @@ export function DesktopNavigation({
                       </span>
                       <p className="mega__feature-title">{featuredServiceLink.label}</p>
                       <p className="mega__feature-text">{featuredServiceLink.description}</p>
-                      <a className="studio-button studio-button--primary" href="/contact" onClick={() => closeServices()}>
+                      <Link className="studio-button studio-button--primary" href="/contact" onClick={() => closeServices()}>
                         <span>Get a fixed quote</span>
                         <Glyph name="arrow-up-right" size={16} />
-                      </a>
+                      </Link>
                       <a className="mega__feature-mail" href={`mailto:${siteFacts.email}`}>
                         {siteFacts.email}
                       </a>

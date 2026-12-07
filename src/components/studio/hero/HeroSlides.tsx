@@ -22,8 +22,12 @@ export function HeroSlides() {
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
-    const palette = readPalette()
-    setImages(slides.map((slide) => paintLayer(slide.kind, palette).toDataURL('image/png')))
+    // Painted after the first frame so the hero text renders first.
+    const frame = requestAnimationFrame(() => {
+      const palette = readPalette()
+      setImages(slides.map((slide) => paintLayer(slide.kind, palette).toDataURL('image/png')))
+    })
+    return () => cancelAnimationFrame(frame)
   }, [])
 
   useEffect(() => {

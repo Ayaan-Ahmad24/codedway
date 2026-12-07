@@ -17,8 +17,9 @@ export function HeroVideo({ poster, src }: { poster?: string; src?: string }) {
     const video = videoRef.current
     if (!video) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setPaused(true)
-      return
+      // Leave the poster; label the control to match after this render.
+      const frame = requestAnimationFrame(() => setPaused(true))
+      return () => cancelAnimationFrame(frame)
     }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry?.isIntersecting && !paused) void video.play().catch(() => setPaused(true))
