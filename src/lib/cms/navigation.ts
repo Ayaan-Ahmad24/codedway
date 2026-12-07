@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { NavigationIconName, ServiceCategory } from '@/config/navigation'
+import { type NavigationIconName, type ServiceCategory, serviceCategories as fallbackCategories } from '@/config/navigation'
 import {
   getOpenJobs,
   getPublishedArticles,
@@ -23,6 +23,11 @@ export interface PublicNavigationContent {
   hasPublishedInsights: boolean
   hasPublishedWork: boolean
   serviceCategories: ServiceCategory[]
+}
+
+/** Copies the read-only config into the mutable shape the menus take. */
+function cloneCategory(category: (typeof fallbackCategories)[number]): ServiceCategory {
+  return { title: category.title, items: category.items.map((item) => ({ ...item })) }
 }
 
 export async function getPublicNavigationContent(): Promise<PublicNavigationContent> {
@@ -56,14 +61,14 @@ export async function getPublicNavigationContent(): Promise<PublicNavigationCont
       hasOpenJobs: jobs.length > 0,
       hasPublishedInsights: articles.length > 0,
       hasPublishedWork: projects.length > 0,
-      serviceCategories: Array.from(groups.values()),
+      serviceCategories: groups.size ? Array.from(groups.values()) : fallbackCategories.map(cloneCategory),
     }
   } catch {
     return {
       hasOpenJobs: false,
       hasPublishedInsights: false,
       hasPublishedWork: false,
-      serviceCategories: [],
+      serviceCategories: fallbackCategories.map(cloneCategory),
     }
   }
 }

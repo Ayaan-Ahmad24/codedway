@@ -26,7 +26,7 @@ export function ServicesIndex({ services }: { services: readonly ServiceOffer[] 
             onFocus={() => setActive(index)}
             onPointerEnter={() => setActive(index)}
           >
-            <Link className="services-index__link" href={`/contact?service=${service.slug}`}>
+            <Link className="services-index__link" href={`/services/${service.slug}`}>
               <span className="services-index__number">{String(index + 1).padStart(2, '0')}</span>
               <span className="services-index__name">{service.name}</span>
               <span className="services-index__arrow" aria-hidden="true">

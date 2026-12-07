@@ -1,3 +1,4 @@
+import { Glyph } from '@/components/studio/Glyph'
 import type { NavigationIconName } from '@/config/navigation'
 
 interface NavigationIconProps {
@@ -24,7 +25,7 @@ export function NavigationIcon({ className = 'size-5', name }: NavigationIconPro
     )
   }
 
-  const paths: Record<Exclude<NavigationIconName, 'arrow-up-right'>, React.ReactNode> = {
+  const paths: Partial<Record<NavigationIconName, React.ReactNode>> = {
     code: <><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" /></>,
     compass: <><circle cx="12" cy="12" r="8" /><path d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9 4.9-2.1Z" /></>,
     layers: <><path d="m12 3-9 5 9 5 9-5-9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
@@ -32,7 +33,9 @@ export function NavigationIcon({ className = 'size-5', name }: NavigationIconPro
     spark: <><path d="M12 3c.5 4.7 2.3 6.5 7 7-4.7.5-6.5 2.3-7 7-.5-4.7-2.3-6.5-7-7 4.7-.5 6.5-2.3 7-7Z" /><path d="M18 17c.2 1.9.9 2.6 2.8 2.8-1.9.2-2.6.9-2.8 2.8-.2-1.9-.9-2.6-2.8-2.8 1.9-.2 2.6-.9 2.8-2.8Z" /></>,
   }
 
-  return <svg className={className} {...commonProps}>{paths[name]}</svg>
+  const path = paths[name]
+  if (!path) return <Glyph className={className} name={name} />
+  return <svg className={className} {...commonProps}>{path}</svg>
 }
 
 export function ChevronIcon({ className = 'size-4' }: { className?: string }) {

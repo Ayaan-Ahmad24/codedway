@@ -47,6 +47,7 @@ export function ServicesListing({ services }: { services: Service[] }) {
         }
         lede="Design, engineering and care for web, mobile and AI products, scoped in writing and priced before we start."
         title="Everything you need to ship."
+        visual="orbit"
       />
 
       <section aria-label="Services" className="page-body">
@@ -78,8 +79,8 @@ export function ServicesListing({ services }: { services: Service[] }) {
                   <Reveal>
                     <h2 className="offer__name">{offer.name}</h2>
                     <p className="offer__summary">{offer.summary}</p>
-                    <Link className="studio-button studio-button--outline offer__cta" href={`/contact?service=${offer.slug}`}>
-                      <span>Ask about {offer.name.toLowerCase()}</span>
+                    <Link className="studio-button studio-button--outline offer__cta" href={`/services/${offer.slug}`}>
+                      <span>Explore {offer.name.toLowerCase()}</span>
                       <ArrowIcon />
                     </Link>
                   </Reveal>

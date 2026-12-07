@@ -6,6 +6,7 @@ import {
   getPublishedProjects,
   getPublishedServices,
 } from '@/lib/cms/public-content'
+import { servicePages } from '@/config/service-pages'
 import { getSiteUrl } from '@/lib/env'
 
 export const revalidate = 60
@@ -40,6 +41,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
   ]
+
+  // Code-defined service pages, unless the CMS publishes the same slug.
+  const cmsSlugs = new Set(services.map((service) => service.slug))
+  entries.push(
+    ...servicePages
+      .filter((page) => !cmsSlugs.has(page.slug))
+      .map((page) => ({
+        url: `${siteUrl}/services/${page.slug}`,
+        changeFrequency: 'monthly' as const,
+        priority: 0.8,
+      })),
+  )
 
   entries.push(
     ...services

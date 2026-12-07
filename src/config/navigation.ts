@@ -5,6 +5,12 @@ export type NavigationIconName =
   | 'layers'
   | 'pen-tool'
   | 'spark'
+  | 'web'
+  | 'mobile'
+  | 'design'
+  | 'ai'
+  | 'commerce'
+  | 'care'
 
 export interface NavigationLink {
   readonly href: string
@@ -35,7 +41,8 @@ export const primaryNavigation = [
   { label: 'Contact', href: '/contact' },
 ] as const satisfies readonly PrimaryNavigationItem[]
 
-// Mirrors the service offers in src/config/site.ts; each links to its section on /services.
+// Mirrors the service offers in src/config/site.ts; each links to its page under /services.
+// Used by the menus whenever no CMS Services are published.
 export const serviceCategories = [
   {
     title: 'Build your product',
@@ -43,20 +50,20 @@ export const serviceCategories = [
       {
         label: 'Web apps & platforms',
         description: 'Portals, dashboards and internal tools that are fast and easy to change.',
-        href: '/services#web-apps',
-        icon: 'code',
+        href: '/services/web-apps',
+        icon: 'web',
       },
       {
         label: 'Mobile apps',
         description: 'iOS and Android from one codebase, released to both stores.',
-        href: '/services#mobile-apps',
-        icon: 'layers',
+        href: '/services/mobile-apps',
+        icon: 'mobile',
       },
       {
         label: 'E-commerce',
         description: 'Storefronts with local and international payments.',
-        href: '/services#ecommerce',
-        icon: 'compass',
+        href: '/services/ecommerce',
+        icon: 'commerce',
       },
     ],
   },
@@ -66,24 +73,32 @@ export const serviceCategories = [
       {
         label: 'Product & UX design',
         description: 'Research, flows and a working design system.',
-        href: '/services#product-design',
-        icon: 'pen-tool',
+        href: '/services/product-design',
+        icon: 'design',
       },
       {
         label: 'AI features & automation',
         description: 'Assistants, document search and workflow automation.',
-        href: '/services#ai-features',
-        icon: 'spark',
+        href: '/services/ai-features',
+        icon: 'ai',
       },
       {
         label: 'Care & growth',
         description: 'Monthly maintenance, security and new features.',
-        href: '/services#care',
-        icon: 'layers',
+        href: '/services/care',
+        icon: 'care',
       },
     ],
   },
 ] as const satisfies readonly ServiceCategory[]
+
+/** Secondary links shown along the bottom of the Services mega menu. */
+export const megaMenuQuickLinks = [
+  { label: 'How a project runs', href: '/#process' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Questions', href: '/#faq' },
+  { label: 'All services', href: '/services' },
+] as const satisfies readonly NavigationLink[]
 
 export const featuredServiceLink = {
   label: 'How a project runs',

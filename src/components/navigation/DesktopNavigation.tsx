@@ -1,12 +1,15 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
 
+import { Glyph } from '@/components/studio/Glyph'
+import { NeonLines } from '@/components/studio/NeonLines'
 import type { ServiceCategory } from '@/config/navigation'
-import { featuredServiceLink, primaryCallToAction, primaryNavigation } from '@/config/navigation'
+import { featuredServiceLink, megaMenuQuickLinks, primaryCallToAction, primaryNavigation } from '@/config/navigation'
+import { siteFacts } from '@/config/site'
 
-import { ChevronIcon, NavigationIcon } from './NavigationIcon'
+import { ChevronIcon } from './NavigationIcon'
 
 function isActiveHref(href: string, pathname: string, hash: string) {
   if (href.startsWith('#')) return pathname === '/' && hash === href
@@ -21,6 +24,11 @@ interface DesktopNavigationProps {
   serviceCategories: ServiceCategory[]
 }
 
+/**
+ * Desktop navigation. Services opens a mega menu: a disclosure inside the
+ * navigation landmark (not an ARIA menu). Click toggles it; Escape closes it
+ * and returns focus; clicking outside closes it.
+ */
 export function DesktopNavigation({
   hasOpenJobs,
   hasPublishedInsights,
@@ -63,81 +71,87 @@ export function DesktopNavigation({
     }
   }, [closeServices, isServicesOpen])
 
+  const services = serviceCategories.flatMap((category) => category.items)
+
   return (
-    <nav ref={navigationRef} aria-label="Primary navigation" className="hidden items-center gap-2 lg:flex">
-      <div className="flex items-center gap-1">
+    <nav aria-label="Primary navigation" className="nav-desktop" ref={navigationRef}>
+      <ul className="nav-desktop__list">
         {primaryNavigation.map((item) => {
           const isServices = 'disclosure' in item && item.disclosure === 'services'
           const isActive = isActiveHref(item.href, pathname, hash)
 
-          if (isServices && serviceCategories.length > 0) {
+          if (isServices && services.length > 0) {
             return (
-              <div key={item.label}>
+              <li key={item.label}>
                 <button
-                  ref={servicesTriggerRef}
                   aria-controls="services-mega-menu"
                   aria-expanded={isServicesOpen}
-                  className={`group inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors duration-200 hover:bg-ui-alternate focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ui-focus motion-reduce:transition-none ${isServicesOpen || isActive ? 'text-ui-text' : 'text-ui-muted'}`}
+                  className="nav-link"
+                  data-active={isServicesOpen || isActive ? 'true' : undefined}
                   onClick={() => setIsServicesOpen((open) => !open)}
+                  ref={servicesTriggerRef}
                   type="button"
                 >
                   {item.label}
-                  <ChevronIcon className={`size-4 transition-transform duration-200 motion-reduce:transition-none ${isServicesOpen ? 'rotate-180' : ''}`} />
+                  <ChevronIcon className="nav-link__chevron" />
                 </button>
 
                 <div
                   aria-hidden={!isServicesOpen}
-                  className={`absolute inset-x-0 top-full border-y border-ui-border bg-ui-surface shadow-[0_28px_80px_-36px_rgba(0,0,0,0.38)] transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transform-none motion-reduce:transition-none ${isServicesOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}
+                  className="mega"
+                  data-open={isServicesOpen ? 'true' : undefined}
                   id="services-mega-menu"
                   inert={!isServicesOpen}
                 >
-                  <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_1fr_0.82fr] gap-6 px-8 py-7 xl:px-12">
-                    {serviceCategories.map((category) => (
-                      <section key={category.title} aria-labelledby={`mega-${category.title.toLowerCase().replaceAll(' ', '-')}`}>
-                        <h2 className="mb-4 font-body text-sm text-ui-muted" id={`mega-${category.title.toLowerCase().replaceAll(' ', '-')}`}>
-                          {category.title}
-                        </h2>
-                        <div className="space-y-1">
-                          {category.items.map((service) => (
-                            <a
-                              className="group flex min-h-16 gap-4 rounded-xl p-3 transition-colors duration-200 hover:bg-ui-alternate focus-visible:outline-3 focus-visible:outline-ui-focus motion-reduce:transition-none"
-                              href={service.href}
-                              key={service.label}
-                              onClick={() => closeServices()}
-                            >
-                              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-ui-border bg-ui-surface text-ui-text transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none">
-                                <NavigationIcon name={service.icon} />
+                  <div className="mega__panel">
+                    <section aria-labelledby="mega-services-title" className="mega__services">
+                      <h2 className="mega__heading" id="mega-services-title">
+                        What we build
+                      </h2>
+                      <ul className="mega__grid">
+                        {services.map((service, index) => (
+                          <li key={service.href} style={{ '--i': index } as CSSProperties}>
+                            <a className="mega-item" href={service.href} onClick={() => closeServices()}>
+                              <span className="mega-item__icon">
+                                <Glyph name={service.icon} />
                               </span>
                               <span>
-                                <span className="font-heading text-sm font-bold text-ui-text">{service.label}</span>
-                                <span className="mt-1 block text-sm leading-5 text-ui-muted">{service.description}</span>
+                                <span className="mega-item__title">{service.label}</span>
+                                <span className="mega-item__text">{service.description}</span>
                               </span>
                             </a>
-                          ))}
-                        </div>
-                      </section>
-                    ))}
+                          </li>
+                        ))}
+                      </ul>
+                      <ul className="mega__quick">
+                        {megaMenuQuickLinks.map((link) => (
+                          <li key={link.href}>
+                            <a href={link.href} onClick={() => closeServices()}>
+                              {link.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
 
-                    <aside className="flex flex-col justify-between rounded-2xl bg-brand-charcoal p-5 text-brand-white" aria-label="Featured service information">
-                      <span className="flex size-10 items-center justify-center rounded-xl bg-brand-lime text-brand-charcoal">
-                        <NavigationIcon name={featuredServiceLink.icon} />
+                    <aside aria-label="Start a project" className="mega__feature neon-host">
+                      <NeonLines count={4} />
+                      <span className="mega__feature-icon">
+                        <Glyph name="spark" />
                       </span>
-                      <div className="mt-7">
-                        <p className="font-heading text-xl font-semibold">{featuredServiceLink.label}</p>
-                        <p className="mt-2 text-sm leading-6 text-[#B3BEBA]">{featuredServiceLink.description}</p>
-                        <a
-                          className="mt-5 inline-flex min-h-11 items-center gap-2 font-heading text-sm font-bold text-brand-lime underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-brand-lime motion-reduce:transition-none"
-                          href={featuredServiceLink.href}
-                          onClick={() => closeServices()}
-                        >
-                          View services
-                          <NavigationIcon className="size-4" name="arrow-up-right" />
-                        </a>
-                      </div>
+                      <p className="mega__feature-title">{featuredServiceLink.label}</p>
+                      <p className="mega__feature-text">{featuredServiceLink.description}</p>
+                      <a className="studio-button studio-button--primary" href="/contact" onClick={() => closeServices()}>
+                        <span>Get a fixed quote</span>
+                        <Glyph name="arrow-up-right" size={16} />
+                      </a>
+                      <a className="mega__feature-mail" href={`mailto:${siteFacts.email}`}>
+                        {siteFacts.email}
+                      </a>
                     </aside>
                   </div>
                 </div>
-              </div>
+              </li>
             )
           }
 
@@ -150,25 +164,24 @@ export function DesktopNavigation({
           }
 
           return (
-            <a
-              aria-current={isActive ? 'location' : undefined}
-              className={`relative inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold transition-colors duration-200 after:absolute after:inset-x-3 after:bottom-1.5 after:h-px after:origin-left after:bg-ui-text after:transition-transform after:duration-200 hover:text-ui-text focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ui-focus motion-reduce:transition-none motion-reduce:after:transition-none ${isActive ? 'text-ui-text after:scale-x-100' : 'text-ui-muted after:scale-x-0 hover:after:scale-x-100'}`}
-              href={item.href}
-              key={item.label}
-              onClick={() => closeServices()}
-            >
-              {item.label}
-            </a>
+            <li key={item.label}>
+              <a
+                aria-current={isActive ? 'location' : undefined}
+                className="nav-link"
+                data-active={isActive ? 'true' : undefined}
+                href={item.href}
+                onClick={() => closeServices()}
+              >
+                {item.label}
+              </a>
+            </li>
           )
         })}
-      </div>
+      </ul>
 
-      <a
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ui-text px-5 font-heading text-sm font-bold text-ui-canvas transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ui-focus motion-reduce:transform-none motion-reduce:transition-none"
-        href={primaryCallToAction.href}
-      >
-        {primaryCallToAction.label}
-        <NavigationIcon className="size-4" name="arrow-up-right" />
+      <a className="nav-cta" href={primaryCallToAction.href}>
+        <span>{primaryCallToAction.label}</span>
+        <Glyph name="arrow-up-right" size={16} />
       </a>
     </nav>
   )
