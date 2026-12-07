@@ -1,0 +1,9 @@
+# Local-only files never uploaded by `vercel` CLI deploys
+.env*
+!.env.example
+playwright/.auth
+playwright-report
+test-results
+.claude
+.hallmark
+*.log
