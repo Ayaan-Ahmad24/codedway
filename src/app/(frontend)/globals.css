@@ -70,6 +70,7 @@
 }
 
 @theme inline {
+  --shadow-drawer: -28px 0 80px -40px rgb(0 0 0 / 0.55);
   --color-brand-lime: var(--color-lime);
   --color-brand-ivory: var(--color-ivory);
   --color-brand-white: var(--color-white);

@@ -1,6 +1,7 @@
 import 'server-only'
 
 import { type NavigationIconName, type ServiceCategory, serviceCategories as fallbackCategories } from '@/config/navigation'
+import { guides } from '@/content/guides'
 import {
   getOpenJobs,
   getPublishedArticles,
@@ -59,14 +60,14 @@ export async function getPublicNavigationContent(): Promise<PublicNavigationCont
 
     return {
       hasOpenJobs: jobs.length > 0,
-      hasPublishedInsights: articles.length > 0,
+      hasPublishedInsights: articles.length > 0 || guides.length > 0,
       hasPublishedWork: projects.length > 0,
       serviceCategories: groups.size ? Array.from(groups.values()) : fallbackCategories.map(cloneCategory),
     }
   } catch {
     return {
       hasOpenJobs: false,
-      hasPublishedInsights: false,
+      hasPublishedInsights: guides.length > 0,
       hasPublishedWork: false,
       serviceCategories: fallbackCategories.map(cloneCategory),
     }

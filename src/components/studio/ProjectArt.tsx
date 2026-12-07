@@ -13,10 +13,11 @@ export function ProjectArt({ art, label }: { art: ShowcaseProject['art']; label:
 
   return (
     <svg
-      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      aria-label={label || undefined}
       className="project-art"
       preserveAspectRatio="xMidYMid slice"
-      role="img"
+      role={label ? 'img' : undefined}
       viewBox="0 0 800 560"
     >
       <defs>

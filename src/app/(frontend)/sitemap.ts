@@ -7,6 +7,7 @@ import {
   getPublishedServices,
 } from '@/lib/cms/public-content'
 import { servicePages } from '@/config/service-pages'
+import { guides } from '@/content/guides'
 import { getSiteUrl } from '@/lib/env'
 
 export const revalidate = 60
@@ -41,6 +42,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
   ]
+
+  // Codedway's guides, shown at /insights until CMS articles exist.
+  if (articles.length === 0) {
+    entries.push({ url: `${siteUrl}/insights`, changeFrequency: 'weekly', priority: 0.7 })
+    entries.push(
+      ...guides.map((guide) => ({
+        url: `${siteUrl}/insights/${guide.slug}`,
+        lastModified: new Date(guide.publishedAt),
+        changeFrequency: 'monthly' as const,
+        priority: 0.6,
+      })),
+    )
+  }
 
   // Code-defined service pages, unless the CMS publishes the same slug.
   const cmsSlugs = new Set(services.map((service) => service.slug))

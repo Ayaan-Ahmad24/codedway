@@ -2,14 +2,56 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { ArticleDetail } from '@/components/insights/ArticleDetail'
+import { GuideDetail } from '@/components/insights/GuideDetail'
+import { getGuide, guides } from '@/content/guides'
 import { getPublishedArticleBySlug, getRelatedPublishedArticles } from '@/lib/cms/public-content'
 import { getSiteUrl } from '@/lib/env'
 
 interface ArticlePageProps { params: Promise<{ slug: string }> }
 
+export function generateStaticParams() {
+  return guides.map((guide) => ({ slug: guide.slug }))
+}
+
+function guideMetadata(slug: string): Metadata {
+  const guide = getGuide(slug)
+  if (!guide) notFound()
+  const canonical = `/insights/${guide.slug}`
+  return {
+    title: guide.title,
+    description: guide.excerpt,
+    alternates: { canonical },
+    openGraph: { title: guide.title, description: guide.excerpt, type: 'article', url: canonical, publishedTime: guide.publishedAt, authors: [guide.author] },
+    twitter: { card: 'summary_large_image', description: guide.excerpt, title: guide.title },
+  }
+}
+
+function guideStructuredData(slug: string) {
+  const guide = getGuide(slug)
+  if (!guide) return ''
+  const siteUrl = getSiteUrl()
+  const url = `${siteUrl}/insights/${guide.slug}`
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: guide.title,
+    description: guide.excerpt,
+    url,
+    datePublished: guide.publishedAt,
+    dateModified: guide.publishedAt,
+    articleSection: guide.category,
+    wordCount: guide.sections.flatMap((section) => [...section.paragraphs, ...(section.list ?? [])]).join(' ').split(/\s+/).length,
+    author: { '@type': 'Organization', name: guide.author, url: siteUrl },
+    publisher: { '@id': `${siteUrl}/#organization`, '@type': 'Organization', name: 'Codedway', url: siteUrl },
+    abstract: guide.takeaways.join(' '),
+  }).replaceAll('<', '\\u003c')
+}
+
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
-  const article = await getPublishedArticleBySlug((await params).slug)
-  if (!article) notFound()
+  const slug = (await params).slug
+  const article = await getPublishedArticleBySlug(slug)
+  if (!article) return guideMetadata(slug)
   const title = article.seo?.title || article.title
   const description = article.seo?.description || article.excerpt
   const canonical = `/insights/${article.slug}`
@@ -35,8 +77,18 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
-  const article = await getPublishedArticleBySlug((await params).slug)
-  if (!article) notFound()
+  const slug = (await params).slug
+  const article = await getPublishedArticleBySlug(slug)
+  if (!article) {
+    const guide = getGuide(slug)
+    if (!guide) notFound()
+    return (
+      <>
+        <script dangerouslySetInnerHTML={{ __html: guideStructuredData(slug) }} type="application/ld+json" />
+        <GuideDetail guide={guide} />
+      </>
+    )
+  }
   const related = await getRelatedPublishedArticles(article)
   const image = article.openGraphImage?.[0] ?? article.featuredImage?.[0]
   const url = `${getSiteUrl()}/insights/${article.slug}`

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { HeroStudio } from '@/components/studio/HeroStudio'
+import { JournalSection } from '@/components/studio/JournalSection'
 import { KineticBand } from '@/components/studio/KineticBand'
 import { LayersSection } from '@/components/studio/LayersSection'
 import { ManifestoSection, WeekSection } from '@/components/studio/PinnedSections'
@@ -176,6 +177,7 @@ export default async function HomePage() {
       <ProcessSection />
       <VoicesSection testimonials={voices} />
       <PricingSection plans={plans} />
+      <JournalSection />
       <FaqSection />
       <ClosingSection />
     </main>

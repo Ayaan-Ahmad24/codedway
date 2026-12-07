@@ -7,7 +7,6 @@ interface NavigationIconProps {
 }
 
 const commonProps = {
-  'aria-hidden': true,
   fill: 'none',
   stroke: 'currentColor',
   strokeLinecap: 'round',
@@ -19,7 +18,7 @@ const commonProps = {
 export function NavigationIcon({ className = 'size-5', name }: NavigationIconProps) {
   if (name === 'arrow-up-right') {
     return (
-      <svg className={className} {...commonProps}>
+      <svg aria-hidden="true" className={className} {...commonProps}>
         <path d="M7 17 17 7M8 7h9v9" />
       </svg>
     )
@@ -35,12 +34,12 @@ export function NavigationIcon({ className = 'size-5', name }: NavigationIconPro
 
   const path = paths[name]
   if (!path) return <Glyph className={className} name={name} />
-  return <svg className={className} {...commonProps}>{path}</svg>
+  return <svg aria-hidden="true" className={className} {...commonProps}>{path}</svg>
 }
 
 export function ChevronIcon({ className = 'size-4' }: { className?: string }) {
   return (
-    <svg className={className} {...commonProps}>
+    <svg aria-hidden="true" className={className} {...commonProps}>
       <path d="m8 10 4 4 4-4" />
     </svg>
   )
@@ -48,7 +47,7 @@ export function ChevronIcon({ className = 'size-4' }: { className?: string }) {
 
 export function CloseIcon({ className = 'size-5' }: { className?: string }) {
   return (
-    <svg className={className} {...commonProps}>
+    <svg aria-hidden="true" className={className} {...commonProps}>
       <path d="m6 6 12 12M18 6 6 18" />
     </svg>
   )
@@ -56,7 +55,7 @@ export function CloseIcon({ className = 'size-5' }: { className?: string }) {
 
 export function MenuIcon({ className = 'size-5' }: { className?: string }) {
   return (
-    <svg className={className} {...commonProps}>
+    <svg aria-hidden="true" className={className} {...commonProps}>
       <path d="M4 8h16M4 16h16" />
     </svg>
   )

@@ -40,7 +40,7 @@ export function HeroSlides() {
   if (!images.length) return null
 
   return (
-    <div className="hero-slides">
+    <div className="hero-slides" data-js="live">
       <div aria-hidden="true" className="hero-slides__stage">
         {images.map((src, index) => (
           // eslint-disable-next-line @next/next/no-img-element -- generated in the browser, nothing to optimise

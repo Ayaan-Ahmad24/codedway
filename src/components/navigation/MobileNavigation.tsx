@@ -100,7 +100,7 @@ export function MobileNavigation({
 
         <div
           ref={panelRef}
-          className={`absolute inset-y-0 right-0 flex w-[min(90vw,25rem)] flex-col overflow-y-auto border-l border-ui-border bg-ui-surface px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] shadow-[-28px_0_80px_-40px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-out motion-reduce:transition-none ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+          className={`absolute inset-y-0 right-0 flex w-[min(90vw,25rem)] flex-col overflow-y-auto border-l border-ui-border bg-ui-surface px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] shadow-drawer transition-transform duration-300 ease-out motion-reduce:transition-none ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
         >
           <div className="flex items-center justify-between border-b border-ui-border pb-5">
             <BrandLogo className="text-xl" />
