@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { GameSection } from '@/components/game/GameSection'
 import { ArrowIcon } from '@/components/studio/icons'
 import { PageHero } from '@/components/studio/PageHero'
 
@@ -23,6 +24,7 @@ export default function NotFound() {
         lede="The page may have moved or is no longer published."
         title="This page took a wrong turn."
       />
+      <GameSection id="lost-game" title="While you are here, squash a few bugs." />
     </main>
   )
 }

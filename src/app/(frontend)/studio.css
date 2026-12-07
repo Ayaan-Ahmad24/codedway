@@ -4012,3 +4012,167 @@ html.lenis {
     transition: none;
   }
 }
+
+/* ---------- Bug Squash mini game ---------- */
+
+.game-section__layout {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 64rem) {
+  .game-section__layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+.game-section__aside {
+  margin: 1.5rem 0 0;
+  color: var(--color-secondary);
+  line-height: 1.6;
+}
+
+.bug-game {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.bug-game__hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.bug-game__stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--color-secondary);
+  font-size: 0.9375rem;
+}
+
+.bug-game__stat strong {
+  color: var(--color-text);
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bug-game__board {
+  position: relative;
+  height: clamp(20rem, 42vw, 26rem);
+  border-radius: 1.5rem;
+  background: var(--color-charcoal);
+  overflow: clip;
+  touch-action: manipulation;
+}
+
+.bug-game__code {
+  margin: 0;
+  padding: 1.5rem 1.25rem;
+  color: var(--color-night-muted);
+  font-family: ui-monospace, monospace;
+  font-size: clamp(0.75rem, 1.2vw, 0.9375rem);
+  line-height: 1.7;
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+}
+
+.bug-game__line {
+  display: block;
+}
+
+.bug-game__ln {
+  display: inline-block;
+  width: 2.25rem;
+  color: var(--color-night-line);
+  opacity: 0.9;
+}
+
+.bug {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-lime);
+  cursor: crosshair;
+  will-change: transform;
+}
+
+.bug svg {
+  transition:
+    transform 380ms var(--motion-spring),
+    opacity 380ms var(--motion-ease);
+}
+
+.bug:hover svg {
+  transform: scale(1.15);
+}
+
+.bug:active svg {
+  transform: scale(0.85);
+}
+
+.bug:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 2px;
+}
+
+.bug[data-squashed='true'] {
+  pointer-events: none;
+}
+
+.bug[data-js][data-squashed='true'] svg {
+  opacity: 0;
+  transform: scale(1.9, 0.25);
+}
+
+.bug-game__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: rgb(from var(--color-charcoal) r g b / 0.82);
+  color: var(--color-night-text);
+  text-align: center;
+}
+
+.bug-game__intro,
+.bug-game__result {
+  max-width: 26rem;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.bug-game__result {
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bug svg {
+    transition: none;
+  }
+}

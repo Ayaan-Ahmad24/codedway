@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { GameSection } from '@/components/game/GameSection'
 import { HeroStudio } from '@/components/studio/HeroStudio'
 import { JournalSection } from '@/components/studio/JournalSection'
 import { KineticBand } from '@/components/studio/KineticBand'
@@ -179,6 +180,7 @@ export default async function HomePage() {
       <PricingSection plans={plans} />
       <JournalSection />
       <FaqSection />
+      <GameSection />
       <ClosingSection />
     </main>
   )
