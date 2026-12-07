@@ -6,9 +6,9 @@ import { admins } from '@/access/roles'
 /**
  * The media library: images and short videos used across the site.
  *
- * Storage is local disk under /media for development. A cloud adapter
- * (Vercel Blob or Supabase Storage via S3) plugs in at the config level later
- * without changing these documents. SVG uploads are refused because they can
+ * Storage is Vercel Blob in Production (see the plugin in payload.config.ts)
+ * and local disk under /media in development. Files are public, matching the
+ * read access below. SVG uploads are refused because they can
  * carry scripts.
  */
 export const Media: CollectionConfig = {

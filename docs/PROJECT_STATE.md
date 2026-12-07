@@ -780,3 +780,9 @@ Checks: typecheck, lint and production build pass. Hallmark sloplint reports 0 F
 - SMTP variables are not yet set in Production: password-reset and careers emails will fail until they are.
 - Deploys use the Vercel CLI (`npx vercel@latest deploy --prod`); the project is not connected to GitHub. `.vercelignore` keeps `.env*` and Playwright auth state out of uploads.
 - Fixed: the first account created at `/admin/create-first-user` is promoted to admin when no admin exists.
+
+## Vercel Blob media storage (2026-12-08)
+
+- Blob store `codedway-media` (public, iad1) is linked to the Production environment only; Vercel set `BLOB_READ_WRITE_TOKEN` itself.
+- `@payloadcms/storage-vercel-blob@3.92.0` stores the Media collection in Blob when the token exists. Without it (local development), files fall back to the `/media` folder. `clientUploads` sends files from the browser straight to Blob, past Vercel's 4.5 MB request limit. `disablePayloadAccessControl` serves public Blob URLs directly; Media read access is already public.
+- `alwaysInsertFields` keeps the `prefix` and `_objectkey` columns in every environment. Migration `20261207_204008_media_blob_prefix` is applied on Development; Production is pending explicit approval.

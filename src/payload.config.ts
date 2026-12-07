@@ -1,5 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'node:path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -62,6 +63,18 @@ export default buildConfig({
     // Schema changes go through version-controlled migrations only, in every environment.
     push: false,
   }),
+  plugins: [
+    // Media lives in Vercel Blob wherever a store token exists (Production);
+    // without one (local development) it falls back to the /media folder.
+    // The prefix column is always in the schema so every environment migrates alike.
+    vercelBlobStorage({
+      alwaysInsertFields: true,
+      // Browser uploads go straight to Blob, past Vercel's 4.5 MB request limit.
+      clientUploads: true,
+      collections: { media: { disablePayloadAccessControl: true } },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    }),
+  ],
   secret: env.PAYLOAD_SECRET,
   sharp,
   serverURL: env.SITE_URL,

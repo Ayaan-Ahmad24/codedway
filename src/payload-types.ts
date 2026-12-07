@@ -464,6 +464,8 @@ export interface Media {
    * Confirm Codedway owns this file or has a licence to publish it.
    */
   rightsConfirmed?: boolean | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -961,6 +963,8 @@ export interface MediaSelect<T extends boolean = true> {
   caption?: T;
   credit?: T;
   rightsConfirmed?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
