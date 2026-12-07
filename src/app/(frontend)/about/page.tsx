@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { ContactBand } from '@/components/content/ContactBand'
 import { PageHero } from '@/components/studio/PageHero'
+import { TechChips } from '@/components/studio/TechLogo'
 import { FeatureSection, StatementSection } from '@/components/studio/PageSections'
 import { aboutPrinciples, aboutStatement, aboutTeam } from '@/config/page-content'
 import { commitments, siteFacts, techStack } from '@/config/site'
@@ -105,11 +106,7 @@ export default function AboutPage() {
               We pick boring, well-supported technology so your product is easy to hire for and maintain.
             </p>
           </div>
-          <ul className="chip-row chip-row--large">
-            {techStack.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <TechChips items={techStack} />
         </div>
       </section>
 

@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { serviceOffers, siteFacts } from '@/config/site'
 
+import { FooterMast } from './FooterMast'
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -60,9 +62,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <p aria-hidden="true" className="site-footer__mast">
-          codedway
-        </p>
+        <FooterMast />
 
         <div className="site-footer__bottom">
           <p>© {new Date().getFullYear()} Codedway. All rights reserved.</p>

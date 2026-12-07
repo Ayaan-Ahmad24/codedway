@@ -52,7 +52,8 @@ export default function FrontendLayout({ children }: { children: ReactNode }) {
       className={`${bodyFont.variable} ${headingFont.variable}`}
       suppressHydrationWarning
     >
-      <body>
+      {/* Browser extensions (for example ColorZilla) add attributes to <body> before hydration. */}
+      <body suppressHydrationWarning>
         <ThemeProvider>
           <div className="min-h-screen bg-ui-canvas text-ui-text">
             <a
