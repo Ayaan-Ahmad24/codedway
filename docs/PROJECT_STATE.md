@@ -654,4 +654,14 @@ Decisions (owner-approved in chat):
 - Pinned 3D product scene (`LayersSection`, three.js loaded lazily): the product separates into Plan, Design, Code and Ship layers with neon frames, connectors and a scan beam. It falls back to a plain caption list without script/WebGL or with reduced motion.
 - `NeonLines` canvas background behind the dark bands (layers, week, clients, closing).
 
+- Floating header with a Services mega menu (disclosure, not ARIA menu; Escape/outside click close; entrance via `@starting-style`). Mega and service links point to six code-defined service pages (`src/config/service-pages.ts`, `/services/[slug]`), used when the CMS has no matching published Service.
+- Lucide icons through `Glyph`; page heroes take `visual`: three.js globe (Home services, service pages, Contact), slideshow (Work), video slot (About, Careers; neon lines until an approved clip is supplied).
+- Six real guides in `src/content/guides/` serve `/insights` and `/insights/[slug]` (BlogPosting JSON-LD, sitemap entries) until CMS articles are published; homepage Journal section shows the latest three.
+- Homepage: 3D coverflow quote deck (`VoiceDeck`, grid without JS, no autoplay under reduced motion), tilting price plans with a dark featured plan and promise strip, manifesto key-phrase lime sweep.
+- About, Contact and Careers gained principle/role/channel/hiring sections from `src/config/page-content.ts` (process and principles only, no figures).
+- Bug Squash mini game (`src/components/game`) on the homepage and 404; best score in `localStorage` key `codedway-bug-best`.
+- Public email is `codedwayofficial@gmail.com`.
+
 Checks: typecheck, lint, production build pass; Hallmark sloplint 0 FAIL. E2E not run (needs auth state and Development DB); `tests/e2e/cms.spec.ts` updated to expect no theme switch.
+
+Next: approved stock clips for the About/Careers video heroes; mobile pass on the new sections; E2E run once auth state is refreshed.
