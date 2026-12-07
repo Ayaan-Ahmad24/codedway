@@ -1,13 +1,14 @@
 import Link from 'next/link'
 
 import { BrandLogo } from '@/components/brand/BrandLogo'
-import { serviceOffers } from '@/config/site'
+import { getServiceCatalog } from '@/lib/cms/services'
 import { getSiteSettings } from '@/lib/cms/globals'
 
 import { FooterMast } from './FooterMast'
 
 export async function SiteFooter() {
-  const siteFacts = await getSiteSettings()
+  const [siteFacts, catalog] = await Promise.all([getSiteSettings(), getServiceCatalog()])
+  const services = catalog.map((view) => view.offer)
   return (
     <footer className="site-footer">
       <div className="studio-container">
@@ -38,9 +39,9 @@ export async function SiteFooter() {
             <div>
               <h2>Services</h2>
               <ul>
-                {serviceOffers.slice(0, 5).map((service) => (
+                {services.slice(0, 5).map((service) => (
                   <li key={service.slug}>
-                    <Link href="/services">{service.name}</Link>
+                    <Link href={`/services/${service.slug}`}>{service.name}</Link>
                   </li>
                 ))}
               </ul>

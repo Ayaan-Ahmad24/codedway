@@ -786,3 +786,10 @@ Checks: typecheck, lint and production build pass. Hallmark sloplint reports 0 F
 - Blob store `codedway-media` (public, iad1) is linked to the Production environment only; Vercel set `BLOB_READ_WRITE_TOKEN` itself.
 - `@payloadcms/storage-vercel-blob@3.92.0` stores the Media collection in Blob when the token exists. Without it (local development), files fall back to the `/media` folder. `clientUploads` sends files from the browser straight to Blob, past Vercel's 4.5 MB request limit. `disablePayloadAccessControl` serves public Blob URLs directly; Media read access is already public.
 - `alwaysInsertFields` keeps the `prefix` and `_objectkey` columns in every environment. Migration `20261207_204008_media_blob_prefix` is applied on Development; Production is pending explicit approval.
+
+## Editable services (2026-12-08)
+
+- Services gained the page fields the public design needs: headline, icon, typical timeline, outcomes, problems, examples, phases, handover, tools, related services, menu group and menu line. The admin shows them in Overview, Page sections and Menu & SEO tabs. Migration `20261207_210331_service_rich_fields` is additive only; it is applied on Development, Production pending approval.
+- `src/lib/cms/services.ts` (`getServiceCatalog`) is the single source for the services list, service pages, homepage index and JSON-LD, Services menu, footer, sitemap and llms.txt. Published CMS Services replace the code catalogue as a whole. Inside one Service, an empty field falls back to the code text for the same slug. CMS and code services render through the same `StaticServicePage` layout; the old CMS-only `ServiceDetail` was removed.
+- `src/scripts/seed-services.ts` copies the code catalogue into the CMS as published Services. It is a dry run unless given `-- --write`, skips slugs that already exist, and links related services. On Development the 6 services were created, and the text of `/services`, three service pages and the homepage is unchanged (0 lines differ).
+- The `published-services` cache key is versioned (`v2`) so lists cached before the new fields are not served.

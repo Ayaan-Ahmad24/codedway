@@ -1,23 +1,11 @@
 import 'server-only'
 
-import { type NavigationIconName, type ServiceCategory, serviceCategories as fallbackCategories } from '@/config/navigation'
+import { type ServiceCategory, serviceCategories as fallbackCategories } from '@/config/navigation'
 import { guides } from '@/content/guides'
-import {
-  getOpenJobs,
-  getPublishedArticles,
-  getPublishedProjects,
-  getPublishedServices,
-} from '@/lib/cms/public-content'
+import { getOpenJobs, getPublishedArticles, getPublishedProjects } from '@/lib/cms/public-content'
+import { getServiceCatalog } from '@/lib/cms/services'
 
-const categoryPresentation: Record<
-  'design' | 'engineering' | 'platforms' | 'strategy',
-  { icon: NavigationIconName; title: string }
-> = {
-  strategy: { icon: 'compass', title: 'Shape the right product' },
-  design: { icon: 'pen-tool', title: 'Create useful experiences' },
-  engineering: { icon: 'code', title: 'Build for lasting value' },
-  platforms: { icon: 'layers', title: 'Connect platforms and systems' },
-}
+const groupTitles = { build: 'Build your product', grow: 'Shape and grow it' } as const
 
 export interface PublicNavigationContent {
   hasOpenJobs: boolean
@@ -34,35 +22,30 @@ function cloneCategory(category: (typeof fallbackCategories)[number]): ServiceCa
 export async function getPublicNavigationContent(): Promise<PublicNavigationContent> {
   try {
     const [services, projects, articles, jobs] = await Promise.all([
-      getPublishedServices(),
+      getServiceCatalog(),
       getPublishedProjects(),
       getPublishedArticles(),
       getOpenJobs(),
     ])
-    const groups = new Map<string, ServiceCategory>()
-
-    for (const service of services) {
-      const presentation = categoryPresentation[service.category]
-      const current = groups.get(presentation.title)
-      const item = {
-        description: service.summary,
-        href: `/services/${service.slug}`,
-        icon: presentation.icon,
-        label: service.name,
-      }
-      groups.set(
-        presentation.title,
-        current
-          ? { ...current, items: [...current.items, item] }
-          : { title: presentation.title, items: [item] },
-      )
-    }
+    const groups: ServiceCategory[] = (['build', 'grow'] as const)
+      .map((group) => ({
+        title: groupTitles[group],
+        items: services
+          .filter((view) => view.menu.group === group)
+          .map((view) => ({
+            description: view.menu.text,
+            href: `/services/${view.offer.slug}`,
+            icon: view.menu.icon,
+            label: view.offer.name,
+          })),
+      }))
+      .filter((group) => group.items.length > 0)
 
     return {
       hasOpenJobs: jobs.length > 0,
       hasPublishedInsights: articles.length > 0 || guides.length > 0,
       hasPublishedWork: projects.length > 0,
-      serviceCategories: groups.size ? Array.from(groups.values()) : fallbackCategories.map(cloneCategory),
+      serviceCategories: groups.length ? groups : fallbackCategories.map(cloneCategory),
     }
   } catch {
     return {

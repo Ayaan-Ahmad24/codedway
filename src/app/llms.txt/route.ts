@@ -1,14 +1,17 @@
-import { commitments, faqs, processSteps, serviceOffers, siteFacts } from '@/config/site'
+import { commitments, faqs, processSteps, siteFacts } from '@/config/site'
+import { getServiceCatalog } from '@/lib/cms/services'
 import { getSiteUrl } from '@/lib/env'
 
-export const dynamic = 'force-static'
+// Rebuilt hourly, and whenever Services change (cache tag 'services').
+export const revalidate = 3600
 
 /**
  * llms.txt: a plain-language summary for AI assistants and answer engines,
  * following the llmstxt.org convention. Built only from verified site facts.
  */
-export function GET() {
+export async function GET() {
   const siteUrl = getSiteUrl()
+  const services = (await getServiceCatalog()).map((view) => view.offer)
   const lines = [
     `# ${siteFacts.name}`,
     '',
@@ -23,7 +26,7 @@ export function GET() {
     '',
     '## Services',
     '',
-    ...serviceOffers.map(
+    ...services.map(
       (service) => `- ${service.name}: ${service.summary} Typical timeline: ${service.timeline}. Stack: ${service.stack.join(', ')}.`,
     ),
     '',

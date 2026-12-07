@@ -16,7 +16,8 @@ import {
   WorkSection,
   type WorkItem,
 } from '@/components/studio/HomeSections'
-import { serviceOffers, siteFacts } from '@/config/site'
+import { siteFacts, type ServiceOffer } from '@/config/site'
+import { getServiceCatalog } from '@/lib/cms/services'
 import {
   sampleProjects,
   sampleStats,
@@ -71,7 +72,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const revalidate = 60
 
-function getStructuredData(settings: SiteSettings, home: HomeContent, title: string, description: string) {
+function getStructuredData(
+  settings: SiteSettings,
+  home: HomeContent,
+  services: readonly ServiceOffer[],
+  title: string,
+  description: string,
+) {
   const siteUrl = getSiteUrl()
   const organizationId = `${siteUrl}/#organization`
 
@@ -109,7 +116,7 @@ function getStructuredData(settings: SiteSettings, home: HomeContent, title: str
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Software design and development services',
-          itemListElement: serviceOffers.map((service) => ({
+          itemListElement: services.map((service) => ({
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
@@ -154,12 +161,14 @@ function getStructuredData(settings: SiteSettings, home: HomeContent, title: str
 }
 
 export default async function HomePage() {
-  const [projects, testimonials, home, settings] = await Promise.all([
+  const [projects, testimonials, home, settings, catalog] = await Promise.all([
     getPublishedProjects(),
     getPublishedTestimonials(),
     getHomeContent(),
     getSiteSettings(),
+    getServiceCatalog(),
   ])
+  const services = catalog.map((view) => view.offer)
 
   const cmsWork: WorkItem[] = projects.filter((project) => project.featured).map(projectToWorkItem)
 
@@ -176,7 +185,7 @@ export default async function HomePage() {
   const voices = cmsVoices.length ? cmsVoices : showSampleContent ? sampleTestimonials : []
   const stats = cmsWork.length ? [] : showSampleContent ? sampleStats : []
   const structuredData = JSON.stringify(
-    getStructuredData(settings, home, settings.seoTitle ?? defaultTitle, settings.seoDescription ?? defaultDescription),
+    getStructuredData(settings, home, services, settings.seoTitle ?? defaultTitle, settings.seoDescription ?? defaultDescription),
   ).replaceAll('<', '\\u003c')
 
   return (
@@ -184,7 +193,7 @@ export default async function HomePage() {
       <script dangerouslySetInnerHTML={{ __html: structuredData }} type="application/ld+json" />
       <HeroStudio {...home.hero} announcement={settings.announcement} />
       {home.sections.layers ? <LayersSection /> : null}
-      <ServicesSection {...home.services} />
+      <ServicesSection {...home.services} services={services} />
       {home.sections.kinetic ? <KineticBand rows={home.kinetic} /> : null}
       <WorkSection projects={work} stats={stats} title={home.workTitle} />
       {home.sections.manifesto ? <ManifestoSection text={home.manifesto} /> : null}

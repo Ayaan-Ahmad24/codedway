@@ -1,12 +1,7 @@
 import type { MetadataRoute } from 'next'
 
-import {
-  getPublishedArticles,
-  getPublishedJobs,
-  getPublishedProjects,
-  getPublishedServices,
-} from '@/lib/cms/public-content'
-import { servicePages } from '@/config/service-pages'
+import { getPublishedArticles, getPublishedJobs, getPublishedProjects } from '@/lib/cms/public-content'
+import { getServiceCatalog } from '@/lib/cms/services'
 import { guides } from '@/content/guides'
 import { getSiteUrl } from '@/lib/env'
 
@@ -15,7 +10,7 @@ export const revalidate = 60
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl()
   const [services, projects, articles, jobs] = await Promise.all([
-    getPublishedServices(),
+    getServiceCatalog(),
     getPublishedProjects(),
     getPublishedArticles(),
     getPublishedJobs(),
@@ -56,26 +51,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
   }
 
-  // Code-defined service pages, unless the CMS publishes the same slug.
-  const cmsSlugs = new Set(services.map((service) => service.slug))
-  entries.push(
-    ...servicePages
-      .filter((page) => !cmsSlugs.has(page.slug))
-      .map((page) => ({
-        url: `${siteUrl}/services/${page.slug}`,
-        changeFrequency: 'monthly' as const,
-        priority: 0.8,
-      })),
-  )
-
   entries.push(
     ...services
-      .filter((service) => !service.seo?.noIndex)
-      .map((service) => ({
-        url: `${siteUrl}/services/${service.slug}`,
-        lastModified: new Date(service.updatedAt),
+      .filter((view) => !view.seo?.noIndex)
+      .map((view) => ({
+        url: `${siteUrl}/services/${view.offer.slug}`,
+        ...(view.updatedAt ? { lastModified: new Date(view.updatedAt) } : {}),
         changeFrequency: 'monthly' as const,
-        priority: service.featured ? 0.8 : 0.7,
+        priority: 0.8,
       })),
   )
 

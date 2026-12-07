@@ -5,19 +5,11 @@ import { CheckIcon, ArrowIcon } from '@/components/studio/icons'
 import { Magnetic } from '@/components/studio/Magnetic'
 import { PageHero } from '@/components/studio/PageHero'
 import { TechLogo } from '@/components/studio/TechLogo'
-import { processSteps, serviceOffers, siteFacts } from '@/config/site'
-import type { Service } from '@/payload-types'
+import { processSteps, siteFacts, type ServiceOffer } from '@/config/site'
 
 import { ContactBand } from '../content/ContactBand'
 
-const categoryLabels: Record<Service['category'], string> = {
-  strategy: 'Strategy & discovery',
-  design: 'Experience design',
-  engineering: 'Product engineering',
-  platforms: 'Platforms & systems',
-}
-
-export function ServicesListing({ services }: { services: Service[] }) {
+export function ServicesListing({ services }: { services: readonly ServiceOffer[] }) {
   return (
     <main id="top">
       <PageHero
@@ -53,28 +45,8 @@ export function ServicesListing({ services }: { services: Service[] }) {
 
       <section aria-label="Services" className="page-body">
         <div className="studio-container">
-          {services.length > 0 ? (
             <ol className="offer-list">
-              {services.map((service, index) => (
-                <li className="offer" id={service.slug ?? undefined} key={service.id}>
-                  <span className="offer__number">{String(index + 1).padStart(2, '0')}</span>
-                  <div>
-                    <p className="offer__number">{categoryLabels[service.category]}</p>
-                    <h2 className="offer__name">{service.name}</h2>
-                    <p className="offer__summary">{service.summary}</p>
-                  </div>
-                  <div className="offer__details">
-                    <Link className="studio-button studio-button--outline" href={`/services/${service.slug}`}>
-                      <span>Explore this service</span>
-                      <ArrowIcon />
-                    </Link>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <ol className="offer-list">
-              {serviceOffers.map((offer, index) => (
+              {services.map((offer, index) => (
                 <li className="offer" id={offer.slug} key={offer.slug}>
                   <span className="offer__number">{String(index + 1).padStart(2, '0')}</span>
                   <Reveal>
@@ -116,7 +88,6 @@ export function ServicesListing({ services }: { services: Service[] }) {
                 </li>
               ))}
             </ol>
-          )}
           <p className="services-footnote">
             Not sure which fits? Email <a className="text-link" href={`mailto:${siteFacts.email}`}>{siteFacts.email}</a> with a
             few lines about the problem and we will point you to the right starting place.

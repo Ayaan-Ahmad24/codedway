@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
 import { Reveal } from '@/components/motion/Reveal'
-import { serviceOffers } from '@/config/site'
+import type { ServiceOffer } from '@/config/site'
 import type { PricingPlan, ShowcaseProject, ShowcaseTestimonial } from '@/content/sample'
 import { CountUp } from './CountUp'
 import { Glyph } from './Glyph'
@@ -17,7 +17,7 @@ import { VoiceDeck } from './VoiceDeck'
 
 type Heading = { readonly title: string; readonly lede: string }
 
-export function ServicesSection({ lede, title }: Heading) {
+export function ServicesSection({ lede, services, title }: Heading & { services: readonly ServiceOffer[] }) {
   return (
     <section aria-labelledby="services-title" className="studio-section tone-light" id="services">
       <div className="studio-container">
@@ -27,7 +27,7 @@ export function ServicesSection({ lede, title }: Heading) {
           </h2>
           <p className="studio-lede">{lede}</p>
         </Reveal>
-        <ServicesIndex services={serviceOffers} />
+        <ServicesIndex services={services} />
       </div>
     </section>
   )

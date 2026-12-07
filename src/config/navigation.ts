@@ -92,6 +92,15 @@ export const serviceCategories = [
   },
 ] as const satisfies readonly ServiceCategory[]
 
+/** Menu group and short line for a code-defined service, by slug. */
+export function codeMenuEntry(slug: string): { group: 'build' | 'grow'; text: string } | null {
+  for (const [index, category] of serviceCategories.entries()) {
+    const item = category.items.find((link) => link.href === `/services/${slug}`)
+    if (item) return { group: index === 0 ? 'build' : 'grow', text: item.description }
+  }
+  return null
+}
+
 /** Secondary links shown along the bottom of the Services mega menu. */
 export const megaMenuQuickLinks = [
   { label: 'How a project runs', href: '/#process' },

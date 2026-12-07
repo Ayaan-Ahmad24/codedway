@@ -6,6 +6,7 @@ import * as migration_20261207_114155_admin_media_globals from './20261207_11415
 import * as migration_20261207_191518_users_roles_auth from './20261207_191518_users_roles_auth';
 import * as migration_20261207_193333_article_cover from './20261207_193333_article_cover';
 import * as migration_20261207_204008_media_blob_prefix from './20261207_204008_media_blob_prefix';
+import * as migration_20261207_210331_service_rich_fields from './20261207_210331_service_rich_fields';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261207_204008_media_blob_prefix.up,
     down: migration_20261207_204008_media_blob_prefix.down,
-    name: '20261207_204008_media_blob_prefix'
+    name: '20261207_204008_media_blob_prefix',
+  },
+  {
+    up: migration_20261207_210331_service_rich_fields.up,
+    down: migration_20261207_210331_service_rich_fields.down,
+    name: '20261207_210331_service_rich_fields'
   },
 ];

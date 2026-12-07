@@ -31,27 +31,8 @@ export const getPublishedServices = unstable_cache(
     })
     return result.docs
   },
-  ['published-services'],
-  { tags: ['services'] },
-)
-
-export const getPublishedServiceBySlug = unstable_cache(
-  async (slug: string): Promise<Service | null> => {
-    const payload = await getPayloadClient()
-    const result = await payload.find({
-      collection: 'services',
-      depth: 0,
-      draft: false,
-      limit: 1,
-      overrideAccess: false,
-      pagination: false,
-      where: {
-        and: [publishedFilter, { slug: { equals: slug } }],
-      },
-    })
-    return result.docs[0] ?? null
-  },
-  ['published-service-by-slug'],
+  // Versioned: v2 Services carry the page-section fields, so entries cached before them are skipped.
+  ['published-services', 'v2'],
   { tags: ['services'] },
 )
 

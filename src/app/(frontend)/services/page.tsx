@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { ServicesListing } from '@/components/services/ServicesListing'
-import { getPublishedServices } from '@/lib/cms/public-content'
+import { getServiceCatalog } from '@/lib/cms/services'
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 }
 
 export default async function ServicesPage() {
-  const services = await getPublishedServices()
-  return <ServicesListing services={services} />
+  const catalog = await getServiceCatalog()
+  return <ServicesListing services={catalog.map((view) => view.offer)} />
 }
 

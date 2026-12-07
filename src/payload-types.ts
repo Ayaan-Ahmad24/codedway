@@ -173,9 +173,26 @@ export interface Service {
    * Lowercase URL segment. It is generated from the title when left blank.
    */
   slug: string;
+  /**
+   * One or two sentences. Shown on the services list, the homepage and related-service cards.
+   */
   summary: string;
+  /**
+   * The large heading at the top of the service page.
+   */
+  headline?: string | null;
+  /**
+   * The paragraph under the headline.
+   */
   description: string;
-  category: 'strategy' | 'design' | 'engineering' | 'platforms';
+  icon: 'web' | 'mobile' | 'design' | 'ai' | 'commerce' | 'care';
+  /**
+   * For example: 6 to 14 weeks for a first release.
+   */
+  timeline?: string | null;
+  /**
+   * The kinds of client this service suits.
+   */
   capabilities: {
     item: string;
     id?: string | null;
@@ -184,7 +201,90 @@ export interface Service {
     item: string;
     id?: string | null;
   }[];
+  /**
+   * The usual stack, shown on the services list and as deliverable chips.
+   */
   technologies?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * What you get. The first three also float beside the page heading.
+   */
+  outcomes?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Problems we fix: the problem, then what we do about it.
+   */
+  problems?:
+    | {
+        problem: string;
+        fix: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * What we can build: kinds of product this service covers.
+   */
+  examples?:
+    | {
+        icon:
+          | 'ai'
+          | 'care'
+          | 'chat'
+          | 'clock'
+          | 'code'
+          | 'commerce'
+          | 'compass'
+          | 'design'
+          | 'file'
+          | 'git'
+          | 'globe'
+          | 'handshake'
+          | 'layers'
+          | 'mail'
+          | 'mobile'
+          | 'pen-tool'
+          | 'rocket'
+          | 'spark'
+          | 'users'
+          | 'web';
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * How it runs, in order.
+   */
+  phases?:
+    | {
+        title: string;
+        duration: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Yours to keep: what the client owns at the end.
+   */
+  handover?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Tools shown as logos under the page heading. Leave empty to use the usual stack.
+   */
+  tools?:
     | {
         name: string;
         id?: string | null;
@@ -197,6 +297,10 @@ export interface Service {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Often paired with: up to three other services.
+   */
+  related?: (number | Service)[] | null;
   media?:
     | {
         /**
@@ -214,6 +318,12 @@ export interface Service {
         id?: string | null;
       }[]
     | null;
+  menuGroup: 'build' | 'grow';
+  category: 'strategy' | 'design' | 'engineering' | 'platforms';
+  /**
+   * A short line under the name in the Services menu. Falls back to the summary.
+   */
+  menuText?: string | null;
   /**
    * Optional search metadata. Public copy is used as the fallback.
    */
@@ -727,8 +837,10 @@ export interface ServicesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   summary?: T;
+  headline?: T;
   description?: T;
-  category?: T;
+  icon?: T;
+  timeline?: T;
   capabilities?:
     | T
     | {
@@ -747,6 +859,48 @@ export interface ServicesSelect<T extends boolean = true> {
         name?: T;
         id?: T;
       };
+  outcomes?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  problems?:
+    | T
+    | {
+        problem?: T;
+        fix?: T;
+        id?: T;
+      };
+  examples?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  phases?:
+    | T
+    | {
+        title?: T;
+        duration?: T;
+        text?: T;
+        id?: T;
+      };
+  handover?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  tools?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
   faqs?:
     | T
     | {
@@ -754,6 +908,7 @@ export interface ServicesSelect<T extends boolean = true> {
         answer?: T;
         id?: T;
       };
+  related?: T;
   media?:
     | T
     | {
@@ -765,6 +920,9 @@ export interface ServicesSelect<T extends boolean = true> {
         rightsConfirmed?: T;
         id?: T;
       };
+  menuGroup?: T;
+  category?: T;
+  menuText?: T;
   seo?:
     | T
     | {

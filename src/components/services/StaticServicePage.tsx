@@ -8,24 +8,17 @@ import { FeatureSection } from '@/components/studio/PageSections'
 import { TechChips } from '@/components/studio/TechLogo'
 import { NeonLines } from '@/components/studio/NeonLines'
 import { TiltCard } from '@/components/studio/TiltCard'
-import { getServicePage, type ServicePage } from '@/config/service-pages'
-import type { ServiceOffer } from '@/config/site'
-import { serviceOffers } from '@/config/site'
-
-import { getServiceExtras } from '@/config/service-extras'
+import type { ServiceView } from '@/lib/cms/services'
 
 import { ContactBand } from '../content/ContactBand'
 import { ServiceHero } from './ServiceHero'
 
 /**
- * A full service page built from code content (src/config/service-pages.ts),
- * used until the same service is published in the CMS.
+ * A full service page. The same layout renders a published CMS Service or the
+ * code catalogue (see src/lib/cms/services.ts).
  */
-export function StaticServicePage({ offer, page }: { offer: ServiceOffer; page: ServicePage }) {
-  const related = page.related
-    .map((slug) => ({ offer: serviceOffers.find((item) => item.slug === slug), page: getServicePage(slug) }))
-    .filter((item): item is { offer: ServiceOffer; page: ServicePage } => Boolean(item.offer && item.page))
-  const extras = getServiceExtras(page.slug)
+export function StaticServicePage({ related, view }: { related: readonly ServiceView[]; view: ServiceView }) {
+  const { extras, offer, page } = view
 
   return (
     <main id="top">
@@ -50,7 +43,7 @@ export function StaticServicePage({ offer, page }: { offer: ServiceOffer; page: 
         </div>
       </section>
 
-      {extras ? (
+      {extras?.problems.length ? (
         <section aria-labelledby="svc-problems" className="studio-section studio-section--raised tone-light">
           <div className="studio-container">
             <Reveal className="studio-heading">
@@ -115,7 +108,7 @@ export function StaticServicePage({ offer, page }: { offer: ServiceOffer; page: 
         </div>
       </section>
 
-      {extras ? (
+      {extras?.examples.length ? (
         <FeatureSection
           id="svc-examples"
           items={extras.examples}
@@ -149,7 +142,7 @@ export function StaticServicePage({ offer, page }: { offer: ServiceOffer; page: 
         </div>
       </section>
 
-      {extras ? (
+      {extras?.handover.length ? (
         <section aria-labelledby="svc-keep" className="studio-section studio-section--night tone-dark neon-host">
           <NeonLines count={5} />
           <div className="studio-container svc-keep">
