@@ -1,9 +1,23 @@
-import type { CSSProperties } from 'react'
+import { type CSSProperties, Fragment } from 'react'
 
 import { NeonLines } from './NeonLines'
 
+/** Words wrapped in [brackets] get the lime highlight sweep. */
 const manifesto =
-  'We take on a few projects at a time. Every one gets a written quote, a working link every Friday, and a clean handover of code, designs and accounts when it ships.'
+  'We take on a few projects at a time. Every one gets a [written quote,] a [working link every Friday,] and a [clean handover] of code, designs and accounts when it ships.'
+
+function parseManifesto(text: string) {
+  let key = false
+  return text.split(' ').map((raw) => {
+    const opens = raw.startsWith('[')
+    const closes = raw.endsWith(']') || raw.endsWith('],')
+    if (opens) key = true
+    const word = raw.replace('[', '').replace(']', '')
+    const result = { key, word }
+    if (closes) key = false
+    return result
+  })
+}
 
 /**
  * A pinned statement whose words light up one by one as the visitor scrolls
@@ -11,7 +25,7 @@ const manifesto =
  * the paragraph, fully legible.
  */
 export function ManifestoSection() {
-  const words = manifesto.split(' ')
+  const words = parseManifesto(manifesto)
 
   return (
     <section aria-labelledby="manifesto-title" className="manifesto tone-light">
@@ -21,14 +35,15 @@ export function ManifestoSection() {
             How we work with clients
           </h2>
           <p className="manifesto__text">
-            {words.map((word, index) => (
-              <span
-                className="manifesto__word"
-                key={`${word}-${index}`}
-                style={{ '--w': index / words.length } as CSSProperties}
-              >
-                {word}{' '}
-              </span>
+            {words.map(({ key, word }, index) => (
+              <Fragment key={`${word}-${index}`}>
+                <span
+                  className={key ? 'manifesto__word manifesto__word--key' : 'manifesto__word'}
+                  style={{ '--w': index / words.length } as CSSProperties}
+                >
+                  {word}
+                </span>{' '}
+              </Fragment>
             ))}
           </p>
         </div>

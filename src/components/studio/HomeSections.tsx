@@ -5,6 +5,7 @@ import { Reveal } from '@/components/motion/Reveal'
 import { commitments, faqs, processSteps, serviceOffers, siteFacts } from '@/config/site'
 import type { PricingPlan, ShowcaseProject, ShowcaseTestimonial } from '@/content/sample'
 import { CountUp } from './CountUp'
+import { Glyph } from './Glyph'
 import { ArrowIcon, CheckIcon, PlusIcon } from './icons'
 import { Magnetic } from './Magnetic'
 import { NeonLines } from './NeonLines'
@@ -12,6 +13,7 @@ import { ProjectArt } from './ProjectArt'
 import { ServicesIndex } from './ServicesIndex'
 import { Spotlight } from './Spotlight'
 import { TiltCard } from './TiltCard'
+import { VoiceDeck } from './VoiceDeck'
 
 export function ServicesSection() {
   return (
@@ -165,56 +167,28 @@ export function ProcessSection() {
 
 export function VoicesSection({ testimonials }: { testimonials: readonly ShowcaseTestimonial[] }) {
   if (!testimonials.length) return null
-  const [lead, ...rest] = testimonials
 
   return (
-    <section aria-labelledby="voices-title" className="studio-section tone-dark neon-host" id="clients">
+    <section aria-labelledby="voices-title" className="studio-section tone-dark neon-host voices" id="clients">
       <NeonLines count={5} />
-      <div className="studio-container">
-        <h2 className="visually-hidden" id="voices-title">
-          What clients say
-        </h2>
-        {lead ? (
-          <Reveal>
-            <figure className="voice voice--lead">
-              <blockquote>
-                <p>{lead.quote}</p>
-              </blockquote>
-              <figcaption>
-                <span className="voice__avatar" aria-hidden="true">
-                  {lead.name.replace(/^Dr\.\s*/, '').charAt(0)}
-                </span>
-                <span>
-                  <strong>{lead.name}</strong>
-                  {lead.role}, {lead.company}
-                </span>
-              </figcaption>
-            </figure>
-          </Reveal>
-        ) : null}
-        <div className="voice-grid">
-          {rest.map((item, index) => (
-            <Reveal delay={index * 90} key={item.name}>
-              <figure className="voice">
-                <blockquote>
-                  <p>{item.quote}</p>
-                </blockquote>
-                <figcaption>
-                  <span className="voice__avatar" aria-hidden="true">
-                    {item.name.replace(/^Dr\.\s*/, '').charAt(0)}
-                  </span>
-                  <span>
-                    <strong>{item.name}</strong>
-                    {item.role}, {item.company}
-                  </span>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
+      <div className="studio-container voices__layout">
+        <Reveal className="voices__head">
+          <h2 className="studio-title" id="voices-title">
+            In their words.
+          </h2>
+          <p className="studio-lede">Founders and teams on what it was like to build with us.</p>
+        </Reveal>
+        <VoiceDeck testimonials={testimonials} />
       </div>
     </section>
   )
+}
+
+const planIcons = ['compass', 'code', 'care'] as const
+
+function splitPrice(price: string) {
+  const match = /^(from)\s+(.+)$/i.exec(price)
+  return match ? { lead: match[1], value: match[2] } : { lead: '', value: price }
 }
 
 export function PricingSection({ plans }: { plans: readonly PricingPlan[] }) {
@@ -230,26 +204,54 @@ export function PricingSection({ plans }: { plans: readonly PricingPlan[] }) {
           <p className="studio-lede">Starting points for planning. Your fixed quote follows a free scoping call.</p>
         </Reveal>
         <ul className="pricing-grid">
-          {plans.map((plan) => (
-            <li className={plan.featured ? 'plan plan--featured' : 'plan'} key={plan.name}>
-              <h3 className="plan__name">{plan.name}</h3>
-              <p className="plan__price">{plan.price}</p>
-              <p className="plan__cadence">{plan.cadence}</p>
-              <p className="plan__description">{plan.description}</p>
-              <ul className="plan__includes">
-                {plan.includes.map((item) => (
-                  <li key={item}>
-                    <CheckIcon />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                className="studio-button studio-button--outline"
-                href={`/contact?plan=${encodeURIComponent(plan.name)}`}
-              >
-                Get a quote
-              </Link>
+          {plans.map((plan, index) => {
+            const price = splitPrice(plan.price)
+            return (
+              <li key={plan.name}>
+                <TiltCard className={plan.featured ? 'plan plan--featured neon-host' : 'plan'}>
+                  {plan.featured ? <NeonLines count={4} /> : null}
+                  <div className="plan__top">
+                    <span className="plan__icon">
+                      <Glyph name={planIcons[index % planIcons.length] ?? 'code'} size={22} />
+                    </span>
+                    <h3 className="plan__name">{plan.name}</h3>
+                  </div>
+                  <p className="plan__price">
+                    {price.lead ? <span className="plan__from">{price.lead}</span> : null}
+                    <span>{price.value}</span>
+                  </p>
+                  <p className="plan__cadence">{plan.cadence}</p>
+                  <p className="plan__description">{plan.description}</p>
+                  <ul className="plan__includes">
+                    {plan.includes.map((item) => (
+                      <li key={item}>
+                        <CheckIcon />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    className={plan.featured ? 'studio-button studio-button--primary' : 'studio-button studio-button--outline'}
+                    href={`/contact?plan=${encodeURIComponent(plan.name)}`}
+                  >
+                    <span>Get a quote</span>
+                    <ArrowIcon />
+                  </Link>
+                </TiltCard>
+              </li>
+            )
+          })}
+        </ul>
+        <ul className="promise-strip">
+          {commitments.slice(0, 3).map((item, index) => (
+            <li key={item.title}>
+              <span className="promise-strip__icon">
+                <Glyph name={(['care', 'compass', 'spark'] as const)[index] ?? 'spark'} size={18} />
+              </span>
+              <span>
+                <strong>{item.title}</strong>
+                {item.description}
+              </span>
             </li>
           ))}
         </ul>
