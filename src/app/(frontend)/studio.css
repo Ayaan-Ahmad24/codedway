@@ -4185,3 +4185,14 @@ html.lenis {
     padding: 0.65rem 0.85rem;
   }
 }
+
+/* Deep variant: people in the clip read as silhouettes, not as the team. */
+.hero-video--deep {
+  opacity: 0.22;
+}
+
+.page-hero--video .hero-visual:has(.hero-video--deep)::after {
+  background:
+    linear-gradient(100deg, var(--color-night) 20%, transparent 85%),
+    radial-gradient(circle at 70% 45%, transparent 0%, var(--color-night) 90%);
+}

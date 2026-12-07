@@ -29,7 +29,7 @@ export function CareersListing({ jobs }: { jobs: Job[] }) {
         accentLast
         lede="Real openings only, each with the role, location and application deadline written down."
         title="Build useful software with us."
-        video={{ poster: '/media/hero/careers-team-poster.jpg', src: '/media/hero/careers-team.mp4' }}
+        video={{ deep: true, poster: '/media/hero/careers-team-poster.jpg', src: '/media/hero/careers-team.mp4' }}
         visual="video"
       />
 

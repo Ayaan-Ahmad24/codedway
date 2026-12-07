@@ -9,7 +9,7 @@ import { NeonLines } from '../NeonLines'
  * screen and never for reduced motion (the poster stays). Without a clip it
  * falls back to the neon line field.
  */
-export function HeroVideo({ poster, src }: { poster?: string; src?: string }) {
+export function HeroVideo({ deep = false, poster, src }: { deep?: boolean; poster?: string; src?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [paused, setPaused] = useState(false)
 
@@ -35,7 +35,7 @@ export function HeroVideo({ poster, src }: { poster?: string; src?: string }) {
     <>
       <video
         aria-hidden="true"
-        className="hero-video"
+        className={deep ? 'hero-video hero-video--deep' : 'hero-video'}
         loop
         muted
         playsInline

@@ -38,7 +38,7 @@ export function PageHero({
   /** The moving picture behind or beside the copy. */
   visual?: HeroVisual
   /** Clip for `visual="video"`; without it the hero shows the neon lines. */
-  video?: { src: string; poster?: string }
+  video?: { src: string; poster?: string; deep?: boolean }
 }) {
   const words = title.split(/\s+/).filter(Boolean)
 
@@ -48,7 +48,7 @@ export function PageHero({
       {visual === 'slides' ? null : (
         <div className="hero-visual">
           {visual === 'orbit' ? <HeroGlobe /> : null}
-          {visual === 'video' ? <HeroVideo poster={video?.poster} src={video?.src} /> : null}
+          {visual === 'video' ? <HeroVideo deep={video?.deep} poster={video?.poster} src={video?.src} /> : null}
           {visual === 'lines' ? <NeonLines count={8} /> : null}
         </div>
       )}
