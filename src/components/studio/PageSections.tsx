@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { type CSSProperties, Fragment } from 'react'
 
 import { Reveal } from '@/components/motion/Reveal'
 
@@ -156,9 +156,15 @@ export function StatementSection({ id, text, title }: { id: string; text: string
         <h2 className="statement__label" id={id}>
           {title}
         </h2>
-        <Reveal>
-          <p className="statement__text">{text}</p>
-        </Reveal>
+        <p className="statement__text">
+          {text.split(' ').map((word, index, words) => (
+            <Fragment key={`${word}-${index}`}>
+              <span className="statement__word" style={{ '--w': index / words.length } as CSSProperties}>
+                {word}
+              </span>{' '}
+            </Fragment>
+          ))}
+        </p>
       </div>
     </section>
   )

@@ -38,6 +38,7 @@
   --color-light-focus: #3f550d;
   --color-night-alternate: #141a1b;
   --color-night-border: #263033;
+  --color-lime-fade: rgb(from var(--color-lime) r g b / 0.35);
   --color-glow: rgb(200 255 87 / 0.32);
   --color-glow-soft: rgb(200 255 87 / 0.08);
   --color-art-shadow: rgb(0 0 0 / 0.45);

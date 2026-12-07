@@ -3,15 +3,19 @@ import type { CSSProperties } from 'react'
 
 import { Reveal } from '@/components/motion/Reveal'
 import { Glyph } from '@/components/studio/Glyph'
-import { ArrowIcon, CheckIcon, PlusIcon } from '@/components/studio/icons'
-import { Magnetic } from '@/components/studio/Magnetic'
-import { PageHero } from '@/components/studio/PageHero'
+import { CheckIcon, PlusIcon } from '@/components/studio/icons'
+import { FeatureSection } from '@/components/studio/PageSections'
+import { TechChips } from '@/components/studio/TechLogo'
+import { NeonLines } from '@/components/studio/NeonLines'
 import { TiltCard } from '@/components/studio/TiltCard'
 import { getServicePage, type ServicePage } from '@/config/service-pages'
 import type { ServiceOffer } from '@/config/site'
 import { serviceOffers } from '@/config/site'
 
+import { getServiceExtras } from '@/config/service-extras'
+
 import { ContactBand } from '../content/ContactBand'
+import { ServiceHero } from './ServiceHero'
 
 /**
  * A full service page built from code content (src/config/service-pages.ts),
@@ -21,51 +25,11 @@ export function StaticServicePage({ offer, page }: { offer: ServiceOffer; page: 
   const related = page.related
     .map((slug) => ({ offer: serviceOffers.find((item) => item.slug === slug), page: getServicePage(slug) }))
     .filter((item): item is { offer: ServiceOffer; page: ServicePage } => Boolean(item.offer && item.page))
+  const extras = getServiceExtras(page.slug)
 
   return (
     <main id="top">
-      <PageHero
-        actions={
-          <>
-            <Magnetic>
-              <Link className="studio-button studio-button--primary" href={`/contact?service=${offer.slug}`}>
-                <span>Get a fixed quote</span>
-                <ArrowIcon />
-              </Link>
-            </Magnetic>
-            <a className="studio-button studio-button--ghost" href="#how-it-runs">
-              How it runs
-            </a>
-          </>
-        }
-        aside={
-          <dl className="hero-facts">
-            <div>
-              <dt>Typical timeline</dt>
-              <dd>{offer.timeline}</dd>
-            </div>
-            <div>
-              <dt>Usual stack</dt>
-              <dd>{offer.stack.slice(0, 3).join(', ')}</dd>
-            </div>
-            <div>
-              <dt>Pricing</dt>
-              <dd>Fixed quote after a free call</dd>
-            </div>
-          </dl>
-        }
-        context={
-          <span className="svc-context">
-            <span className="svc-context__icon">
-              <Glyph name={page.icon} />
-            </span>
-            <Link href="/services">All services</Link>
-          </span>
-        }
-        lede={page.intro}
-        title={page.headline}
-        visual="orbit"
-      />
+      <ServiceHero offer={offer} page={page} tools={extras?.tools ?? offer.stack} />
 
       <section aria-labelledby="svc-fit" className="studio-section tone-light">
         <div className="studio-container svc-split">
@@ -85,6 +49,38 @@ export function StaticServicePage({ offer, page }: { offer: ServiceOffer; page: 
           </ul>
         </div>
       </section>
+
+      {extras ? (
+        <section aria-labelledby="svc-problems" className="studio-section studio-section--raised tone-light">
+          <div className="studio-container">
+            <Reveal className="studio-heading">
+              <h2 className="studio-title" id="svc-problems">
+                Problems we fix.
+              </h2>
+              <p className="studio-lede">What usually brings people to us for {offer.name.toLowerCase()}, and what we do about it.</p>
+            </Reveal>
+            <ol className="svc-problems">
+              {extras.problems.map((item, index) => (
+                <li key={item.problem} style={{ '--i': index } as CSSProperties}>
+                  <TiltCard className="svc-problem">
+                    <p className="svc-problem__before">
+                      <span className="svc-problem__tag">The problem</span>
+                      {item.problem}
+                    </p>
+                    <p className="svc-problem__after">
+                      <span className="svc-problem__tag svc-problem__tag--fix">
+                        <CheckIcon />
+                        What we do
+                      </span>
+                      {item.fix}
+                    </p>
+                  </TiltCard>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="svc-get" className="studio-section studio-section--night tone-dark">
         <div className="studio-container">
@@ -119,6 +115,15 @@ export function StaticServicePage({ offer, page }: { offer: ServiceOffer; page: 
         </div>
       </section>
 
+      {extras ? (
+        <FeatureSection
+          id="svc-examples"
+          items={extras.examples}
+          lede="A few of the things this service covers. Yours may be one of them, or something new."
+          title="What we can build."
+        />
+      ) : null}
+
       <section aria-labelledby="how-it-runs-title" className="studio-section tone-light" id="how-it-runs">
         <div className="studio-container process">
           <div className="process__intro">
@@ -143,6 +148,32 @@ export function StaticServicePage({ offer, page }: { offer: ServiceOffer; page: 
           </div>
         </div>
       </section>
+
+      {extras ? (
+        <section aria-labelledby="svc-keep" className="studio-section studio-section--night tone-dark neon-host">
+          <NeonLines count={5} />
+          <div className="studio-container svc-keep">
+            <div>
+              <h2 className="studio-title" id="svc-keep">
+                Yours to keep.
+              </h2>
+              <p className="studio-lede">Everything below is handed over at the end, in your name.</p>
+              <ul className="svc-keep__list">
+                {extras.handover.map((item) => (
+                  <li key={item}>
+                    <CheckIcon />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="svc-keep__subtitle">Tools we use for this</h3>
+              <TechChips dark items={extras.tools} />
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="svc-faq" className="studio-section studio-section--raised tone-light">
         <div className="studio-container faq">

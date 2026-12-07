@@ -4,6 +4,7 @@ import { Reveal } from '@/components/motion/Reveal'
 import { CheckIcon, ArrowIcon } from '@/components/studio/icons'
 import { Magnetic } from '@/components/studio/Magnetic'
 import { PageHero } from '@/components/studio/PageHero'
+import { TechLogo } from '@/components/studio/TechLogo'
 import { processSteps, serviceOffers, siteFacts } from '@/config/site'
 import type { Service } from '@/payload-types'
 
@@ -102,9 +103,12 @@ export function ServicesListing({ services }: { services: Service[] }) {
                     </div>
                     <div>
                       <h3>Usual stack</h3>
-                      <ul className="chip-row">
+                      <ul className="logo-row">
                         {offer.stack.map((item) => (
-                          <li key={item}>{item}</li>
+                          <li key={item}>
+                            <TechLogo name={item} size={16} />
+                            {item}
+                          </li>
                         ))}
                       </ul>
                     </div>

@@ -4,7 +4,7 @@
 /* waive 44c, 79 · the hero is min(100svh) tall with the copy centred; the linter measured mid-entrance, before the word-rise finished */
 /* waive 49b · footer service links wrap in their narrow column at 1024; wrapping is intended there */
 /* waive 59 · pinned scroll scenes sit edge to edge with the bands around them; their own padding sets the rhythm */
-/* waive 2b · footer wordmark fill is a single-hue lime ramp (lime to translucent lime), requested by the owner for a richer mark */
+/* Hallmark · waive 2b · .mast__fill · a single-hue lime ramp (lime to translucent lime), requested by the owner for a richer footer mark */
 /* waive 1 · ProjectArt draws per-project hues in SVG attributes from a hue number, not from CSS literals */
 
 /* ---------- Layout primitives ---------- */
@@ -3918,7 +3918,8 @@ html.lenis {
     grid-template-columns: repeat(var(--feature-cols, 4), minmax(0, 1fr));
   }
 
-  .feature-grid:has(> li:nth-child(3):last-child) {
+  .feature-grid:has(> li:nth-child(3):last-child),
+  .feature-grid:has(> li:nth-child(6):last-child) {
     --feature-cols: 3;
   }
 }
@@ -4255,7 +4256,7 @@ html.lenis {
 .mast__fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--color-lime) 40%, rgb(from var(--color-lime) r g b / 0.35) 100%);
+  background: linear-gradient(180deg, var(--color-lime) 40%, var(--color-lime-fade) 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -4391,5 +4392,468 @@ html.lenis {
   .tech-chips li,
   .tech-chips__logo {
     transition: none;
+  }
+}
+
+/* ---------- Service hero: copy, floating cards over the globe, tools strip ---------- */
+
+.svc-hero {
+  position: relative;
+  overflow: clip;
+  padding-block: calc(clamp(4rem, 8vw, 6rem) + 4.75rem) clamp(2.5rem, 5vw, 3.5rem);
+  background: var(--color-night);
+  color: var(--color-night-text);
+  isolation: isolate;
+}
+
+.svc-hero__globe {
+  position: absolute;
+  inset: 0 0 0 35%;
+  z-index: -1;
+  opacity: 0.45;
+}
+
+/* Keep the globe's pause control clear of the copy and the tools strip. */
+.svc-hero__globe .hero-visual__toggle {
+  top: 6.25rem;
+  bottom: auto;
+}
+
+.svc-hero__globe::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(90deg, var(--color-night) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.svc-hero__inner {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 64rem) {
+  .svc-hero__inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+.svc-hero__context {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.75rem;
+  color: var(--color-night-muted);
+  font-size: 0.9375rem;
+}
+
+.svc-hero__icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.9rem;
+  background: var(--color-lime);
+  color: var(--color-charcoal);
+}
+
+.svc-hero__context > span:nth-child(2) {
+  color: var(--color-night-text);
+  font-weight: 600;
+}
+
+.svc-hero__all {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-night-line);
+  border-radius: 999px;
+  color: var(--color-night-muted);
+  text-decoration: none;
+  transition:
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
+}
+
+.svc-hero__all:hover {
+  border-color: var(--color-lime);
+  color: var(--color-night-text);
+}
+
+.svc-hero__all:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+.svc-hero__title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.svc-hero__lede {
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
+  color: var(--color-night-muted);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.svc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.svc-hero__stack {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64rem) {
+  .svc-hero__stack > li:nth-child(odd) {
+    margin-left: 2.5rem;
+  }
+
+  .svc-hero__stack > li:nth-child(even) {
+    margin-right: 2.5rem;
+  }
+}
+
+.svc-float {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--color-night-line);
+  border-radius: 1.25rem;
+  background: rgb(from var(--color-night-raised) r g b / 0.82);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 40px 70px -40px var(--color-night);
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 600ms var(--motion-ease),
+    border-color var(--motion-base) var(--motion-ease);
+}
+
+.svc-float:hover {
+  border-color: var(--color-lime);
+}
+
+.svc-float__index {
+  grid-row: span 2;
+  color: var(--color-lime);
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-weight: 800;
+}
+
+.svc-float__title {
+  font-weight: 700;
+}
+
+.svc-float__text {
+  color: var(--color-night-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.svc-hero__timeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.35rem;
+  border-radius: 1.25rem;
+  background: var(--color-lime);
+  color: var(--color-charcoal);
+}
+
+.svc-hero__timeline span {
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .svc-hero__stack > li {
+    animation: svc-float-in 900ms var(--motion-spring) both;
+    animation-delay: calc(250ms + var(--i) * 120ms);
+  }
+
+  .svc-hero__stack > li > .svc-float {
+    animation: svc-bob 6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -2s);
+  }
+}
+
+@keyframes svc-float-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes svc-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.svc-hero__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-night-line);
+}
+
+.svc-hero__tools p {
+  margin: 0;
+  color: var(--color-night-muted);
+  font-size: 0.9375rem;
+}
+
+.svc-hero__tools ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-hero__tools li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-night-text);
+  font-size: 0.9375rem;
+  opacity: 0.8;
+  transition: opacity var(--motion-fast) ease;
+}
+
+.svc-hero__tools li:hover {
+  opacity: 1;
+}
+
+/* ---------- Service problems and handover ---------- */
+
+.svc-problems {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 60rem) {
+  .svc-problems {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.svc-problems > li {
+  display: flex;
+}
+
+.svc-problem {
+  display: grid;
+  width: 100%;
+  grid-template-rows: 1fr auto;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 600ms var(--motion-ease);
+}
+
+.svc-problem p {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1.6rem 1.75rem;
+  line-height: 1.55;
+}
+
+.svc-problem__before {
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.svc-problem__after {
+  background: var(--color-charcoal);
+  color: var(--color-night-text);
+}
+
+.svc-problem__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-secondary);
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.svc-problem__tag--fix {
+  color: var(--color-lime);
+}
+
+.svc-problem__tag--fix svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.svc-keep {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 64rem) {
+  .svc-keep {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.svc-keep__list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-keep__list li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.svc-keep__list svg {
+  margin-top: 0.2rem;
+  color: var(--color-lime);
+}
+
+.svc-keep__subtitle {
+  margin: 0 0 1.25rem;
+  color: var(--color-night-muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-float,
+  .svc-problem,
+  .svc-hero__all,
+  .svc-hero__tools li {
+    transition: none;
+  }
+}
+
+.logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo-row li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+/* ---------- Scroll effects: statement word light, card staggers ---------- */
+
+.statement__word {
+  display: inline-block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .statement {
+      view-timeline-name: --statement;
+    }
+
+    .statement__word {
+      animation: statement-word linear both;
+      animation-timeline: --statement;
+      animation-range: cover calc(8% + var(--w) * 32%) cover calc(18% + var(--w) * 32%);
+    }
+
+    .feature-grid > li,
+    .value-grid > li,
+    .svc-problems > li,
+    .guide-grid > li {
+      animation: card-rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 4%) entry calc(55% + var(--i, 0) * 4%);
+    }
+  }
+}
+
+@keyframes statement-word {
+  from {
+    opacity: 0.18;
+    translate: 0 0.25em;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Individual translate/scale so the cards' tilt transform still composes. */
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+    scale: 0.96;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
   }
 }
