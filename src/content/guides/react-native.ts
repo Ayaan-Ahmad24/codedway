@@ -10,6 +10,15 @@ export const reactNative: Guide = {
   publishedAt: '2026-12-07',
   author: 'Codedway team',
   hue: 262,
+  image: {
+    src: '/media/guides/react-native.jpg',
+    alt: 'A hand holding a smartphone showing its home screen of apps',
+    width: 1920,
+    height: 3079,
+    credit: 'Photo by Shivanshu Sharma on Pexels',
+    creditUrl: 'https://www.pexels.com/photo/person-holding-mobile-phone-15084440/',
+    position: '42% 48%',
+  },
   takeaways: [
     'React Native lets one team ship iOS and Android from a shared codebase.',
     'Most business apps (bookings, marketplaces, dashboards, field tools) work very well with it.',

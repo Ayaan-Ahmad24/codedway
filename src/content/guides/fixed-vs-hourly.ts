@@ -10,6 +10,15 @@ export const fixedVsHourly: Guide = {
   publishedAt: '2026-12-07',
   author: 'Codedway team',
   hue: 168,
+  image: {
+    src: '/media/guides/fixed-vs-hourly.jpg',
+    alt: 'A calculator, keyboard and desk calendar on a tidy white desk',
+    width: 1920,
+    height: 1336,
+    credit: 'Photo by Jakub Zerdzicki on Pexels',
+    creditUrl: 'https://www.pexels.com/photo/office-desktop-home-accounting-equipment-16213402/',
+    position: '50% 78%',
+  },
   takeaways: [
     'Fixed price suits work you can describe clearly up front; hourly suits work you need to explore.',
     'A fixed price is only as good as the written scope behind it.',

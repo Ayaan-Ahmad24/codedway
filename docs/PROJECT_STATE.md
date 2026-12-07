@@ -763,3 +763,11 @@ Blockers and next steps:
 - Pexels photo candidates for the six guides are listed for owner approval. Nothing has been downloaded yet, per the per-file approval rule.
 
 Checks: typecheck, lint and production build pass. Hallmark sloplint reports 0 FAIL on the usual set. `globals.css`, when linted on its own, flags the pre-existing `.dark` theme block literals.
+
+## Guide cover photos (2026-12-08)
+
+- Four code guides now carry licensed Pexels cover photos (Pexels licence, free use, credit given anyway): software brief, fixed vs hourly, choosing a stack, React Native. Files live in `public/media/guides/` with `CREDITS.md` (photographer, page URL, size).
+- `GuideImage.position` sets the `object-position` crop for cards and the detail cover; each cover shows a credit caption.
+- Rejected: Pexels 1181354 (server room). It has a visible vendor logo wall, and its EXIF names a different photographer's all-rights-reserved copyright.
+- Still on generated art: the AI guide and the code-ownership guide. Replacement candidates are waiting for approval before any download.
+- Checks: tsc, lint, sloplint (0 FAIL), build pass; `/insights` and a guide detail page verified in the browser.

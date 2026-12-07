@@ -10,6 +10,15 @@ export const softwareBrief: Guide = {
   publishedAt: '2026-12-07',
   author: 'Codedway team',
   hue: 82,
+  image: {
+    src: '/media/guides/software-brief.jpg',
+    alt: 'Hands holding a pen over a grid notebook beside an open laptop on a white desk',
+    width: 1920,
+    height: 2880,
+    credit: 'Photo by cottonbro studio on Pexels',
+    creditUrl: 'https://www.pexels.com/photo/person-holding-a-pen-7428865/',
+    position: '50% 30%',
+  },
   takeaways: [
     'Describe the problem and the people who have it before you list features.',
     'Separate what must exist at launch from what would be nice later.',

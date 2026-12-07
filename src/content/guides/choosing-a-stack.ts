@@ -10,6 +10,15 @@ export const choosingAStack: Guide = {
   publishedAt: '2026-12-07',
   author: 'Codedway team',
   hue: 24,
+  image: {
+    src: '/media/guides/choosing-a-stack.jpg',
+    alt: 'Close-up of a code editor on a laptop screen, lit in warm red and violet',
+    width: 1920,
+    height: 1280,
+    credit: 'Photo by Daniil Komov on Pexels',
+    creditUrl: 'https://www.pexels.com/photo/close-up-of-computer-screen-with-code-and-reflection-34803998/',
+    position: '50% 45%',
+  },
   takeaways: [
     'Shopify is usually the right start for a store that mainly sells products.',
     'WordPress suits content-heavy sites run by non-technical teams on a modest budget.',

@@ -36,6 +36,7 @@ export function GuideCard({
               fill
               sizes={featured ? '(min-width: 64rem) 60vw, 100vw' : '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw'}
               src={guide.image.src}
+              style={{ objectPosition: guide.image.position }}
             />
           ) : (
             <ProjectArt art={{ hue: guide.hue, pattern: patterns[index % patterns.length] ?? 'orbit' }} label="" />

@@ -50,6 +50,7 @@ export function GuideDetail({ guide }: { guide: Guide }) {
                 priority
                 sizes="(min-width: 80rem) 76rem, 100vw"
                 src={guide.image.src}
+                style={{ objectPosition: guide.image.position }}
                 width={guide.image.width}
               />
             </div>

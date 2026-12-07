@@ -33,4 +33,6 @@ export interface GuideImage {
   /** Photographer and source, e.g. "Photo by Jane Doe on Pexels". */
   readonly credit: string
   readonly creditUrl: string
+  /** CSS object-position for crops, e.g. "50% 70%". Defaults to the centre. */
+  readonly position?: string
 }
