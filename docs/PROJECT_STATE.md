@@ -704,3 +704,46 @@ Next:
 - Choose cloud media storage before any deployment; local disk does not persist on Vercel.
 - Optional: add service-page detail fields (problems, examples, tools, handover) to the Services collection.
 - Optional: an article cover image field from Media.
+
+## CMS Team Roles, Password Reset and Auth Hardening — 2026-12-08
+
+Status: local only on `redesign/frontend-v2`, not pushed or deployed.
+
+Decisions (owner request: "forgot password", "admin can't create another", "make the site secure"):
+- **Roles.** Users now have a `name` and a `role` (`admin` or `editor`, saved to the session). The admin list is labelled "Team".
+  - Admins can create, edit, unlock and delete team members.
+  - Editors can see and edit only their own account and cannot change their role.
+  - Nobody can delete their own account, and the last admin cannot be demoted or deleted.
+  - Public signup stays impossible: create is admin-only.
+  - Migration `20261207_191518_users_roles_auth` made every existing account an admin. It ran on Development only, as batch 6.
+- **Admin-only areas.** Site settings, deleting media, and creating or deleting inquiries are admin-only. Editors can still read and triage inquiries. Public inquiries still arrive only through `/api/contact` with a deliberate server-side create.
+- **Password reset** uses Payload's built-in flow, a one-time link rather than a code.
+  - Email adapter: `src/lib/email/payload-email.ts`. It reuses the SMTP settings, and the From address is `SMTP_FROM`.
+  - The branded email links to `SITE_URL/admin/reset/<token>`. The link expires in 30 minutes, can be used once, and at most one is sent per account per minute.
+  - The response is the same for known and unknown emails, and delivery errors are only logged by code, so the endpoint cannot reveal whether an account exists.
+  - Without SMTP, local development prints the email to the server console. Production logs an error and sends nothing.
+- **Password policy** (`src/lib/security/password-policy.ts`): 12 to 128 characters, letters and numbers, no single repeated character, no common passwords, no email name. It applies on create, update and reset.
+- **Rate limits** (`src/lib/security/rate-limit.ts`, in-memory per instance, HMAC-keyed):
+  - login: 20 per 15 minutes per IP, on top of Payload's lockout after 5 failures (now 15 minutes);
+  - reset requests: 6 per 15 minutes per IP and 3 per hour per email.
+- **Sessions and requests.**
+  - Cookies are `SameSite=Lax` and Secure in production; sessions last 8 hours.
+  - CORS and CSRF are limited to `SITE_URL`, and GraphQL is disabled.
+  - Uploads are capped at 40 MB. Payload already checks file signatures, and SVG and paste-URL uploads stay off.
+  - New response headers: `Cross-Origin-Opener-Policy: same-origin` and `X-Permitted-Cross-Domain-Policies: none`.
+
+Checks:
+- Typecheck, lint and production build pass. The build needed its usual second run because of the security advisory banner.
+- End-to-end on Development with a throwaway QA user, removed afterwards: a weak password was refused, the reset email was built, the token reset the password, the new password signed in, and the token could not be reused.
+- Role access functions were checked with a throwaway QA editor:
+  - editors cannot create users, edit site settings or delete inquiries, and cannot promote themselves;
+  - admins can create users.
+- Unknown-email reset returns generic success, and the rate limit returns 429.
+- Anonymous `/api/users` returns 403.
+- The branded login and forgot-password pages were checked in the browser.
+
+Blockers and next steps:
+- Real reset emails need the SMTP variables set, with a verified sender, in each environment.
+- In-memory rate limits reset on redeploy and are per instance. A shared store (for example Upstash) is needed for strict limits across serverless instances.
+- The changed auth settings ended existing sessions, so the owner must sign in again.
+- Possible later additions: two-factor sign-in (TOTP) and an audit log of admin actions.

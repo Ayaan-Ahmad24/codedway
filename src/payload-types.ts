@@ -566,11 +566,18 @@ export interface Media {
   };
 }
 /**
+ * People who can sign in to the CMS. Admins manage the team and site settings; editors manage content.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
+  name?: string | null;
+  /**
+   * Admins manage the team and site settings. Editors manage pages, work, articles, jobs and media.
+   */
+  role: 'admin' | 'editor';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1000,6 +1007,8 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1414,7 +1423,7 @@ export interface CareersPage {
   createdAt?: string | null;
 }
 /**
- * Facts and details used across every page, the footer, metadata and structured data.
+ * Facts and details used across every page, the footer, metadata and structured data. Admins only.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".

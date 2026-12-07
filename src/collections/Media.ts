@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '@/access/content'
+import { admins } from '@/access/roles'
 
 /**
  * The media library: images and short videos used across the site.
@@ -15,7 +16,7 @@ export const Media: CollectionConfig = {
   labels: { plural: 'Media', singular: 'Media item' },
   access: {
     create: authenticated,
-    delete: authenticated,
+    delete: admins,
     read: () => true,
     update: authenticated,
   },

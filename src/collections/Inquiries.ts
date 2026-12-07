@@ -1,13 +1,15 @@
 import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '@/access/content'
+import { admins } from '@/access/roles'
 
 export const Inquiries: CollectionConfig = {
   slug: 'inquiries',
   access: {
     admin: ({ req }) => Boolean(req.user),
-    create: authenticated,
-    delete: authenticated,
+    // Public submissions go through /api/contact with a deliberate server-side create.
+    create: admins,
+    delete: admins,
     read: authenticated,
     update: authenticated,
   },

@@ -16,6 +16,7 @@ import { Media } from './collections/Media'
 import { Homepage } from './globals/Homepage'
 import { AboutPage, CareersPage, ContactPage } from './globals/Pages'
 import { SiteSettings } from './globals/SiteSettings'
+import { payloadEmail } from './lib/email/payload-email'
 import { getServerEnv } from './lib/env'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -42,6 +43,13 @@ export default buildConfig({
     theme: 'all',
     user: Users.slug,
   },
+  // Cookie-authenticated requests are accepted only from the site's own origin.
+  cors: [env.SITE_URL],
+  csrf: [env.SITE_URL],
+  email: payloadEmail,
+  graphQL: { disable: true },
+  // Largest single upload (short hero clips included).
+  upload: { limits: { fileSize: 40 * 1024 * 1024 } },
   collections: [Inquiries, Services, Projects, Testimonials, Articles, Jobs, Media, Users],
   globals: [Homepage, AboutPage, ContactPage, CareersPage, SiteSettings],
   db: postgresAdapter({

@@ -2,7 +2,9 @@ import type { GlobalConfig } from 'payload'
 
 import { siteFacts } from '@/config/site'
 
-import { globalAccess, linesField, revalidateGlobal, textField } from './shared'
+import { admins } from '@/access/roles'
+
+import { linesField, revalidateGlobal, textField } from './shared'
 
 const socialPlatforms = ['LinkedIn', 'GitHub', 'X', 'Instagram', 'Facebook', 'YouTube', 'Dribbble', 'Behance', 'Upwork', 'Clutch', 'Other']
 
@@ -10,9 +12,9 @@ const socialPlatforms = ['LinkedIn', 'GitHub', 'X', 'Instagram', 'Facebook', 'Yo
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site settings',
-  access: globalAccess,
+  access: { read: () => true, update: admins },
   admin: {
-    description: 'Facts and details used across every page, the footer, metadata and structured data.',
+    description: 'Facts and details used across every page, the footer, metadata and structured data. Admins only.',
     group: 'Settings',
   },
   hooks: { afterChange: [revalidateGlobal('globals')] },
