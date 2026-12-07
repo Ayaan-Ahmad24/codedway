@@ -52,6 +52,7 @@ export default function AboutPage() {
         }
         lede={siteFacts.description}
         title="A small studio that ships."
+        video={{ poster: '/media/hero/about-coding-poster.jpg', src: '/media/hero/about-coding.mp4' }}
         visual="video"
       />
 
