@@ -2506,10 +2506,11 @@
     animation-range: cover;
   }
 
-  .studio-section .studio-title {
+  /* The whole heading group drifts together so title and lede never separate. */
+  .studio-section :is(.studio-heading, .process__intro, .faq__aside, .voices__head) {
     animation: title-drift linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 50%;
+    animation-range: entry 0% cover 40%;
   }
 }
 
@@ -2532,7 +2533,7 @@
 
 @keyframes title-drift {
   from {
-    transform: translate3d(0, 3.5rem, 0);
+    transform: translate3d(0, 2rem, 0);
   }
 
   to {
@@ -2555,7 +2556,7 @@ html.lenis {
   .kinetic__row--right,
   .hero-studio__copy,
   .work-card__media .project-art,
-  .studio-section .studio-title {
+  .studio-section :is(.studio-heading, .process__intro, .faq__aside, .voices__head) {
     animation: none;
   }
 }
@@ -4188,11 +4189,11 @@ html.lenis {
 
 /* Deep variant: people in the clip read as silhouettes, not as the team. */
 .hero-video--deep {
-  opacity: 0.22;
+  opacity: 0.42;
 }
 
 .page-hero--video .hero-visual:has(.hero-video--deep)::after {
   background:
-    linear-gradient(100deg, var(--color-night) 20%, transparent 85%),
-    radial-gradient(circle at 70% 45%, transparent 0%, var(--color-night) 90%);
+    linear-gradient(100deg, var(--color-night) 15%, transparent 80%),
+    radial-gradient(circle at 70% 45%, transparent 25%, rgb(from var(--color-night) r g b / 0.55) 95%);
 }
