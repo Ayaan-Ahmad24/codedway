@@ -4,8 +4,8 @@ import { ContactBand } from '@/components/content/ContactBand'
 import { PageHero } from '@/components/studio/PageHero'
 import { TechChips } from '@/components/studio/TechLogo'
 import { FeatureSection, StatementSection } from '@/components/studio/PageSections'
-import { aboutPrinciples, aboutStatement, aboutTeam } from '@/config/page-content'
-import { commitments, siteFacts, techStack } from '@/config/site'
+import { techStack } from '@/config/site'
+import { getAboutContent, getHomeContent, getSiteSettings } from '@/lib/cms/globals'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -24,7 +24,10 @@ export const metadata: Metadata = {
   },
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [about, home, siteFacts] = await Promise.all([getAboutContent(), getHomeContent(), getSiteSettings()])
+  const { commitments } = home
+
   return (
     <main id="top">
       <PageHero
@@ -51,37 +54,35 @@ export default function AboutPage() {
             </div>
           </dl>
         }
-        lede={siteFacts.description}
-        title="A small studio that ships."
-        video={{ poster: '/media/hero/about-coding-poster.jpg', src: '/media/hero/about-coding.mp4' }}
+        lede={about.hero.lede}
+        title={about.hero.title}
+        video={{ poster: about.hero.poster, src: about.hero.video }}
         visual="video"
       />
 
       <FeatureSection
         id="about-principles"
-        items={aboutPrinciples}
-        lede="Four habits that shape every project, whatever its size."
-        title="What we believe."
+        items={about.principles.items}
+        lede={about.principles.lede}
+        title={about.principles.title}
       />
 
-      <StatementSection id="about-why" text={aboutStatement} title="Why we exist" />
+      <StatementSection id="about-why" text={about.statement.text} title={about.statement.title} />
 
       <FeatureSection
         id="about-team"
-        items={aboutTeam}
-        lede="Every project is staffed by the same four roles, sized to the work."
-        title="Who you work with."
+        items={about.team.items}
+        lede={about.team.lede}
+        title={about.team.title}
       />
 
       <section aria-labelledby="about-how" className="page-body">
         <div className="studio-container split">
           <div className="split__sticky">
             <h2 className="studio-title" id="about-how">
-              How we work with you.
+              {about.how.title}
             </h2>
-            <p className="studio-lede about-lede">
-              Senior people on every project, written scope before any code, and a working preview every week.
-            </p>
+            <p className="studio-lede about-lede">{about.how.lede}</p>
           </div>
           <ol className="value-grid">
             {commitments.map((item, index) => (
@@ -100,11 +101,9 @@ export default function AboutPage() {
         <div className="studio-container split">
           <div>
             <h2 className="studio-title" id="about-stack">
-              Tools we know well.
+              {about.stack.title}
             </h2>
-            <p className="studio-lede about-lede">
-              We pick boring, well-supported technology so your product is easy to hire for and maintain.
-            </p>
+            <p className="studio-lede about-lede">{about.stack.lede}</p>
           </div>
           <TechChips items={techStack} />
         </div>

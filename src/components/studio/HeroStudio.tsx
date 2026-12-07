@@ -1,30 +1,33 @@
 import { Fragment, type CSSProperties } from 'react'
 import Link from 'next/link'
 
-import { siteFacts, techStack } from '@/config/site'
-import { showSampleContent } from '@/content/sample'
+import { techStack } from '@/config/site'
 import { ArrowIcon } from './icons'
 import { Magnetic } from './Magnetic'
 import { SignalField } from './SignalField'
 
-const headline = ['Software', 'that', 'earns', 'its', 'keep.']
+export interface HeroContent {
+  readonly announcement?: string
+  readonly headline: string
+  readonly lede: string
+  readonly primary: string
+  readonly secondary: string
+  readonly facts: readonly { label: string; value: string }[]
+}
 
-export function HeroStudio() {
+export function HeroStudio({ announcement, facts, headline: title, lede, primary, secondary }: HeroContent) {
+  const headline = title.split(/\s+/).filter(Boolean)
   return (
     <section aria-labelledby="hero-title" className="hero-studio">
       <SignalField />
 
       <div className="studio-container hero-studio__inner">
         <div className="hero-studio__copy">
-          {showSampleContent ? (
-            <p className="hero-studio__status">
-              Booking two new projects for early 2027
-            </p>
-          ) : null}
+          {announcement ? <p className="hero-studio__status">{announcement}</p> : null}
 
           <h1 className="hero-studio__title" id="hero-title">
             {headline.map((word, index) => (
-              <Fragment key={word}>
+              <Fragment key={`${word}-${index}`}>
                 <span className="hero-word" style={{ '--i': index } as CSSProperties}>
                   <span>{word}</span>
                 </span>
@@ -34,35 +37,29 @@ export function HeroStudio() {
           </h1>
 
           <p className="hero-studio__lede">
-            Senior designers and engineers building web, mobile and AI products.
+            {lede}
           </p>
 
           <div className="hero-studio__actions">
             <Magnetic>
               <Link className="studio-button studio-button--primary" href="/contact">
-                <span>Start a project</span>
+                <span>{primary}</span>
                 <ArrowIcon />
               </Link>
             </Magnetic>
             <Link className="studio-button studio-button--ghost" href="/#process">
-              How we work
+              {secondary}
             </Link>
           </div>
         </div>
 
         <dl className="hero-studio__facts">
-          <div>
-            <dt>Based in</dt>
-            <dd>{siteFacts.country}, working worldwide</dd>
-          </div>
-          <div>
-            <dt>Replies</dt>
-            <dd>{siteFacts.responseTime}</dd>
-          </div>
-          <div>
-            <dt>You own</dt>
-            <dd>All code, designs and accounts</dd>
-          </div>
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
         </dl>
       </div>
 

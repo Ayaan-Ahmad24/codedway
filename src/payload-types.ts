@@ -67,13 +67,14 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    inquiries: Inquiry;
     services: Service;
     projects: Project;
     testimonials: Testimonial;
     articles: Article;
     jobs: Job;
-    inquiries: Inquiry;
+    media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -81,13 +82,14 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
-    inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -97,8 +99,20 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    homepage: Homepage;
+    'about-page': AboutPage;
+    'contact-page': ContactPage;
+    'careers-page': CareersPage;
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+    'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
+    'careers-page': CareersPageSelect<false> | CareersPageSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -129,29 +143,24 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "inquiries".
  */
-export interface User {
+export interface Inquiry {
   id: number;
+  name: string;
+  email: string;
+  company?: string | null;
+  phone?: string | null;
+  topic: 'new-product' | 'existing-product' | 'technical-support' | 'other';
+  message: string;
+  /**
+   * Recorded from the public inquiry form at submission time.
+   */
+  privacyConsent: boolean;
+  submittedAt: string;
+  status: 'new' | 'in-progress' | 'resolved';
   updatedAt: string;
   createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -498,25 +507,89 @@ export interface Job {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Images and short videos for pages, case studies and articles. Every file needs alt text and confirmed usage rights.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "inquiries".
+ * via the `definition` "media".
  */
-export interface Inquiry {
+export interface Media {
   id: number;
-  name: string;
-  email: string;
-  company?: string | null;
-  phone?: string | null;
-  topic: 'new-product' | 'existing-product' | 'technical-support' | 'other';
-  message: string;
   /**
-   * Recorded from the public inquiry form at submission time.
+   * Describe what the image shows for people using screen readers. Leave nothing important out.
    */
-  privacyConsent: boolean;
-  submittedAt: string;
-  status: 'new' | 'in-progress' | 'resolved';
+  alt: string;
+  caption?: string | null;
+  /**
+   * Photographer, source or licence, if it must be shown.
+   */
+  credit?: string | null;
+  /**
+   * Confirm Codedway owns this file or has a licence to publish it.
+   */
+  rightsConfirmed?: boolean | null;
   updatedAt: string;
   createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -543,8 +616,8 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'inquiries';
+        value: number | Inquiry;
       } | null)
     | ({
         relationTo: 'services';
@@ -567,8 +640,12 @@ export interface PayloadLockedDocument {
         value: number | Job;
       } | null)
     | ({
-        relationTo: 'inquiries';
-        value: number | Inquiry;
+        relationTo: 'media';
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -614,26 +691,20 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "inquiries_select".
  */
-export interface UsersSelect<T extends boolean = true> {
+export interface InquiriesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  company?: T;
+  phone?: T;
+  topic?: T;
+  message?: T;
+  privacyConsent?: T;
+  submittedAt?: T;
+  status?: T;
   updatedAt?: T;
   createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -871,20 +942,81 @@ export interface JobsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "inquiries_select".
+ * via the `definition` "media_select".
  */
-export interface InquiriesSelect<T extends boolean = true> {
-  name?: T;
-  email?: T;
-  company?: T;
-  phone?: T;
-  topic?: T;
-  message?: T;
-  privacyConsent?: T;
-  submittedAt?: T;
-  status?: T;
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  caption?: T;
+  credit?: T;
+  rightsConfirmed?: T;
   updatedAt?: T;
   createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -925,6 +1057,717 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Headline, sections, pricing, questions and the closing call to action.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: number;
+  /**
+   * Seven words or fewer reads best. Each word rises in turn.
+   */
+  heroHeadline?: string | null;
+  heroLede?: string | null;
+  heroPrimary?: string | null;
+  heroSecondary?: string | null;
+  heroFacts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  servicesHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  kineticTop?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  kineticBottom?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Wrap words in [square brackets] to highlight them in lime.
+   */
+  manifesto?: string | null;
+  weekHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  week?:
+    | {
+        day: string;
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  processHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  steps?:
+    | {
+        title: string;
+        duration?: string | null;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  commitments?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  workTitle?: string | null;
+  voicesHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  /**
+   * Only tick once every price below is one you will honour.
+   */
+  showPricing?: boolean | null;
+  pricingHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  plans?:
+    | {
+        name: string;
+        /**
+         * e.g. “from $1,500”
+         */
+        price: string;
+        cadence: string;
+        featured?: boolean | null;
+        description: string;
+        includes?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  faqTitle?: string | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  closingTitle?: string | null;
+  /**
+   * The reply time from Site settings is added after this sentence.
+   */
+  closingLede?: string | null;
+  closingButton?: string | null;
+  showLayers?: boolean | null;
+  showKinetic?: boolean | null;
+  showManifesto?: boolean | null;
+  showWeek?: boolean | null;
+  showJournal?: boolean | null;
+  showGame?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: number;
+  /**
+   * The last word takes the lime accent.
+   */
+  heroTitle?: string | null;
+  heroLede?: string | null;
+  /**
+   * Optional muted background clip (MP4 or WebM). Leave empty to keep the current clip.
+   */
+  heroVideo?: (number | null) | Media;
+  /**
+   * Still image shown before the video plays and for reduced motion.
+   */
+  heroPoster?: (number | null) | Media;
+  principlesHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  principles?:
+    | {
+        icon:
+          | 'ai'
+          | 'care'
+          | 'chat'
+          | 'clock'
+          | 'code'
+          | 'commerce'
+          | 'compass'
+          | 'design'
+          | 'file'
+          | 'git'
+          | 'globe'
+          | 'handshake'
+          | 'layers'
+          | 'mail'
+          | 'mobile'
+          | 'pen-tool'
+          | 'rocket'
+          | 'spark'
+          | 'users'
+          | 'web';
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  statementTitle?: string | null;
+  statement?: string | null;
+  teamHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  team?:
+    | {
+        icon:
+          | 'ai'
+          | 'care'
+          | 'chat'
+          | 'clock'
+          | 'code'
+          | 'commerce'
+          | 'compass'
+          | 'design'
+          | 'file'
+          | 'git'
+          | 'globe'
+          | 'handshake'
+          | 'layers'
+          | 'mail'
+          | 'mobile'
+          | 'pen-tool'
+          | 'rocket'
+          | 'spark'
+          | 'users'
+          | 'web';
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  howHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  stackHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page".
+ */
+export interface ContactPage {
+  id: number;
+  /**
+   * The last word takes the lime accent.
+   */
+  heroTitle?: string | null;
+  heroLede?: string | null;
+  channelsHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  channels?:
+    | {
+        icon:
+          | 'ai'
+          | 'care'
+          | 'chat'
+          | 'clock'
+          | 'code'
+          | 'commerce'
+          | 'compass'
+          | 'design'
+          | 'file'
+          | 'git'
+          | 'globe'
+          | 'handshake'
+          | 'layers'
+          | 'mail'
+          | 'mobile'
+          | 'pen-tool'
+          | 'rocket'
+          | 'spark'
+          | 'users'
+          | 'web';
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  checklistTitle?: string | null;
+  checklist?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  questionsTitle?: string | null;
+  questions?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "careers-page".
+ */
+export interface CareersPage {
+  id: number;
+  /**
+   * The last word takes the lime accent.
+   */
+  heroTitle?: string | null;
+  heroLede?: string | null;
+  /**
+   * Optional muted background clip (MP4 or WebM). Leave empty to keep the current clip.
+   */
+  heroVideo?: (number | null) | Media;
+  /**
+   * Still image shown before the video plays and for reduced motion.
+   */
+  heroPoster?: (number | null) | Media;
+  valuesHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  values?:
+    | {
+        icon:
+          | 'ai'
+          | 'care'
+          | 'chat'
+          | 'clock'
+          | 'code'
+          | 'commerce'
+          | 'compass'
+          | 'design'
+          | 'file'
+          | 'git'
+          | 'globe'
+          | 'handshake'
+          | 'layers'
+          | 'mail'
+          | 'mobile'
+          | 'pen-tool'
+          | 'rocket'
+          | 'spark'
+          | 'users'
+          | 'web';
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  emptyState?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  hiringHeading?: {
+    title?: string | null;
+    lede?: string | null;
+  };
+  hiringSteps?:
+    | {
+        title: string;
+        duration?: string | null;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Facts and details used across every page, the footer, metadata and structured data.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  name?: string | null;
+  email?: string | null;
+  tagline?: string | null;
+  description?: string | null;
+  country?: string | null;
+  /**
+   * Reads after “Replies”, e.g. “within one business day”.
+   */
+  responseTime?: string | null;
+  workingHours?: string | null;
+  languages?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Shown in the footer. Only add profiles the company runs.
+   */
+  socials?:
+    | {
+        platform:
+          | 'LinkedIn'
+          | 'GitHub'
+          | 'X'
+          | 'Instagram'
+          | 'Facebook'
+          | 'YouTube'
+          | 'Dribbble'
+          | 'Behance'
+          | 'Upwork'
+          | 'Clutch'
+          | 'Other';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  /**
+   * Image used when pages are shared (1200 × 630). Leave empty for the generated card.
+   */
+  ogImage?: (number | null) | Media;
+  announcementEnabled?: boolean | null;
+  /**
+   * Keep it true and short, e.g. availability. It appears only while the box above is ticked.
+   */
+  announcement?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  heroHeadline?: T;
+  heroLede?: T;
+  heroPrimary?: T;
+  heroSecondary?: T;
+  heroFacts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  servicesHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  kineticTop?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  kineticBottom?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  manifesto?: T;
+  weekHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  week?:
+    | T
+    | {
+        day?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  processHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  steps?:
+    | T
+    | {
+        title?: T;
+        duration?: T;
+        text?: T;
+        id?: T;
+      };
+  commitments?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  workTitle?: T;
+  voicesHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  showPricing?: T;
+  pricingHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  plans?:
+    | T
+    | {
+        name?: T;
+        price?: T;
+        cadence?: T;
+        featured?: T;
+        description?: T;
+        includes?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  faqTitle?: T;
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  closingTitle?: T;
+  closingLede?: T;
+  closingButton?: T;
+  showLayers?: T;
+  showKinetic?: T;
+  showManifesto?: T;
+  showWeek?: T;
+  showJournal?: T;
+  showGame?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  heroTitle?: T;
+  heroLede?: T;
+  heroVideo?: T;
+  heroPoster?: T;
+  principlesHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  principles?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  statementTitle?: T;
+  statement?: T;
+  teamHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  team?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  howHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  stackHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page_select".
+ */
+export interface ContactPageSelect<T extends boolean = true> {
+  heroTitle?: T;
+  heroLede?: T;
+  channelsHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  channels?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  checklistTitle?: T;
+  checklist?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  questionsTitle?: T;
+  questions?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "careers-page_select".
+ */
+export interface CareersPageSelect<T extends boolean = true> {
+  heroTitle?: T;
+  heroLede?: T;
+  heroVideo?: T;
+  heroPoster?: T;
+  valuesHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  values?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  emptyState?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  hiringHeading?:
+    | T
+    | {
+        title?: T;
+        lede?: T;
+      };
+  hiringSteps?:
+    | T
+    | {
+        title?: T;
+        duration?: T;
+        text?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  tagline?: T;
+  description?: T;
+  country?: T;
+  responseTime?: T;
+  workingHours?: T;
+  languages?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  socials?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  seoTitle?: T;
+  seoDescription?: T;
+  ogImage?: T;
+  announcementEnabled?: T;
+  announcement?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -44,6 +44,7 @@ export const Services: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'Work',
     defaultColumns: ['name', 'category', '_status', 'featured', 'sortOrder', 'updatedAt'],
     useAsTitle: 'name',
   },

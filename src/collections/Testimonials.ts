@@ -24,6 +24,7 @@ export const Testimonials: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'Work',
     defaultColumns: ['clientName', 'company', '_status', 'approvalConfirmed', 'sortOrder', 'updatedAt'],
     useAsTitle: 'clientName',
   },

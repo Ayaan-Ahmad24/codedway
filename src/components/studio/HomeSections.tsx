@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
 import { Reveal } from '@/components/motion/Reveal'
-import { commitments, faqs, processSteps, serviceOffers, siteFacts } from '@/config/site'
+import { serviceOffers } from '@/config/site'
 import type { PricingPlan, ShowcaseProject, ShowcaseTestimonial } from '@/content/sample'
 import { CountUp } from './CountUp'
 import { Glyph } from './Glyph'
@@ -15,17 +15,17 @@ import { Spotlight } from './Spotlight'
 import { TiltCard } from './TiltCard'
 import { VoiceDeck } from './VoiceDeck'
 
-export function ServicesSection() {
+type Heading = { readonly title: string; readonly lede: string }
+
+export function ServicesSection({ lede, title }: Heading) {
   return (
     <section aria-labelledby="services-title" className="studio-section tone-light" id="services">
       <div className="studio-container">
         <Reveal className="studio-heading">
           <h2 className="studio-title" id="services-title">
-            Six ways we help you ship.
+            {title}
           </h2>
-          <p className="studio-lede">
-            Pick one, or let us combine them. Every engagement starts with a free call and a fixed quote.
-          </p>
+          <p className="studio-lede">{lede}</p>
         </Reveal>
         <ServicesIndex services={serviceOffers} />
       </div>
@@ -41,9 +41,11 @@ export interface WorkItem extends Omit<ShowcaseProject, 'result' | 'resultLabel'
 export function WorkSection({
   projects,
   stats,
+  title = 'Work that is out in the world.',
 }: {
   projects: readonly WorkItem[]
   stats: readonly { value: string; label: string }[]
+  title?: string
 }) {
   if (!projects.length) return null
 
@@ -52,7 +54,7 @@ export function WorkSection({
       <div className="studio-container">
         <Reveal className="studio-heading studio-heading--split">
           <h2 className="studio-title" id="work-title">
-            Work that is out in the world.
+            {title}
           </h2>
           {stats.length ? (
             <dl className="stat-row">
@@ -122,17 +124,23 @@ export function WorkGrid({
   )
 }
 
-export function ProcessSection() {
+export function ProcessSection({
+  commitments,
+  lede,
+  steps,
+  title,
+}: Heading & {
+  commitments: readonly { title: string; description: string }[]
+  steps: readonly { title: string; duration: string; text: string }[]
+}) {
   return (
     <section aria-labelledby="process-title" className="studio-section tone-light" id="process">
       <div className="studio-container process">
         <div className="process__intro">
           <h2 className="studio-title" id="process-title">
-            How a project runs.
+            {title}
           </h2>
-          <p className="studio-lede">
-            Four stages, the same every time, so you always know what happens next and what it costs.
-          </p>
+          <p className="studio-lede">{lede}</p>
           <ul className="commitments">
             {commitments.map((item) => (
               <li key={item.title}>
@@ -148,13 +156,13 @@ export function ProcessSection() {
 
         <div className="process__track">
         <ol className="process__steps">
-          {processSteps.map((step, index) => (
-            <li className="process-step" key={step.number} style={{ '--i': index } as CSSProperties}>
-              <span className="process-step__number">{step.number}</span>
+          {steps.map((step, index) => (
+            <li className="process-step" key={step.title} style={{ '--i': index } as CSSProperties}>
+              <span className="process-step__number">{String(index + 1).padStart(2, '0')}</span>
               <div>
                 <h3 className="process-step__title">{step.title}</h3>
-                <p className="process-step__duration">{step.duration}</p>
-                <p className="process-step__text">{step.description}</p>
+                {step.duration ? <p className="process-step__duration">{step.duration}</p> : null}
+                <p className="process-step__text">{step.text}</p>
               </div>
             </li>
           ))}
@@ -165,7 +173,11 @@ export function ProcessSection() {
   )
 }
 
-export function VoicesSection({ testimonials }: { testimonials: readonly ShowcaseTestimonial[] }) {
+export function VoicesSection({
+  lede,
+  testimonials,
+  title,
+}: Heading & { testimonials: readonly ShowcaseTestimonial[] }) {
   if (!testimonials.length) return null
 
   return (
@@ -174,9 +186,9 @@ export function VoicesSection({ testimonials }: { testimonials: readonly Showcas
       <div className="studio-container voices__layout">
         <Reveal className="voices__head">
           <h2 className="studio-title" id="voices-title">
-            In their words.
+            {title}
           </h2>
-          <p className="studio-lede">Founders and teams on what it was like to build with us.</p>
+          <p className="studio-lede">{lede}</p>
         </Reveal>
         <VoiceDeck testimonials={testimonials} />
       </div>
@@ -191,7 +203,15 @@ function splitPrice(price: string) {
   return match ? { lead: match[1], value: match[2] } : { lead: '', value: price }
 }
 
-export function PricingSection({ plans }: { plans: readonly PricingPlan[] }) {
+export function PricingSection({
+  commitments,
+  lede,
+  plans,
+  title,
+}: Heading & {
+  commitments: readonly { title: string; description: string }[]
+  plans: readonly PricingPlan[]
+}) {
   if (!plans.length) return null
 
   return (
@@ -199,9 +219,9 @@ export function PricingSection({ plans }: { plans: readonly PricingPlan[] }) {
       <div className="studio-container">
         <Reveal className="studio-heading">
           <h2 className="studio-title" id="pricing-title">
-            Clear prices, agreed up front.
+            {title}
           </h2>
-          <p className="studio-lede">Starting points for planning. Your fixed quote follows a free scoping call.</p>
+          <p className="studio-lede">{lede}</p>
         </Reveal>
         <ul className="pricing-grid">
           {plans.map((plan, index) => {
@@ -260,20 +280,28 @@ export function PricingSection({ plans }: { plans: readonly PricingPlan[] }) {
   )
 }
 
-export function FaqSection() {
+export function FaqSection({
+  email,
+  items,
+  title,
+}: {
+  email: string
+  items: readonly { question: string; answer: string }[]
+  title: string
+}) {
   return (
     <section aria-labelledby="faq-title" className="studio-section tone-light" id="faq">
       <div className="studio-container faq">
         <div className="faq__aside">
           <h2 className="studio-title" id="faq-title">
-            Questions clients ask first.
+            {title}
           </h2>
           <p className="studio-lede">
-            Anything else, email <a className="text-link" href={`mailto:${siteFacts.email}`}>{siteFacts.email}</a>.
+            Anything else, email <a className="text-link" href={`mailto:${email}`}>{email}</a>.
           </p>
         </div>
         <div className="faq__list">
-          {faqs.map((item, index) => (
+          {items.map((item, index) => (
             <details className="faq-item" key={item.question} open={index === 0}>
               <summary>
                 <h3>{item.question}</h3>
@@ -288,25 +316,39 @@ export function FaqSection() {
   )
 }
 
-export function ClosingSection() {
+export function ClosingSection({
+  button,
+  email,
+  lede,
+  responseTime,
+  title,
+}: {
+  button: string
+  email: string
+  lede: string
+  responseTime: string
+  title: string
+}) {
   return (
     <section aria-labelledby="closing-title" className="closing tone-dark" id="start">
       <Spotlight className="closing__inner neon-host">
         <NeonLines count={6} />
         <div className="studio-container closing__content">
           <h2 className="closing__title" id="closing-title">
-            Have something to build?
+            {title}
           </h2>
-          <p className="closing__lede">Tell us about it. You will hear back {siteFacts.responseTime}.</p>
+          <p className="closing__lede">
+            {lede} You will hear back {responseTime}.
+          </p>
           <div className="hero-studio__actions">
             <Magnetic>
               <Link className="studio-button studio-button--primary studio-button--large" href="/contact">
-                <span>Start a project</span>
+                <span>{button}</span>
                 <ArrowIcon />
               </Link>
             </Magnetic>
-            <a className="studio-button studio-button--ghost" href={`mailto:${siteFacts.email}`}>
-              {siteFacts.email}
+            <a className="studio-button studio-button--ghost" href={`mailto:${email}`}>
+              {email}
             </a>
           </div>
         </div>

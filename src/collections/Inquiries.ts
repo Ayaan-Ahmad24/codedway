@@ -12,6 +12,7 @@ export const Inquiries: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'Inbox',
     defaultColumns: ['name', 'email', 'topic', 'status', 'submittedAt'],
     useAsTitle: 'name',
   },

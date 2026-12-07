@@ -23,6 +23,9 @@ import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { AdminIcon as AdminIcon_9a449b16d99ac2a976faf4a055a65036 } from '@/components/admin/BrandGraphics'
 import { AdminLogo as AdminLogo_9a449b16d99ac2a976faf4a055a65036 } from '@/components/admin/BrandGraphics'
+import { NavExtras as NavExtras_5303a48f18c7b9f6704989dcf99c0432 } from '@/components/admin/NavExtras'
+import { AdminDashboard as AdminDashboard_0e7b23c75ea046975e1784ba01f82886 } from '@/components/admin/Dashboard'
+import { LoginIntro as LoginIntro_a23c667f36096b0f05e649a6391dbaaf } from '@/components/admin/LoginIntro'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -52,5 +55,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@/components/admin/BrandGraphics#AdminIcon": AdminIcon_9a449b16d99ac2a976faf4a055a65036,
   "@/components/admin/BrandGraphics#AdminLogo": AdminLogo_9a449b16d99ac2a976faf4a055a65036,
+  "@/components/admin/NavExtras#NavExtras": NavExtras_5303a48f18c7b9f6704989dcf99c0432,
+  "@/components/admin/Dashboard#AdminDashboard": AdminDashboard_0e7b23c75ea046975e1784ba01f82886,
+  "@/components/admin/LoginIntro#LoginIntro": LoginIntro_a23c667f36096b0f05e649a6391dbaaf,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

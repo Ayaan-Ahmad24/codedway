@@ -37,6 +37,7 @@ export const Articles: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'Publishing',
     defaultColumns: ['title', 'category', 'publishedAt', '_status', 'featured', 'updatedAt'],
     useAsTitle: 'title',
   },

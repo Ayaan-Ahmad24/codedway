@@ -31,6 +31,7 @@ export const Jobs: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'Publishing',
     defaultColumns: [
       'title',
       'department',

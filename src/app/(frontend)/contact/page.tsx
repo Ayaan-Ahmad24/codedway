@@ -6,8 +6,7 @@ import Link from 'next/link'
 import { CheckIcon } from '@/components/studio/icons'
 import { PageHero } from '@/components/studio/PageHero'
 import { FeatureSection, QuestionsSection } from '@/components/studio/PageSections'
-import { contactChannels, contactChecklist, contactQuestions } from '@/config/page-content'
-import { processSteps, siteFacts } from '@/config/site'
+import { getContactContent, getHomeContent, getSiteSettings } from '@/lib/cms/globals'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -26,14 +25,16 @@ export const metadata: Metadata = {
   },
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [contact, home, siteFacts] = await Promise.all([getContactContent(), getHomeContent(), getSiteSettings()])
+
   return (
     <main id="top">
       <PageHero
         accentLast
-        lede={`Tell us what you are building. A real person replies ${siteFacts.responseTime}, usually with a time for a free 30‑minute call.`}
+        lede={contact.hero.lede}
         size="compact"
-        title="Let’s talk about your project."
+        title={contact.hero.title}
         visual="orbit"
       />
 
@@ -42,12 +43,12 @@ export default function ContactPage() {
           <div className="split__sticky">
             <h2 className="studio-title studio-title--small">What happens next</h2>
             <ol className="next-steps">
-              {processSteps.slice(0, 2).map((step) => (
-                <li key={step.number}>
-                  <span>{step.number}</span>
+              {home.steps.slice(0, 2).map((step, index) => (
+                <li key={step.title}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
                   <div>
                     <h3>{step.title}</h3>
-                    <p>{step.description}</p>
+                    <p>{step.text}</p>
                   </div>
                 </li>
               ))}
@@ -81,9 +82,9 @@ export default function ContactPage() {
 
       <FeatureSection
         id="contact-channels"
-        items={contactChannels}
-        lede="The form is quickest, but any of these reaches the same people."
-        title="Other ways to reach us."
+        items={contact.channels.items}
+        lede={contact.channels.lede}
+        title={contact.channels.title}
         tone="dark"
       />
 
@@ -91,7 +92,7 @@ export default function ContactPage() {
         <div className="studio-container svc-split">
           <div>
             <h2 className="studio-title" id="contact-checklist">
-              What helps us quote fast.
+              {contact.checklist.title}
             </h2>
             <p className="studio-lede">
               None of this is required. The more you share, the more exact the first quote. Our guide on{' '}
@@ -102,7 +103,7 @@ export default function ContactPage() {
             </p>
           </div>
           <ul className="svc-fit">
-            {contactChecklist.map((item) => (
+            {contact.checklist.items.map((item) => (
               <li key={item}>
                 <CheckIcon />
                 <span>{item}</span>
@@ -112,7 +113,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <QuestionsSection id="contact-faq" items={contactQuestions} title="Before you write." />
+      <QuestionsSection id="contact-faq" items={contact.questions.items} title={contact.questions.title} />
     </main>
   )
 }

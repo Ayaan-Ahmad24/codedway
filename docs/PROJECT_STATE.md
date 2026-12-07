@@ -665,3 +665,42 @@ Decisions (owner-approved in chat):
 Checks: typecheck, lint, production build pass; Hallmark sloplint 0 FAIL. E2E not run (needs auth state and Development DB); `tests/e2e/cms.spec.ts` updated to expect no theme switch.
 
 Next: approved stock clips for the About/Careers video heroes; mobile pass on the new sections; E2E run once auth state is refreshed.
+
+## Admin Redesign and Editable Site Content (branch `redesign/frontend-v2`) — 2026-12-07
+
+Status: in progress, local only, not pushed or deployed. The owner asked to restyle the whole admin and make every page, media file and setting editable.
+
+Decisions (owner-approved in chat):
+- **Media library brought forward** (it was deferred). New `media` upload collection (`src/collections/Media.ts`): images and MP4/WebM, alt text required, usage rights must be confirmed, SVG refused, paste-URL uploads off (no server-side fetching). Images are processed with `sharp` (added) into thumbnail, card and hero sizes. Files are stored on local disk under `/media/` (ignored by git) for Development. Cloud storage (Vercel Blob or Supabase S3) is still to be chosen and plugs in at config level.
+- The database was **not** reset: it holds the admin login and existing drafts and inquiries. Schema changes go through migration `20261207_114155_admin_media_globals`, which is additive. It ran on Development only, as batch 5.
+- Dev auto-push is now off (`push: false` in `postgresAdapter`). The running dev server had pushed the new tables before the migration ran, so those empty tables (all 0 rows) were removed with the migration's own `down` SQL in a transaction. The `dev` marker was deleted and the migration was then applied normally. This is the same precedent as Phase 04/05.
+- Globals in `src/globals/`, each in the Pages or Settings admin group and editable by authenticated users. Anyone can read them. They are:
+  - `site-settings`: company facts, social profiles, SEO title and description, share image, and an optional hero status line.
+  - `homepage`: every section's copy, process steps, promises, week cards, pricing plans (behind a "show pricing" switch), FAQs, closing, and switches for each section.
+  - `about-page`, `contact-page`, `careers-page`: hero copy and hero video or poster uploads, plus each section's cards, lists and steps.
+  - Saving any global expires the `globals` tag and revalidates the whole layout.
+- Public pages read globals through `src/lib/cms/globals.ts`. Each field falls back to the code default when it is empty or the database is unreachable, so unsaved globals render the current site unchanged. Code defaults live in `src/config/home-content.ts` and `pageDefaults` in `src/config/page-content.ts`.
+- Pricing shows in Production only after an editor turns it on. Outside Production, sample mode still previews it.
+- Admin look (`src/app/(payload)/custom.css`, unlayered over Payload's `payload-default` layer):
+  - Brand fonts come in through `RootLayout htmlProps`.
+  - Neutrals are warm, with charcoal and night in dark mode; the success scale is lime.
+  - Primary buttons are lime pills, and the navigation has a lime active marker and nav groups.
+  - Cards, tables, form focus rings, tab pills and the upload dropzone are restyled.
+  - The login page has a glowing backdrop and a welcome (`LoginIntro`).
+  - The navigation ends with a "View the live site" link (`NavExtras`).
+  - All motion stops under reduced motion.
+- New dashboard (`src/components/admin/Dashboard.tsx`, `beforeDashboard`). It shows:
+  - a greeting in Pakistan time;
+  - published and draft counts per collection;
+  - the five latest inquiries, with a count of new ones;
+  - a launch checklist;
+  - quick-create shortcuts.
+
+Checks: typecheck, lint and production build pass. The build's `SecurityFatalError` advisory banner cleared on the second run, as before. Hallmark sloplint reports 0 FAIL. Browser checks covered the dashboard (dark, 1440 and 800 wide), the Homepage global editor and the media create view, and confirmed the homepage renders identical content through the CMS layer. All public and admin routes return 200.
+
+Not yet verified: login screen styling (the owner is signed in), light admin theme (the owner's Payload preference is dark), saving a global end to end, a real upload. E2E is not run.
+
+Next:
+- Choose cloud media storage before any deployment; local disk does not persist on Vercel.
+- Optional: add service-page detail fields (problems, examples, tools, handover) to the Services collection.
+- Optional: an article cover image field from Media.

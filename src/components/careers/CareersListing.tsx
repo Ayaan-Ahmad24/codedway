@@ -9,8 +9,7 @@ import { PageHero } from '@/components/studio/PageHero'
 import type { Job } from '@/payload-types'
 import { ArrowIcon } from '@/components/studio/icons'
 import { FeatureSection, StepsSection } from '@/components/studio/PageSections'
-import { careersValues, hiringSteps } from '@/config/page-content'
-import { siteFacts } from '@/config/site'
+import type { CareersContent } from '@/lib/cms/globals'
 
 import { ContactBand } from '../content/ContactBand'
 
@@ -22,22 +21,22 @@ const employmentLabels: Record<Job['employmentType'], string> = {
   internship: 'Internship',
 }
 
-export function CareersListing({ jobs }: { jobs: Job[] }) {
+export function CareersListing({ content, email, jobs }: { content: CareersContent; email: string; jobs: Job[] }) {
   return (
     <main id="top">
       <PageHero
         accentLast
-        lede="Real openings only, each with the role, location and application deadline written down."
-        title="Build useful software with us."
-        video={{ deep: true, poster: '/media/hero/careers-team-poster.jpg', src: '/media/hero/careers-team.mp4' }}
+        lede={content.hero.lede}
+        title={content.hero.title}
+        video={{ deep: true, poster: content.hero.poster, src: content.hero.video }}
         visual="video"
       />
 
       <FeatureSection
         id="careers-life"
-        items={careersValues}
-        lede="What working at Codedway looks like day to day."
-        title="How we work together."
+        items={content.values.items}
+        lede={content.values.lede}
+        title={content.values.title}
       />
 
       <Section tone="surface">
@@ -63,14 +62,12 @@ export function CareersListing({ jobs }: { jobs: Job[] }) {
             </div>
           ) : (
             <div className="empty-state">
-              <h2>No open roles right now.</h2>
+              <h2>{content.empty.title}</h2>
               <p>
-                When a role opens it appears here with the full description and how to apply. Until then you are
-                welcome to introduce yourself at{' '}
-                <a className="text-link" href={`mailto:${siteFacts.email}`}>
-                  {siteFacts.email}
+                {content.empty.lede}{' '}
+                <a className="text-link" href={`mailto:${email}`}>
+                  {email}
                 </a>
-                .
               </p>
             </div>
           )}
@@ -79,9 +76,9 @@ export function CareersListing({ jobs }: { jobs: Job[] }) {
 
       <StepsSection
         id="careers-steps"
-        lede="Four steps, each with a clear next date, so you are never left guessing."
-        steps={hiringSteps}
-        title="How hiring works."
+        lede={content.hiring.lede}
+        steps={content.hiring.steps}
+        title={content.hiring.title}
       />
 
       <ContactBand heading="No role that fits yet?" label="Introduce yourself" />

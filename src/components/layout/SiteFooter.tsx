@@ -1,11 +1,13 @@
 import Link from 'next/link'
 
 import { BrandLogo } from '@/components/brand/BrandLogo'
-import { serviceOffers, siteFacts } from '@/config/site'
+import { serviceOffers } from '@/config/site'
+import { getSiteSettings } from '@/lib/cms/globals'
 
 import { FooterMast } from './FooterMast'
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const siteFacts = await getSiteSettings()
   return (
     <footer className="site-footer">
       <div className="studio-container">
@@ -18,6 +20,18 @@ export function SiteFooter() {
             <a className="site-footer__email" href={`mailto:${siteFacts.email}`}>
               {siteFacts.email}
             </a>
+            {siteFacts.socials.length ? (
+              <ul aria-label="Social profiles" className="site-footer__social">
+                {siteFacts.socials.map((item) => (
+                  <li key={item.url}>
+                    <a href={item.url} rel="me noreferrer" target="_blank">
+                      {item.platform}
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
 
           <nav aria-label="Footer navigation" className="site-footer__nav">
@@ -65,7 +79,7 @@ export function SiteFooter() {
         <FooterMast />
 
         <div className="site-footer__bottom">
-          <p>© {new Date().getFullYear()} Codedway. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {siteFacts.name}. All rights reserved.</p>
           <div>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>

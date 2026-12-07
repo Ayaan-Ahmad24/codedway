@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { CareersListing } from '@/components/careers/CareersListing'
+import { getCareersContent, getSiteSettings } from '@/lib/cms/globals'
 import { getPublishedJobs } from '@/lib/cms/public-content'
 
 const description = 'Explore genuine open and recently closed roles at Codedway, with clear responsibilities, requirements, and working arrangements.'
@@ -18,5 +19,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CareersPage() {
-  return <CareersListing jobs={await getPublishedJobs()} />
+  const [jobs, content, settings] = await Promise.all([getPublishedJobs(), getCareersContent(), getSiteSettings()])
+  return <CareersListing content={content} email={settings.email} jobs={jobs} />
 }

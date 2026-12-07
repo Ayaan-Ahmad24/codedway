@@ -16,24 +16,29 @@ import {
   WorkSection,
   type WorkItem,
 } from '@/components/studio/HomeSections'
-import { faqs, serviceOffers, siteFacts } from '@/config/site'
+import { serviceOffers, siteFacts } from '@/config/site'
 import {
-  samplePricing,
   sampleProjects,
   sampleStats,
   sampleTestimonials,
   showSampleContent,
   type ShowcaseTestimonial,
 } from '@/content/sample'
+import { getHomeContent, getSiteSettings, type HomeContent, type SiteSettings } from '@/lib/cms/globals'
 import { getPublishedProjects, getPublishedTestimonials } from '@/lib/cms/public-content'
 import { getSiteUrl } from '@/lib/env'
 import { projectToWorkItem } from '@/lib/showcase'
 
-const title = 'Codedway — Web, mobile and AI software studio in Pakistan'
-const description =
+const defaultTitle = 'Codedway — Web, mobile and AI software studio in Pakistan'
+const defaultDescription =
   'Codedway designs and builds web apps, mobile apps, e-commerce stores and AI features for startups and growing businesses. Fixed quotes, weekly previews, and you own the code.'
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings()
+  const title = settings.seoTitle ?? defaultTitle
+  const description = settings.seoDescription ?? defaultDescription
+  const images = settings.ogImage ? [{ url: settings.ogImage }] : undefined
+  return {
   title: { absolute: title },
   description,
   keywords: [
@@ -51,19 +56,22 @@ export const metadata: Metadata = {
     description,
     type: 'website',
     url: '/',
-    siteName: siteFacts.name,
+    siteName: settings.name,
     locale: 'en_US',
+    images,
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
+    images,
   },
+  }
 }
 
 export const revalidate = 60
 
-function getStructuredData() {
+function getStructuredData(settings: SiteSettings, home: HomeContent, title: string, description: string) {
   const siteUrl = getSiteUrl()
   const organizationId = `${siteUrl}/#organization`
 
@@ -73,23 +81,24 @@ function getStructuredData() {
       {
         '@type': ['Organization', 'ProfessionalService'],
         '@id': organizationId,
-        name: siteFacts.name,
+        name: settings.name,
         legalName: siteFacts.legalName,
         url: siteUrl,
         logo: `${siteUrl}/brand/codedway-mark.svg`,
         image: `${siteUrl}/opengraph-image`,
-        description: siteFacts.description,
-        slogan: siteFacts.tagline,
-        email: siteFacts.email,
+        description: settings.description,
+        slogan: settings.tagline,
+        email: settings.email,
         address: { '@type': 'PostalAddress', addressCountry: siteFacts.countryCode },
         areaServed: siteFacts.areaServed.map((name) => ({ '@type': 'Place', name })),
         knowsAbout: siteFacts.knowsAbout,
-        knowsLanguage: siteFacts.languages,
+        knowsLanguage: settings.languages,
+        sameAs: settings.socials.length ? settings.socials.map((item) => item.url) : undefined,
         contactPoint: {
           '@type': 'ContactPoint',
           contactType: 'sales',
-          email: siteFacts.email,
-          availableLanguage: siteFacts.languages,
+          email: settings.email,
+          availableLanguage: settings.languages,
           hoursAvailable: {
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
@@ -115,7 +124,7 @@ function getStructuredData() {
       {
         '@type': 'WebSite',
         '@id': `${siteUrl}/#website`,
-        name: siteFacts.name,
+        name: settings.name,
         url: siteUrl,
         inLanguage: 'en',
         description,
@@ -134,7 +143,7 @@ function getStructuredData() {
       {
         '@type': 'FAQPage',
         '@id': `${siteUrl}/#faq`,
-        mainEntity: faqs.map((item) => ({
+        mainEntity: home.faqs.map((item) => ({
           '@type': 'Question',
           name: item.question,
           acceptedAnswer: { '@type': 'Answer', text: item.answer },
@@ -145,7 +154,12 @@ function getStructuredData() {
 }
 
 export default async function HomePage() {
-  const [projects, testimonials] = await Promise.all([getPublishedProjects(), getPublishedTestimonials()])
+  const [projects, testimonials, home, settings] = await Promise.all([
+    getPublishedProjects(),
+    getPublishedTestimonials(),
+    getHomeContent(),
+    getSiteSettings(),
+  ])
 
   const cmsWork: WorkItem[] = projects.filter((project) => project.featured).map(projectToWorkItem)
 
@@ -161,27 +175,27 @@ export default async function HomePage() {
   const work = cmsWork.length ? cmsWork : showSampleContent ? sampleProjects : []
   const voices = cmsVoices.length ? cmsVoices : showSampleContent ? sampleTestimonials : []
   const stats = cmsWork.length ? [] : showSampleContent ? sampleStats : []
-  const plans = showSampleContent ? samplePricing : []
-
-  const structuredData = JSON.stringify(getStructuredData()).replaceAll('<', '\\u003c')
+  const structuredData = JSON.stringify(
+    getStructuredData(settings, home, settings.seoTitle ?? defaultTitle, settings.seoDescription ?? defaultDescription),
+  ).replaceAll('<', '\\u003c')
 
   return (
     <main id="top">
       <script dangerouslySetInnerHTML={{ __html: structuredData }} type="application/ld+json" />
-      <HeroStudio />
-      <LayersSection />
-      <ServicesSection />
-      <KineticBand />
-      <WorkSection projects={work} stats={stats} />
-      <ManifestoSection />
-      <WeekSection />
-      <ProcessSection />
-      <VoicesSection testimonials={voices} />
-      <PricingSection plans={plans} />
-      <JournalSection />
-      <FaqSection />
-      <GameSection />
-      <ClosingSection />
+      <HeroStudio {...home.hero} announcement={settings.announcement} />
+      {home.sections.layers ? <LayersSection /> : null}
+      <ServicesSection {...home.services} />
+      {home.sections.kinetic ? <KineticBand rows={home.kinetic} /> : null}
+      <WorkSection projects={work} stats={stats} title={home.workTitle} />
+      {home.sections.manifesto ? <ManifestoSection text={home.manifesto} /> : null}
+      {home.sections.week ? <WeekSection {...home.week} /> : null}
+      <ProcessSection {...home.process} commitments={home.commitments} steps={home.steps} />
+      <VoicesSection {...home.voices} testimonials={voices} />
+      <PricingSection {...home.pricing} commitments={home.commitments} plans={home.plans} />
+      {home.sections.journal ? <JournalSection /> : null}
+      <FaqSection email={settings.email} items={home.faqs} title={home.faqTitle} />
+      {home.sections.game ? <GameSection /> : null}
+      <ClosingSection {...home.closing} email={settings.email} responseTime={settings.responseTime} />
     </main>
   )
 }

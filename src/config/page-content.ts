@@ -134,3 +134,33 @@ export const hiringSteps: readonly StepItem[] = [
     text: 'A written offer with the role, hours and terms, and a first week planned with your lead.',
   },
 ]
+
+/** Headings and hero copy for the About, Contact and Careers pages; the page globals override them. */
+export const pageDefaults = {
+  about: {
+    title: 'A small studio that ships.',
+    lede: 'Codedway is a remote-first software studio in Pakistan that designs and builds web apps, mobile apps and AI features for startups and growing businesses worldwide.',
+    principles: { title: 'What we believe.', lede: 'Four habits that shape every project, whatever its size.' },
+    statementTitle: 'Why we exist',
+    team: { title: 'Who you work with.', lede: 'Every project is staffed by the same four roles, sized to the work.' },
+    how: { title: 'How we work with you.', lede: 'Senior people on every project, written scope before any code, and a working preview every week.' },
+    stack: { title: 'Tools we know well.', lede: 'We pick boring, well-supported technology so your product is easy to hire for and maintain.' },
+  },
+  contact: {
+    title: 'Let’s talk about your project.',
+    lede: 'Tell us what you are building. A real person replies within one business day, usually with a time for a free 30‑minute call.',
+    channels: { title: 'Other ways to reach us.', lede: 'The form is quickest, but any of these reaches the same people.' },
+    checklistTitle: 'What helps us quote fast.',
+    questionsTitle: 'Before you write.',
+  },
+  careers: {
+    title: 'Build useful software with us.',
+    lede: 'Real openings only, each with the role, location and application deadline written down.',
+    values: { title: 'How we work together.', lede: 'What working at Codedway looks like day to day.' },
+    empty: {
+      title: 'No open roles right now.',
+      lede: 'When a role opens it appears here with the full description and how to apply. Until then you are welcome to introduce yourself by email.',
+    },
+    hiring: { title: 'How hiring works.', lede: 'Four steps, each with a clear next date, so you are never left guessing.' },
+  },
+} as const

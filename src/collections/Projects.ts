@@ -34,6 +34,7 @@ export const Projects: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'Work',
     defaultColumns: ['title', '_status', 'publicationApproved', 'featured', 'sortOrder', 'updatedAt'],
     useAsTitle: 'title',
   },

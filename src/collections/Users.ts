@@ -17,6 +17,7 @@ export const Users: CollectionConfig = {
     update: self,
   },
   admin: {
+    group: 'Settings',
     useAsTitle: 'email',
   },
   auth: {

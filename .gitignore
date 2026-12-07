@@ -37,3 +37,6 @@ Thumbs.db
 # Hallmark render artifacts
 /.hallmark/shots/
 /.hallmark/before/
+
+# Local Payload uploads (cloud storage later)
+/media/
