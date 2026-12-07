@@ -747,3 +747,19 @@ Blockers and next steps:
 - In-memory rate limits reset on redeploy and are per instance. A shared store (for example Upstash) is needed for strict limits across serverless instances.
 - The changed auth settings ended existing sessions, so the owner must sign in again.
 - Possible later additions: two-factor sign-in (TOTP) and an audit log of admin actions.
+
+## Admin Polish and Blog Images — 2026-12-08
+
+- Admin `<html>` hydration warning came from a browser extension attribute (`data-scribe-recorder-ready`). Fixed with Payload's official `admin.suppressHydrationWarning: true`.
+- Admin tabs are now a segmented control: the active tab is a raised card with a lime dot, and inactive tabs use readable grey. Text selection is a softer lime, in both admin themes.
+- Public text selection is tokenised (`--color-selection*`):
+  - softer lime with charcoal text on light pages;
+  - lime tint with white text on dark bands;
+  - charcoal on the lime kinetic band.
+- Blog images:
+  - CMS Articles gained a `cover` upload from the Media library. Migration `20261207_193333_article_cover` is additive and ran on Development only, as batch 7.
+  - Article queries now use depth 1, and `src/lib/cms/article-media.ts` prefers the cover over the older URL reference.
+  - Code guides accept an optional licensed `image` with a credit. Cards show the photo, and the guide page shows a captioned cover. The code-drawn art remains the fallback.
+- Pexels photo candidates for the six guides are listed for owner approval. Nothing has been downloaded yet, per the per-file approval rule.
+
+Checks: typecheck, lint and production build pass. Hallmark sloplint reports 0 FAIL on the usual set. `globals.css`, when linted on its own, flags the pre-existing `.dark` theme block literals.

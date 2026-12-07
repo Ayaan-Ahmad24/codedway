@@ -40,6 +40,8 @@ export default buildConfig({
       icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }],
       titleSuffix: ' — Codedway CMS',
     },
+    // Browser extensions (e.g. screen recorders) add attributes to <html> before hydration.
+    suppressHydrationWarning: true,
     theme: 'all',
     user: Users.slug,
   },

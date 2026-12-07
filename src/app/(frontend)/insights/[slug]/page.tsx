@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArticleDetail } from '@/components/insights/ArticleDetail'
 import { GuideDetail } from '@/components/insights/GuideDetail'
 import { getGuide, guides } from '@/content/guides'
+import { articleShareImage } from '@/lib/cms/article-media'
 import { getPublishedArticleBySlug, getRelatedPublishedArticles } from '@/lib/cms/public-content'
 import { getSiteUrl } from '@/lib/env'
 
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const title = article.seo?.title || article.title
   const description = article.seo?.description || article.excerpt
   const canonical = `/insights/${article.slug}`
-  const image = article.openGraphImage?.[0] ?? article.featuredImage?.[0]
+  const image = articleShareImage(article)
   return {
     title,
     description,
@@ -65,7 +66,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       title, description, type: 'article', url: canonical,
       publishedTime: article.publishedAt ?? undefined,
       authors: article.author ? [article.author] : undefined,
-      images: image ? [{ alt: image.alt, height: image.height, url: image.url, width: image.width }] : undefined,
+      images: image ? [{ alt: image.alt, height: image.height ?? undefined, url: image.url, width: image.width ?? undefined }] : undefined,
     },
     twitter: {
       card: 'summary_large_image',
@@ -90,7 +91,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     )
   }
   const related = await getRelatedPublishedArticles(article)
-  const image = article.openGraphImage?.[0] ?? article.featuredImage?.[0]
+  const image = articleShareImage(article)
   const url = `${getSiteUrl()}/insights/${article.slug}`
   const imageUrl = image?.url.startsWith('/') ? `${getSiteUrl()}${image.url}` : image?.url
   const schema = {

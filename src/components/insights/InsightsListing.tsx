@@ -4,6 +4,7 @@ import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { Heading, Text } from '@/components/ui/typography'
 import { PageHero } from '@/components/studio/PageHero'
+import { articleCover } from '@/lib/cms/article-media'
 import type { Article } from '@/payload-types'
 
 import { ArticleImage } from './ArticleImage'
@@ -67,7 +68,7 @@ export function InsightsListing({
             <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
               {articles.map((article, index) => (
                 <article className="group/card border-t border-ui-border pt-6" key={article.id}>
-                  {article.featuredImage?.[0] ? <ArticleImage media={article.featuredImage[0]} priority={index < 2} /> : null}
+                  {articleCover(article) ? <ArticleImage media={articleCover(article)!} priority={index < 2} /> : null}
                   <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ui-muted">
                     <span>{article.category}</span>
                     {article.publishedAt ? <time dateTime={article.publishedAt}>{articleDate(article.publishedAt)}</time> : null}

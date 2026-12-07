@@ -6,11 +6,13 @@ import { Section } from '@/components/layout/section'
 import { EditorialEyebrow } from '@/components/content/EditorialEyebrow'
 import { Heading } from '@/components/ui/typography'
 import { PageHero } from '@/components/studio/PageHero'
+import { articleCover } from '@/lib/cms/article-media'
 import type { Article } from '@/payload-types'
 
 import { ArticleImage } from './ArticleImage'
 
 export function ArticleDetail({ article, related }: { article: Article; related: Article[] }) {
+  const cover = articleCover(article)
   const publishedAt = article.publishedAt
     ? new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(article.publishedAt))
     : null
@@ -37,7 +39,7 @@ export function ArticleDetail({ article, related }: { article: Article; related:
 
       <Section tone="surface">
         <Container size="content">
-          {article.featuredImage?.[0] ? <ArticleImage media={article.featuredImage[0]} priority /> : null}
+          {cover ? <ArticleImage media={cover} priority /> : null}
           <RichText className="article-prose mx-auto mt-12 max-w-3xl" data={article.body} />
         </Container>
       </Section>

@@ -3288,6 +3288,74 @@ html.lenis {
   transform: scale(1.06);
 }
 
+.guide-card__photo {
+  object-fit: cover;
+  transition: transform 900ms var(--motion-ease);
+}
+
+.guide-card:hover .guide-card__photo {
+  transform: scale(1.06);
+}
+
+/* A soft shade so the category badge reads on any photo. */
+.guide-card__media:has(.guide-card__photo)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--color-photo-shade) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.guide-cover {
+  margin-block: 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.guide-cover__frame {
+  overflow: clip;
+  border-radius: 1.75rem;
+  aspect-ratio: 21 / 9;
+  background: var(--color-alternate);
+}
+
+.guide-cover__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guide-cover__credit {
+  margin-top: 0.75rem;
+  color: var(--color-secondary);
+  font-size: 0.875rem;
+}
+
+.guide-cover__credit a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.guide-cover__credit a:hover {
+  color: var(--color-text);
+}
+
+@media (max-width: 40rem) {
+  .guide-cover__frame {
+    aspect-ratio: 4 / 3;
+    border-radius: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-card__photo {
+    transition: none;
+  }
+
+  .guide-card:hover .guide-card__photo {
+    transform: none;
+  }
+}
+
 .guide-card__badge {
   position: absolute;
   top: 1rem;

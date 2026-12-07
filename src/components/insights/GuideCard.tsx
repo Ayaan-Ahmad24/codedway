@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { ProjectArt } from '@/components/studio/ProjectArt'
@@ -28,7 +29,17 @@ export function GuideCard({
     <TiltCard className={featured ? 'guide-card guide-card--featured' : 'guide-card'}>
       <Link className="guide-card__link" href={`/insights/${guide.slug}`}>
         <span className="guide-card__media">
-          <ProjectArt art={{ hue: guide.hue, pattern: patterns[index % patterns.length] ?? 'orbit' }} label="" />
+          {guide.image ? (
+            <Image
+              alt=""
+              className="guide-card__photo"
+              fill
+              sizes={featured ? '(min-width: 64rem) 60vw, 100vw' : '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw'}
+              src={guide.image.src}
+            />
+          ) : (
+            <ProjectArt art={{ hue: guide.hue, pattern: patterns[index % patterns.length] ?? 'orbit' }} label="" />
+          )}
           <span className="guide-card__badge">{guide.category}</span>
         </span>
         <span className="guide-card__body">

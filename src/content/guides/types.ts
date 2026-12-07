@@ -21,4 +21,16 @@ export interface Guide {
   readonly takeaways: readonly string[]
   readonly sections: readonly GuideSection[]
   readonly hue: number
+  /** An approved, licensed photo; without one the card draws its cover in code. */
+  readonly image?: GuideImage
+}
+
+export interface GuideImage {
+  readonly src: string
+  readonly alt: string
+  readonly width: number
+  readonly height: number
+  /** Photographer and source, e.g. "Photo by Jane Doe on Pexels". */
+  readonly credit: string
+  readonly creditUrl: string
 }

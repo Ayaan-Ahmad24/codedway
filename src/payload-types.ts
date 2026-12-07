@@ -376,7 +376,11 @@ export interface Article {
   };
   category: string;
   /**
-   * Optional approved editorial image reference.
+   * Cover photo from the media library. Shown on the article, its card and when shared.
+   */
+  cover?: (number | null) | Media;
+  /**
+   * Optional approved image reference by URL. The cover upload above is used first.
    */
   featuredImage?:
     | {
@@ -438,6 +442,65 @@ export interface Article {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Images and short videos for pages, case studies and articles. Every file needs alt text and confirmed usage rights.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Describe what the image shows for people using screen readers. Leave nothing important out.
+   */
+  alt: string;
+  caption?: string | null;
+  /**
+   * Photographer, source or licence, if it must be shown.
+   */
+  credit?: string | null;
+  /**
+   * Confirm Codedway owns this file or has a licence to publish it.
+   */
+  rightsConfirmed?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -505,65 +568,6 @@ export interface Job {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * Images and short videos for pages, case studies and articles. Every file needs alt text and confirmed usage rights.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  /**
-   * Describe what the image shows for people using screen readers. Leave nothing important out.
-   */
-  alt: string;
-  caption?: string | null;
-  /**
-   * Photographer, source or licence, if it must be shown.
-   */
-  credit?: string | null;
-  /**
-   * Confirm Codedway owns this file or has a licence to publish it.
-   */
-  rightsConfirmed?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    thumbnail?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    hero?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
 }
 /**
  * People who can sign in to the CMS. Admins manage the team and site settings; editors manage content.
@@ -866,6 +870,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   excerpt?: T;
   body?: T;
   category?: T;
+  cover?: T;
   featuredImage?:
     | T
     | {

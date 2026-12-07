@@ -118,7 +118,7 @@ export const getPublishedArticles = unstable_cache(
     const payload = await getPayloadClient()
     const result = await payload.find({
       collection: 'articles',
-      depth: 0,
+      depth: 1,
       draft: false,
       limit: 100,
       overrideAccess: false,
@@ -137,7 +137,7 @@ export const getPublishedArticleBySlug = unstable_cache(
     const payload = await getPayloadClient()
     const result = await payload.find({
       collection: 'articles',
-      depth: 0,
+      depth: 1,
       draft: false,
       limit: 1,
       overrideAccess: false,
@@ -166,7 +166,7 @@ export async function getPublishedArticlesPage({
   const safePage = Math.max(Math.trunc(page), 1)
   return payload.find({
     collection: 'articles',
-    depth: 0,
+    depth: 1,
     draft: false,
     limit: safeLimit,
     overrideAccess: false,

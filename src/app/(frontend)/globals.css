@@ -16,6 +16,11 @@
   --color-border: #d7d8d3;
   --color-focus: #3f550d;
   --color-on-accent: #1d2226;
+  --color-selection: rgb(200 255 87 / 0.55);
+  --color-selection-text: #1d2226;
+  --color-selection-night: rgb(200 255 87 / 0.3);
+  --color-selection-night-text: #ffffff;
+  --color-photo-shade: rgb(11 14 15 / 0.45);
   --color-inverse: #1d2226;
   --color-inverse-text: #f5f6f4;
   --color-inverse-muted: #b3beba;
@@ -46,6 +51,8 @@
 }
 
 .dark {
+  --color-selection: var(--color-selection-night);
+  --color-selection-text: var(--color-selection-night-text);
   --color-canvas: #0b0e0f;
   --color-surface: #131819;
   --color-alternate: #1a2023;
@@ -185,8 +192,20 @@ h3 {
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-selection);
+  color: var(--color-selection-text);
+}
+
+/* Dark bands keep a dark-mode selection even on a light page. */
+.tone-dark ::selection {
+  background: var(--color-selection-night);
+  color: var(--color-selection-night-text);
+}
+
+/* On the lime band, select in charcoal so the highlight stays visible. */
+.kinetic ::selection {
+  background: var(--color-charcoal);
+  color: var(--color-lime);
 }
 
 @keyframes hero-enter {

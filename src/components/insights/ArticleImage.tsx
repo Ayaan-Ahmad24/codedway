@@ -1,10 +1,8 @@
 import Image from 'next/image'
 
-import type { Article } from '@/payload-types'
+import type { CoverMedia } from '@/lib/cms/article-media'
 
-type ArticleMedia = NonNullable<Article['featuredImage']>[number]
-
-export function ArticleImage({ media, priority = false }: { media: ArticleMedia; priority?: boolean }) {
+export function ArticleImage({ media, priority = false }: { media: CoverMedia; priority?: boolean }) {
   return (
     <figure>
       <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-ui-alternate">

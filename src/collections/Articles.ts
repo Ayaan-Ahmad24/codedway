@@ -69,9 +69,16 @@ export const Articles: CollectionConfig = {
       required: true,
     },
     {
+      name: 'cover',
+      type: 'upload',
+      admin: { description: 'Cover photo from the media library. Shown on the article, its card and when shared.' },
+      filterOptions: { mimeType: { contains: 'image' } },
+      relationTo: 'media',
+    },
+    {
       name: 'featuredImage',
       type: 'array',
-      admin: { description: 'Optional approved editorial image reference.' },
+      admin: { description: 'Optional approved image reference by URL. The cover upload above is used first.' },
       fields: mediaFields,
       maxRows: 1,
     },

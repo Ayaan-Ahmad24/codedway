@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { Reveal } from '@/components/motion/Reveal'
@@ -39,6 +40,26 @@ export function GuideDetail({ guide }: { guide: Guide }) {
       </PageHero>
 
       <article className="studio-section tone-light guide-article">
+        {guide.image ? (
+          <figure className="studio-container guide-cover">
+            <div className="guide-cover__frame">
+              <Image
+                alt={guide.image.alt}
+                className="guide-cover__img"
+                height={guide.image.height}
+                priority
+                sizes="(min-width: 80rem) 76rem, 100vw"
+                src={guide.image.src}
+                width={guide.image.width}
+              />
+            </div>
+            <figcaption className="guide-cover__credit">
+              <a href={guide.image.creditUrl} rel="noreferrer" target="_blank">
+                {guide.image.credit}
+              </a>
+            </figcaption>
+          </figure>
+        ) : null}
         <div className="studio-container guide-layout">
           <nav aria-label="Contents" className="guide-toc">
             <p className="guide-toc__title">Contents</p>
