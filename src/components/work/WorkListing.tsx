@@ -27,6 +27,7 @@ export function WorkListing({ projects }: { projects: Project[] }) {
         }
         lede="Case studies are published only once the client has approved their name, the work and the results."
         title="Work we can show you."
+        visual="slides"
       />
 
       <section aria-label="Case studies" className="page-body studio-section--night">

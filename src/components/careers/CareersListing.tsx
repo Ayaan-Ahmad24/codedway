@@ -8,6 +8,11 @@ import { isJobAcceptingApplications } from '@/lib/cms/jobs'
 import { PageHero } from '@/components/studio/PageHero'
 import type { Job } from '@/payload-types'
 import { ArrowIcon } from '@/components/studio/icons'
+import { FeatureSection, StepsSection } from '@/components/studio/PageSections'
+import { careersValues, hiringSteps } from '@/config/page-content'
+import { siteFacts } from '@/config/site'
+
+import { ContactBand } from '../content/ContactBand'
 
 const employmentLabels: Record<Job['employmentType'], string> = {
   'full-time': 'Full-time',
@@ -24,6 +29,14 @@ export function CareersListing({ jobs }: { jobs: Job[] }) {
         accentLast
         lede="Real openings only, each with the role, location and application deadline written down."
         title="Build useful software with us."
+        visual="video"
+      />
+
+      <FeatureSection
+        id="careers-life"
+        items={careersValues}
+        lede="What working at Codedway looks like day to day."
+        title="How we work together."
       />
 
       <Section tone="surface">
@@ -52,12 +65,25 @@ export function CareersListing({ jobs }: { jobs: Job[] }) {
               <h2>No open roles right now.</h2>
               <p>
                 When a role opens it appears here with the full description and how to apply. Until then you are
-                welcome to introduce yourself at codedwayofficial@gmail.com.
+                welcome to introduce yourself at{' '}
+                <a className="text-link" href={`mailto:${siteFacts.email}`}>
+                  {siteFacts.email}
+                </a>
+                .
               </p>
             </div>
           )}
         </Container>
       </Section>
+
+      <StepsSection
+        id="careers-steps"
+        lede="Four steps, each with a clear next date, so you are never left guessing."
+        steps={hiringSteps}
+        title="How hiring works."
+      />
+
+      <ContactBand heading="No role that fits yet?" label="Introduce yourself" />
     </main>
   )
 }

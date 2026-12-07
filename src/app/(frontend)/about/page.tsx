@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 
 import { ContactBand } from '@/components/content/ContactBand'
 import { PageHero } from '@/components/studio/PageHero'
+import { FeatureSection, StatementSection } from '@/components/studio/PageSections'
+import { aboutPrinciples, aboutStatement, aboutTeam } from '@/config/page-content'
 import { commitments, siteFacts, techStack } from '@/config/site'
 
 export const metadata: Metadata = {
@@ -50,6 +52,23 @@ export default function AboutPage() {
         }
         lede={siteFacts.description}
         title="A small studio that ships."
+        visual="video"
+      />
+
+      <FeatureSection
+        id="about-principles"
+        items={aboutPrinciples}
+        lede="Four habits that shape every project, whatever its size."
+        title="What we believe."
+      />
+
+      <StatementSection id="about-why" text={aboutStatement} title="Why we exist" />
+
+      <FeatureSection
+        id="about-team"
+        items={aboutTeam}
+        lede="Every project is staffed by the same four roles, sized to the work."
+        title="Who you work with."
       />
 
       <section aria-labelledby="about-how" className="page-body">
@@ -74,7 +93,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="about-stack" className="page-body page-body--raised">
+
+      <section aria-labelledby="about-stack" className="studio-section studio-section--raised tone-light">
         <div className="studio-container split">
           <div>
             <h2 className="studio-title" id="about-stack">

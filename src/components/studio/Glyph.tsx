@@ -1,7 +1,16 @@
 import {
   ArrowUpRight,
+  Clock,
   Code2,
   Compass,
+  FileText,
+  GitPullRequest,
+  Globe,
+  Handshake,
+  Mail,
+  MessageCircle,
+  Rocket,
+  Users,
   Layers,
   LayoutDashboard,
   type LucideIcon,
@@ -14,7 +23,28 @@ import {
 
 import type { NavigationIconName } from '@/config/navigation'
 
-const glyphs: Record<NavigationIconName, LucideIcon> = {
+export type GlyphName =
+  | NavigationIconName
+  | 'chat'
+  | 'clock'
+  | 'file'
+  | 'git'
+  | 'globe'
+  | 'handshake'
+  | 'mail'
+  | 'rocket'
+  | 'users'
+
+const glyphs: Record<GlyphName, LucideIcon> = {
+  chat: MessageCircle,
+  clock: Clock,
+  file: FileText,
+  git: GitPullRequest,
+  globe: Globe,
+  handshake: Handshake,
+  mail: Mail,
+  rocket: Rocket,
+  users: Users,
   ai: Sparkles,
   'arrow-up-right': ArrowUpRight,
   care: ShieldCheck,
@@ -30,7 +60,7 @@ const glyphs: Record<NavigationIconName, LucideIcon> = {
 }
 
 /** A Lucide icon by the names the menus and service pages use. Decorative. */
-export function Glyph({ className, name, size = 20 }: { className?: string; name: NavigationIconName; size?: number }) {
+export function Glyph({ className, name, size = 20 }: { className?: string; name: GlyphName; size?: number }) {
   const Icon = glyphs[name]
   return <Icon aria-hidden="true" className={className} focusable="false" size={size} strokeWidth={1.75} />
 }
