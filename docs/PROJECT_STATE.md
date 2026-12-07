@@ -771,3 +771,12 @@ Checks: typecheck, lint and production build pass. Hallmark sloplint reports 0 F
 - Rejected: Pexels 1181354 (server room). It has a visible vendor logo wall, and its EXIF names a different photographer's all-rights-reserved copyright.
 - Still on generated art: the AI guide and the code-ownership guide. Replacement candidates are waiting for approval before any download.
 - Checks: tsc, lint, sloplint (0 FAIL), build pass; `/insights` and a guide detail page verified in the browser.
+
+## Production launch (2026-12-08)
+
+- GitHub: `origin` = github.com/Ayaan-Ahmad24/codedway. The previous unrelated codebase is preserved on `legacy/main`; `main` now carries this project.
+- Production Neon database was empty; all 7 migrations ran once from a local one-off command (not the Vercel build) after the owner confirmed a Neon backup branch. Verified 71 tables and 7 rows in `payload_migrations`.
+- Vercel Production settings: `SITE_URL=https://www.codedway.com` (apex redirects to www), `DATABASE_ENVIRONMENT`, `DATABASE_ENDPOINT_ID`, `DATABASE_URI`, `PAYLOAD_SECRET`. The Neon-integration `DATABASE_URL` in the Production scope points at the Development database and must not be used.
+- SMTP variables are not yet set in Production: password-reset and careers emails will fail until they are.
+- Deploys use the Vercel CLI (`npx vercel@latest deploy --prod`); the project is not connected to GitHub. `.vercelignore` keeps `.env*` and Playwright auth state out of uploads.
+- Fixed: the first account created at `/admin/create-first-user` is promoted to admin when no admin exists.

@@ -126,6 +126,16 @@ export const Users: CollectionConfig = {
         return data
       },
     ],
+    afterChange: [
+      async ({ doc, operation, req }) => {
+        // The first account (create-first-user) cannot set its own role, so it
+        // would default to editor and leave the CMS without an admin. Promote it.
+        if (operation !== 'create' || doc.role === 'admin') return doc
+        const admins = await req.payload.count({ collection: 'users', overrideAccess: true, req, where: { role: { equals: 'admin' } } })
+        if (admins.totalDocs > 0) return doc
+        return req.payload.update({ collection: 'users', data: { role: 'admin' }, id: doc.id, overrideAccess: true, req })
+      },
+    ],
     beforeDelete: [
       async ({ id, req }) => {
         if (req.user && String(req.user.id) === String(id)) {
