@@ -4857,3 +4857,33 @@ html.lenis {
     scale: 1;
   }
 }
+
+/* ---------- Phone fixes ---------- */
+
+.offer__details .logo-row {
+  display: flex;
+}
+
+@media (max-width: 47.99rem) {
+  .svc-outcome {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding: 1.25rem 1.35rem;
+  }
+
+  .svc-outcome__index {
+    grid-row: span 2;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .svc-outcome h3 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .svc-outcome p {
+    margin: 0;
+  }
+}
