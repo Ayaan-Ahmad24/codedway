@@ -31,7 +31,7 @@ const sections = [
   },
   {
     heading: 'Contact',
-    body: ['Questions about these draft terms can be sent to hello@codedway.com.'],
+    body: ['Questions about these draft terms can be sent to codedwayofficial@gmail.com.'],
   },
 ] as const
 

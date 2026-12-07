@@ -52,7 +52,7 @@ export function CareersListing({ jobs }: { jobs: Job[] }) {
               <h2>No open roles right now.</h2>
               <p>
                 When a role opens it appears here with the full description and how to apply. Until then you are
-                welcome to introduce yourself at hello@codedway.com.
+                welcome to introduce yourself at codedwayofficial@gmail.com.
               </p>
             </div>
           )}

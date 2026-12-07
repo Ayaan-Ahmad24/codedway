@@ -11,7 +11,7 @@ export const siteFacts = {
   tagline: 'A senior product studio for web, mobile and AI software.',
   description:
     'Codedway is a remote-first software studio in Pakistan that designs and builds web apps, mobile apps and AI features for startups and growing businesses worldwide.',
-  email: 'hello@codedway.com',
+  email: 'codedwayofficial@gmail.com',
   country: 'Pakistan',
   countryCode: 'PK',
   timezone: 'Asia/Karachi (PKT, UTC+5)',

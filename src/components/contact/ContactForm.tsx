@@ -39,7 +39,7 @@ export function ContactForm() {
         form.reset()
       }
     } catch {
-      setMessage('We could not save your inquiry. Please try again or email hello@codedway.com.')
+      setMessage('We could not save your inquiry. Please try again or email codedwayofficial@gmail.com.')
     } finally {
       setPending(false)
     }

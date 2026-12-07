@@ -1441,10 +1441,12 @@
   margin: clamp(3rem, 7vw, 5rem) 0 0;
   color: var(--color-lime);
   font-family: var(--font-plus-jakarta), sans-serif;
-  font-size: clamp(4.5rem, 21vw, 19rem);
+  /* Sized so the whole word fits the container at every width, descender included. */
+  font-size: min(15.5vw, 13rem);
   font-weight: 800;
   letter-spacing: -0.07em;
-  line-height: 0.78;
+  line-height: 0.9;
+  padding-bottom: 0.06em;
   user-select: none;
 }
 

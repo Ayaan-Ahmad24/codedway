@@ -40,7 +40,7 @@ const sections = [
   {
     heading: 'Your choices',
     body: [
-      'You can ask to see, correct or delete the inquiry information we hold about you by emailing hello@codedway.com from the address you used. We aim to respond within 30 days.',
+      'You can ask to see, correct or delete the inquiry information we hold about you by emailing codedwayofficial@gmail.com from the address you used. We aim to respond within 30 days.',
       'The website does not use advertising or cross-site tracking cookies. If analytics are added later, this notice will be updated before they are switched on.',
     ],
   },
@@ -53,12 +53,12 @@ const sections = [
   {
     heading: 'Complaints and reporting misuse',
     body: [
-      'To report misuse of this website, impersonation of Codedway, or a privacy concern, email hello@codedway.com with the subject “Privacy”. We acknowledge reports within two business days.',
+      'To report misuse of this website, impersonation of Codedway, or a privacy concern, email codedwayofficial@gmail.com with the subject “Privacy”. We acknowledge reports within two business days.',
     ],
   },
   {
     heading: 'Questions',
-    body: ['Questions about this draft notice can be sent to hello@codedway.com.'],
+    body: ['Questions about this draft notice can be sent to codedwayofficial@gmail.com.'],
   },
 ] as const
 

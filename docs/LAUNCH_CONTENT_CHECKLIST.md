@@ -13,7 +13,7 @@ Last audited: 2026-11-02
 ## Authentic content gates
 
 - [ ] Approve the company positioning, service descriptions, FAQ answers, technology list, and About copy as accurate Codedway statements.
-- [ ] Confirm that `hello@codedway.com` is owned, monitored, and appropriate for public contact and legal requests.
+- [ ] Confirm that `codedwayofficial@gmail.com` is owned, monitored, and appropriate for public contact and legal requests.
 - [ ] Create and approve at least the Services records intended for launch. Development currently has zero published Services.
 - [ ] Add Projects only when client identity, media rights, scope, and outcomes are verified. Development currently has zero published Projects, so Work navigation remains hidden.
 - [ ] Add Testimonials only with approval for the exact quote and attribution. Development currently has zero published Testimonials, so the homepage proof section remains withheld.

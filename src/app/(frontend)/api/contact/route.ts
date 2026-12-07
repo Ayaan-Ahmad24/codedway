@@ -97,7 +97,7 @@ export async function POST(request: Request) {
   } catch {
     console.error('Contact inquiry storage failed.', { code: 'INQUIRY_CREATE_FAILED', requestId })
     return json(
-      { message: 'We could not save your inquiry. Please try again or email hello@codedway.com.', ok: false },
+      { message: 'We could not save your inquiry. Please try again or email codedwayofficial@gmail.com.', ok: false },
       503,
     )
   }
